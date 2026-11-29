@@ -299,6 +299,9 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           custom_gpt_model_help: "Applies only to chats with this GPT.",
           custom_gpt_reasoning_effort: "Reasoning effort",
           custom_gpt_use_global: "Default (global: {{value}})",
+          custom_gpt_model_selector_label:
+            "Select model for {{name}}, currently {{model}}",
+          custom_gpt_model_saved_hint: "Saved as default for {{name}}",
           custom_gpt_add: "Add custom GPT",
           custom_gpt_delete: "Delete",
           share_target_title: "Use shared content",
@@ -833,6 +836,10 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           custom_gpt_model_help: "Gilt nur in Chats mit diesem GPT.",
           custom_gpt_reasoning_effort: "Reasoning-Aufwand",
           custom_gpt_use_global: "Standard (global: {{value}})",
+          custom_gpt_model_selector_label:
+            "Modell für {{name}} auswählen, aktuell {{model}}",
+          custom_gpt_model_saved_hint:
+            "Wird als Standard für {{name}} gespeichert",
           custom_gpt_add: "GPT hinzufügen",
           custom_gpt_delete: "Löschen",
           share_target_title: "Geteilten Inhalt verwenden",

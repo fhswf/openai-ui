@@ -1,5 +1,6 @@
 import {
   Button,
+  HStack,
   Menu,
   Separator,
   Slider,
@@ -7,7 +8,7 @@ import {
   Text,
 } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
-import { LuChevronDown } from "react-icons/lu";
+import { LuChevronDown, LuInfo, LuSparkles } from "react-icons/lu";
 import type { OpenAIOptions } from "./context/types";
 import {
   getModelOptions,
@@ -26,6 +27,20 @@ interface ModelSelectorProps {
   onModelChange: (_model: string) => void;
   // eslint-disable-next-line @typescript-eslint/no-unused-vars, no-unused-vars
   onEffortChange: (_effort: OpenAIOptions["reasoningEffort"]) => void;
+  /** Name of the custom GPT whose settings are shown and edited, if any. */
+  customGptName?: string;
+}
+
+function getTriggerTitle(
+  customGptName: string | undefined,
+  model: string,
+  newerModelHint: string | undefined,
+): string | undefined {
+  const parts = [
+    customGptName ? `${customGptName} · ${model}` : undefined,
+    newerModelHint,
+  ].filter(Boolean);
+  return parts.length > 0 ? parts.join(" – ") : undefined;
 }
 
 export function ModelSelector({
@@ -33,6 +48,7 @@ export function ModelSelector({
   effort,
   onModelChange,
   onEffortChange,
+  customGptName,
 }: ModelSelectorProps) {
   const { t } = useTranslation();
   const options = getModelOptions(openai);
@@ -98,32 +114,63 @@ export function ModelSelector({
           variant="outline"
           size="sm"
           maxW="50vw"
+          minW="0"
+          flexShrink={1}
           borderColor={newerModelAvailable ? "orange.500" : undefined}
           boxShadow={
             newerModelAvailable
               ? "0 0 0 1px var(--chakra-colors-orange-500)"
               : undefined
           }
-          title={newerModelAvailable ? t("newer_model_available") : undefined}
-          aria-label={t("model_options") + ": " + openai.model}
+          title={getTriggerTitle(
+            customGptName,
+            openai.model,
+            newerModelAvailable ? t("newer_model_available") : undefined,
+          )}
+          aria-label={
+            customGptName
+              ? t("custom_gpt_model_selector_label", {
+                  name: customGptName,
+                  model: openai.model,
+                })
+              : t("model_options") + ": " + openai.model
+          }
           data-newer-model-available={newerModelAvailable || undefined}
           data-testid="ModelSelectorTrigger"
           data-tour="chat-model-selector"
         >
-          <Text
-            maxW="28vw"
-            overflow="hidden"
-            textOverflow="ellipsis"
-            whiteSpace="nowrap"
-          >
-            {openai.model}
-          </Text>
+          {customGptName ? (
+            <>
+              <LuSparkles aria-hidden="true" />
+              <Text
+                minW="0"
+                maxW={{ base: "6rem", sm: "12rem" }}
+                truncate
+                data-testid="ModelSelectorGptName"
+              >
+                {customGptName}
+              </Text>
+              <Text color="fg.muted" flexShrink={0} whiteSpace="nowrap">
+                · {openai.model}
+              </Text>
+            </>
+          ) : (
+            <Text
+              maxW="28vw"
+              overflow="hidden"
+              textOverflow="ellipsis"
+              whiteSpace="nowrap"
+            >
+              {openai.model}
+            </Text>
+          )}
           <LuChevronDown />
         </Button>
       </Menu.Trigger>
       <Menu.Positioner>
         <Menu.Content
           minW={{ base: "calc(100vw - 2rem)", sm: "24rem" }}
+          maxW="calc(100vw - 2rem)"
           data-tour="chat-model-options"
         >
           {groups.length <= 1 ? (
@@ -151,6 +198,24 @@ export function ModelSelector({
             ))
           )}
           {renderReasoningSlider()}
+          {customGptName && (
+            <>
+              <Separator />
+              <HStack
+                px="4"
+                py="2"
+                gap="2"
+                color="fg.muted"
+                fontSize="xs"
+                data-testid="ModelSelectorGptHint"
+              >
+                <LuInfo aria-hidden="true" />
+                <Text minW="0" wordBreak="break-word">
+                  {t("custom_gpt_model_saved_hint", { name: customGptName })}
+                </Text>
+              </HStack>
+            </>
+          )}
         </Menu.Content>
       </Menu.Positioner>
     </Menu.Root>
