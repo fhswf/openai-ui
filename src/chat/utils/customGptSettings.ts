@@ -1,6 +1,13 @@
-import type { Chat, CustomGpt, Messages, Options } from "../context/types";
+import type {
+  Chat,
+  CustomGpt,
+  Messages,
+  OpenAIOptions,
+  Options,
+} from "../context/types";
 import { FILE_SEARCH_TOOL_PREFIX } from "./fileSearch";
 import { getModelOptions } from "./options";
+import { isMcpAuthorizationIncomplete } from "../hooks/useMcpAuth";
 
 export type CustomGptWarning =
   | { type: "model_unavailable"; model: string }
@@ -41,17 +48,30 @@ function applyCustomGptPrompt(
 }
 
 /**
- * The GPT's tools replace the global selection. Activated document
- * collections stay enabled until GPTs can manage their own knowledge base.
+ * The GPT's tools replace the global selection. Tools that no longer exist or
+ * still need an MCP login are skipped. Activated document collections stay
+ * enabled until GPTs can manage their own knowledge base.
  */
 function applyCustomGptTools(
-  toolsEnabled: Set<string> | undefined,
+  openai: OpenAIOptions,
   gptTools: string[],
+  warnings: CustomGptWarning[],
 ): Set<string> {
-  const documentTools = [...(toolsEnabled ?? [])].filter((key) =>
+  const usableTools = gptTools.filter((key) => {
+    if (!(openai.tools instanceof Map) || !openai.tools.has(key)) {
+      warnings.push({ type: "tool_missing", tool: key });
+      return false;
+    }
+    if (isMcpAuthorizationIncomplete(openai.mcpAuthConfigs?.get(key))) {
+      warnings.push({ type: "mcp_login_required", tool: key });
+      return false;
+    }
+    return true;
+  });
+  const documentTools = [...(openai.toolsEnabled ?? [])].filter((key) =>
     key.startsWith(FILE_SEARCH_TOOL_PREFIX),
   );
-  return new Set([...gptTools, ...documentTools]);
+  return new Set([...usableTools, ...documentTools]);
 }
 
 function resolveCustomGptModel(
@@ -90,7 +110,7 @@ function applyCustomGptOptions(
       model: resolveCustomGptModel(options, model, warnings),
       reasoningEffort: reasoningEffort || options.openai.reasoningEffort,
       toolsEnabled: tools
-        ? applyCustomGptTools(options.openai.toolsEnabled, tools)
+        ? applyCustomGptTools(options.openai, tools, warnings)
         : options.openai.toolsEnabled,
     },
   };

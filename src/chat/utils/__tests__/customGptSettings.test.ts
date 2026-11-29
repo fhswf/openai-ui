@@ -14,6 +14,20 @@ function buildOptions(customGpts: unknown[] = [customGpt]) {
       model: "gpt-5.4-mini",
       reasoningEffort: "medium",
       toolsEnabled: new Set(["Web Search", "File Search: Skript"]),
+      tools: new Map<string, unknown>([
+        ["Web Search", { type: "web_search_preview" }],
+        ["Code Interpreter", { type: "code_interpreter" }],
+        ["FH SWF", { type: "mcp", server_label: "FH_SWF" }],
+      ]),
+      mcpAuthConfigs: new Map([
+        [
+          "FH SWF",
+          {
+            mode: "user-data",
+            userData: { scopes: [{ scope: "email" }], consentGranted: false },
+          },
+        ],
+      ]),
     },
     account: {},
   } as any;
@@ -199,5 +213,32 @@ describe("resolveCustomGptRequest fallbacks", () => {
     const result = resolveCustomGptRequest(options, buildChat("gpt-1"));
 
     expect(result.warnings).toEqual([]);
+  });
+
+  it("skips tools that no longer exist", () => {
+    const options = buildOptions([
+      { ...customGpt, tools: ["Code Interpreter", "Deleted Tool"] },
+    ]);
+
+    const result = resolveCustomGptRequest(options, buildChat("gpt-1"));
+
+    expect(result.options.openai.toolsEnabled.has("Deleted Tool")).toBe(false);
+    expect(result.options.openai.toolsEnabled.has("Code Interpreter")).toBe(
+      true,
+    );
+    expect(result.warnings).toEqual([
+      { type: "tool_missing", tool: "Deleted Tool" },
+    ]);
+  });
+
+  it("skips MCP tools that still need a login", () => {
+    const options = buildOptions([{ ...customGpt, tools: ["FH SWF"] }]);
+
+    const result = resolveCustomGptRequest(options, buildChat("gpt-1"));
+
+    expect(result.options.openai.toolsEnabled.has("FH SWF")).toBe(false);
+    expect(result.warnings).toEqual([
+      { type: "mcp_login_required", tool: "FH SWF" },
+    ]);
   });
 });
