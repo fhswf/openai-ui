@@ -302,6 +302,14 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           custom_gpt_model_selector_label:
             "Select model for {{name}}, currently {{model}}",
           custom_gpt_model_saved_hint: "Saved as default for {{name}}",
+          custom_gpt_notes_available: "notes available",
+          custom_gpt_not_available: "no longer available",
+          custom_gpt_warning_model_unavailable:
+            "“{{model}}” is not available – the default model is used.",
+          custom_gpt_warning_tool_missing:
+            "Tool “{{tool}}” no longer exists and is skipped.",
+          custom_gpt_warning_mcp_login_required:
+            "“{{tool}}” requires a login and is skipped.",
           custom_gpt_own_tools: "Use own tools",
           custom_gpt_own_tools_help:
             "Off: the tools selected in the chat are used. On: only the tools checked here. Enable web search if this GPT should read shared links.",
@@ -843,6 +851,14 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "Modell für {{name}} auswählen, aktuell {{model}}",
           custom_gpt_model_saved_hint:
             "Wird als Standard für {{name}} gespeichert",
+          custom_gpt_notes_available: "Hinweise vorhanden",
+          custom_gpt_not_available: "nicht mehr verfügbar",
+          custom_gpt_warning_model_unavailable:
+            "„{{model}}“ ist nicht verfügbar – es wird das Standardmodell verwendet.",
+          custom_gpt_warning_tool_missing:
+            "Das Tool „{{tool}}“ gibt es nicht mehr und wird übersprungen.",
+          custom_gpt_warning_mcp_login_required:
+            "„{{tool}}“ braucht eine Anmeldung und wird übersprungen.",
           custom_gpt_own_tools: "Eigene Tools festlegen",
           custom_gpt_own_tools_help:
             "Aus: Es gelten die im Chat gewählten Tools. An: Nur die hier angehakten Tools. Aktiviere die Websuche, wenn dieses GPT geteilte Links lesen soll.",

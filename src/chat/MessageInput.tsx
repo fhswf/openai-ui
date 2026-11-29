@@ -57,9 +57,13 @@ export function MessageInput() {
   const { t } = useTranslation();
   const { updateCustomGpt } = useCustomGpts();
   const activeChat = chat?.at(currentChat);
-  const { options: chatOptions, customGpt } = activeChat
+  const {
+    options: chatOptions,
+    customGpt,
+    warnings: customGptWarnings,
+  } = activeChat
     ? resolveCustomGptRequest(options, activeChat)
-    : { options, customGpt: undefined };
+    : { options, customGpt: undefined, warnings: [] };
   const dropRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -456,6 +460,7 @@ export function MessageInput() {
                   ? customGpt.name || t("custom_gpt_default_name")
                   : undefined
               }
+              customGptWarnings={customGptWarnings}
               openai={chatOptions.openai}
               effort={chatOptions.openai.reasoningEffort}
               onModelChange={(model) => {

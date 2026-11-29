@@ -1,4 +1,5 @@
 import {
+  Box,
   Button,
   HStack,
   Menu,
@@ -7,9 +8,11 @@ import {
   Stack,
   Text,
 } from "@chakra-ui/react";
+import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { LuChevronDown, LuInfo, LuSparkles } from "react-icons/lu";
 import type { OpenAIOptions } from "./context/types";
+import type { CustomGptWarning } from "./utils/customGptSettings";
 import {
   getModelOptions,
   getNewerModelIds,
@@ -29,18 +32,61 @@ interface ModelSelectorProps {
   onEffortChange: (_effort: OpenAIOptions["reasoningEffort"]) => void;
   /** Name of the custom GPT whose settings are shown and edited, if any. */
   customGptName?: string;
+  /** Fallbacks applied to the custom GPT's settings, shown as notes. */
+  customGptWarnings?: CustomGptWarning[];
 }
 
 function getTriggerTitle(
   customGptName: string | undefined,
   model: string,
   newerModelHint: string | undefined,
+  notes: string[],
 ): string | undefined {
   const parts = [
     customGptName ? `${customGptName} · ${model}` : undefined,
     newerModelHint,
+    ...notes,
   ].filter(Boolean);
   return parts.length > 0 ? parts.join(" – ") : undefined;
+}
+
+function getWarningText(t: TFunction, warning: CustomGptWarning): string {
+  switch (warning.type) {
+    case "model_unavailable":
+      return t("custom_gpt_warning_model_unavailable", {
+        model: warning.model,
+      });
+    case "tool_missing":
+      return t("custom_gpt_warning_tool_missing", { tool: warning.tool });
+    case "mcp_login_required":
+      return t("custom_gpt_warning_mcp_login_required", {
+        tool: warning.tool,
+      });
+  }
+}
+
+function GptNote({
+  text,
+  highlight = false,
+}: {
+  text: string;
+  highlight?: boolean;
+}) {
+  return (
+    <HStack gap="2" alignItems="flex-start">
+      <Box
+        as="span"
+        flexShrink={0}
+        marginBlockStart="0.5"
+        color={highlight ? "blue.fg" : undefined}
+      >
+        <LuInfo aria-hidden="true" />
+      </Box>
+      <Text minW="0" wordBreak="break-word">
+        {text}
+      </Text>
+    </HStack>
+  );
 }
 
 export function ModelSelector({
@@ -49,8 +95,11 @@ export function ModelSelector({
   onModelChange,
   onEffortChange,
   customGptName,
+  customGptWarnings = [],
 }: ModelSelectorProps) {
   const { t } = useTranslation();
+  const notes = customGptWarnings.map((warning) => getWarningText(t, warning));
+  const hasNotes = notes.length > 0;
   const options = getModelOptions(openai);
   const groups = groupModelOptions(options);
   const newerModelAvailable = getNewerModelIds(options, openai.model).size > 0;
@@ -126,13 +175,14 @@ export function ModelSelector({
             customGptName,
             openai.model,
             newerModelAvailable ? t("newer_model_available") : undefined,
+            notes,
           )}
           aria-label={
             customGptName
               ? t("custom_gpt_model_selector_label", {
                   name: customGptName,
                   model: openai.model,
-                })
+                }) + (hasNotes ? ", " + t("custom_gpt_notes_available") : "")
               : t("model_options") + ": " + openai.model
           }
           data-newer-model-available={newerModelAvailable || undefined}
@@ -153,6 +203,17 @@ export function ModelSelector({
               <Text color="fg.muted" flexShrink={0} whiteSpace="nowrap">
                 · {openai.model}
               </Text>
+              {hasNotes && (
+                <Box
+                  as="span"
+                  boxSize="2"
+                  flexShrink={0}
+                  borderRadius="full"
+                  bg="blue.solid"
+                  aria-hidden="true"
+                  data-testid="ModelSelectorGptNotesDot"
+                />
+              )}
             </>
           ) : (
             <Text
@@ -201,19 +262,23 @@ export function ModelSelector({
           {customGptName && (
             <>
               <Separator />
-              <HStack
+              <Stack
                 px="4"
                 py="2"
-                gap="2"
+                gap="1.5"
                 color="fg.muted"
                 fontSize="xs"
                 data-testid="ModelSelectorGptHint"
               >
-                <LuInfo aria-hidden="true" />
-                <Text minW="0" wordBreak="break-word">
-                  {t("custom_gpt_model_saved_hint", { name: customGptName })}
-                </Text>
-              </HStack>
+                {notes.map((note) => (
+                  <GptNote key={note} text={note} highlight />
+                ))}
+                <GptNote
+                  text={t("custom_gpt_model_saved_hint", {
+                    name: customGptName,
+                  })}
+                />
+              </Stack>
             </>
           )}
         </Menu.Content>
