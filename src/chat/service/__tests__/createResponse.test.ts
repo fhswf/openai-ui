@@ -29,11 +29,14 @@ const customGpt = {
   systemPrompt: "Current GPT prompt",
 };
 
-function buildGlobal(app: number | string) {
+function buildGlobal(
+  app: number | string,
+  gptOverrides: Record<string, unknown> = {},
+) {
   return {
     options: {
       account: {},
-      general: { customGpts: [customGpt] },
+      general: { customGpts: [{ ...customGpt, ...gptOverrides }] },
       openai: {
         apiKey: "test-key",
         baseUrl: "https://api.example.test/v1",
@@ -92,5 +95,59 @@ describe("createResponse request for chats without a custom GPT", () => {
 
     expect(create).toHaveBeenCalledTimes(1);
     expect(create.mock.calls[0][0]).toEqual(globalRequest);
+  });
+});
+
+describe("createResponse request for chats with a custom GPT", () => {
+  beforeEach(() => {
+    create.mockClear();
+  });
+
+  it("uses the current GPT prompt and otherwise the global settings", async () => {
+    await createResponse(buildGlobal("gpt-1"), null);
+
+    expect(create.mock.calls[0][0]).toEqual({
+      ...globalRequest,
+      input: [
+        { role: "system", content: "Current GPT prompt" },
+        { role: "user", content: "Hello" },
+      ],
+    });
+  });
+
+  it("sends the GPT model, reasoning effort and tools", async () => {
+    const global = buildGlobal("gpt-1", {
+      model: "gpt-6-luna",
+      reasoningEffort: "high",
+      tools: ["Code Interpreter"],
+    });
+
+    await createResponse(global, null);
+
+    const request = create.mock.calls[0][0] as typeof globalRequest;
+    expect(request.model).toBe("gpt-6-luna");
+    expect(request.reasoning).toEqual({ effort: "high", summary: "detailed" });
+    expect(request.tools).toEqual([{ type: "code_interpreter" }]);
+  });
+
+  it("omits reasoning for a GPT model without reasoning support", async () => {
+    await createResponse(buildGlobal("gpt-1", { model: "gpt-4.1-mini" }), null);
+
+    const request = create.mock.calls[0][0] as Record<string, unknown>;
+    expect(request.model).toBe("gpt-4.1-mini");
+    expect(request).not.toHaveProperty("reasoning");
+  });
+
+  it("falls back to the global model and skips deleted tools", async () => {
+    const global = buildGlobal("gpt-1", {
+      model: "unknown-model",
+      tools: ["Deleted Tool"],
+    });
+
+    await createResponse(global, null);
+
+    const request = create.mock.calls[0][0] as typeof globalRequest;
+    expect(request.model).toBe("gpt-5.4-mini");
+    expect(request.tools).toEqual([]);
   });
 });
