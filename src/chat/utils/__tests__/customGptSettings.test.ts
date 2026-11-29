@@ -172,3 +172,32 @@ describe("resolveCustomGptRequest tools", () => {
     );
   });
 });
+
+describe("resolveCustomGptRequest fallbacks", () => {
+  it("falls back to the global model for an unavailable model", () => {
+    const options = buildOptions([{ ...customGpt, model: "unknown-model" }]);
+
+    const result = resolveCustomGptRequest(options, buildChat("gpt-1"));
+
+    expect(result.options.openai.model).toBe("gpt-5.4-mini");
+    expect(result.warnings).toEqual([
+      { type: "model_unavailable", model: "unknown-model" },
+    ]);
+  });
+
+  it("falls back to the global model for a retired model", () => {
+    const options = buildOptions([{ ...customGpt, model: "gpt-4.1-nano" }]);
+
+    const result = resolveCustomGptRequest(options, buildChat("gpt-1"));
+
+    expect(result.options.openai.model).toBe("gpt-5.4-mini");
+  });
+
+  it("reports no warnings for an available model", () => {
+    const options = buildOptions([{ ...customGpt, model: "gpt-6-luna" }]);
+
+    const result = resolveCustomGptRequest(options, buildChat("gpt-1"));
+
+    expect(result.warnings).toEqual([]);
+  });
+});

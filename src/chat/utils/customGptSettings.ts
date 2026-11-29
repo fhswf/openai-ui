@@ -1,10 +1,17 @@
 import type { Chat, CustomGpt, Messages, Options } from "../context/types";
 import { FILE_SEARCH_TOOL_PREFIX } from "./fileSearch";
+import { getModelOptions } from "./options";
+
+export type CustomGptWarning =
+  | { type: "model_unavailable"; model: string }
+  | { type: "tool_missing"; tool: string }
+  | { type: "mcp_login_required"; tool: string };
 
 export type ResolvedCustomGptRequest = {
   options: Options;
   messages: Messages;
   customGpt?: CustomGpt;
+  warnings: CustomGptWarning[];
 };
 
 export function findCustomGptForChat(
@@ -47,9 +54,30 @@ function applyCustomGptTools(
   return new Set([...gptTools, ...documentTools]);
 }
 
+function resolveCustomGptModel(
+  options: Options,
+  model: string | undefined,
+  warnings: CustomGptWarning[],
+): string {
+  const globalModel = options.openai.model;
+  if (!model) {
+    return globalModel;
+  }
+  const availableModels = getModelOptions({
+    aiHubModels: options.openai.aiHubModels,
+    model: globalModel,
+  }).map((option) => option.value);
+  if (availableModels.includes(model)) {
+    return model;
+  }
+  warnings.push({ type: "model_unavailable", model });
+  return globalModel;
+}
+
 function applyCustomGptOptions(
   options: Options,
   customGpt: CustomGpt,
+  warnings: CustomGptWarning[],
 ): Options {
   const { model, reasoningEffort, tools } = customGpt;
   if (!model && !reasoningEffort && !tools) {
@@ -59,7 +87,7 @@ function applyCustomGptOptions(
     ...options,
     openai: {
       ...options.openai,
-      model: model || options.openai.model,
+      model: resolveCustomGptModel(options, model, warnings),
       reasoningEffort: reasoningEffort || options.openai.reasoningEffort,
       toolsEnabled: tools
         ? applyCustomGptTools(options.openai.toolsEnabled, tools)
@@ -74,11 +102,13 @@ export function resolveCustomGptRequest(
 ): ResolvedCustomGptRequest {
   const customGpt = findCustomGptForChat(options, chat);
   if (!customGpt) {
-    return { options, messages: chat.messages };
+    return { options, messages: chat.messages, warnings: [] };
   }
+  const warnings: CustomGptWarning[] = [];
   return {
-    options: applyCustomGptOptions(options, customGpt),
+    options: applyCustomGptOptions(options, customGpt, warnings),
     messages: applyCustomGptPrompt(chat.messages, customGpt),
     customGpt,
+    warnings,
   };
 }
