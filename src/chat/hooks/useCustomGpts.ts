@@ -1,0 +1,48 @@
+import { v7 as uuidv7 } from "uuid";
+import { useTranslation } from "react-i18next";
+import { useGlobal } from "../context";
+import { OptionActionType } from "../context/types";
+import type { CustomGpt } from "../context/types";
+
+/** Read and change the user's custom GPTs stored in the general options. */
+export function useCustomGpts() {
+  const { options, setOptions } = useGlobal();
+  const { t } = useTranslation();
+  const customGpts: CustomGpt[] = Array.isArray(options.general.customGpts)
+    ? options.general.customGpts
+    : [];
+
+  const saveCustomGpts = (nextCustomGpts: CustomGpt[]) => {
+    setOptions({
+      type: OptionActionType.GENERAL,
+      data: { customGpts: nextCustomGpts },
+    });
+  };
+
+  const updateCustomGpt = (id: string, update: Partial<CustomGpt>) => {
+    saveCustomGpts(
+      customGpts.map((customGpt) =>
+        customGpt.id === id ? { ...customGpt, ...update } : customGpt,
+      ),
+    );
+  };
+
+  const addCustomGpt = () => {
+    saveCustomGpts([
+      ...customGpts,
+      {
+        id: uuidv7(),
+        name: t("custom_gpt_default_name"),
+        systemPrompt: "",
+        sharePurpose: "",
+        shareTitle: "",
+      },
+    ]);
+  };
+
+  const removeCustomGpt = (id: string) => {
+    saveCustomGpts(customGpts.filter((customGpt) => customGpt.id !== id));
+  };
+
+  return { customGpts, updateCustomGpt, addCustomGpt, removeCustomGpt };
+}

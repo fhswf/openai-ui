@@ -10,12 +10,11 @@ import {
   Text,
   Textarea,
 } from "@chakra-ui/react";
-import { v7 as uuidv7 } from "uuid";
 import { useTranslation } from "react-i18next";
 import { MdAdd, MdDeleteOutline } from "react-icons/md";
 import { Switch } from "../components/ui/switch";
 import { useGlobal } from "./context";
-import { useOptions } from "./hooks";
+import { useCustomGpts } from "./hooks";
 import type { CustomGpt } from "./context/types";
 import {
   getModelOptions,
@@ -245,41 +244,9 @@ function CustomGptCard({
 }
 
 export function CustomGptSettings() {
-  const { options } = useGlobal();
-  const { setGeneral } = useOptions();
   const { t } = useTranslation();
-  const customGpts = Array.isArray(options.general.customGpts)
-    ? options.general.customGpts
-    : [];
-
-  const updateCustomGpt = (id: string, update: Partial<CustomGpt>) => {
-    setGeneral({
-      customGpts: customGpts.map((customGpt) =>
-        customGpt.id === id ? { ...customGpt, ...update } : customGpt
-      ),
-    });
-  };
-
-  const addCustomGpt = () => {
-    setGeneral({
-      customGpts: [
-        ...customGpts,
-        {
-          id: uuidv7(),
-          name: t("custom_gpt_default_name"),
-          systemPrompt: "",
-          sharePurpose: "",
-          shareTitle: "",
-        },
-      ],
-    });
-  };
-
-  const removeCustomGpt = (id: string) => {
-    setGeneral({
-      customGpts: customGpts.filter((customGpt) => customGpt.id !== id),
-    });
-  };
+  const { customGpts, updateCustomGpt, addCustomGpt, removeCustomGpt } =
+    useCustomGpts();
 
   return (
     <Stack gap="3" paddingBlockStart="2em" data-tour="custom-gpt-settings">
