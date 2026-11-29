@@ -85,6 +85,12 @@ function CustomGptModelField({
 }: CustomGptFieldProps) {
   const { t } = useTranslation();
   const { options } = useGlobal();
+  const modelOptions = getModelOptions(options.openai);
+  const unavailableModel =
+    customGpt.model &&
+    !modelOptions.some((option) => option.value === customGpt.model)
+      ? customGpt.model
+      : undefined;
   return (
     <Field.Root>
       <Field.Label>{t("custom_gpt_model")}</Field.Label>
@@ -100,15 +106,26 @@ function CustomGptModelField({
           <option value="">
             {t("custom_gpt_use_global", { value: options.openai.model })}
           </option>
-          {getModelOptions(options.openai).map((option) => (
+          {modelOptions.map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}
             </option>
           ))}
+          {unavailableModel && (
+            <option value={unavailableModel}>
+              {unavailableModel} ({t("custom_gpt_not_available")})
+            </option>
+          )}
         </NativeSelect.Field>
         <NativeSelect.Indicator />
       </NativeSelect.Root>
-      <Field.HelperText>{t("custom_gpt_model_help")}</Field.HelperText>
+      <Field.HelperText>
+        {unavailableModel
+          ? t("custom_gpt_warning_model_unavailable", {
+              model: unavailableModel,
+            })
+          : t("custom_gpt_model_help")}
+      </Field.HelperText>
     </Field.Root>
   );
 }
@@ -164,6 +181,11 @@ function CustomGptToolsField({
       ? [...options.openai.tools.keys()].filter(isRegularTool)
       : [];
   const gptTools = customGpt.tools;
+  // Tools the GPT still lists although they were deleted; shown so they can
+  // be unchecked.
+  const missingTools = (gptTools ?? []).filter(
+    (key) => isRegularTool(key) && !availableTools.includes(key),
+  );
 
   const setOwnTools = (enabled: boolean) => {
     updateCustomGpt(customGpt.id, {
@@ -209,6 +231,23 @@ function CustomGptToolsField({
               }
             >
               {key}
+            </Checkbox>
+          ))}
+          {missingTools.map((key) => (
+            <Checkbox
+              key={key}
+              checked
+              onCheckedChange={(event) =>
+                toggleTool(key, event.checked === true)
+              }
+              data-testid="CustomGptMissingTool"
+            >
+              <Text as="span" color="fg.muted" textDecoration="line-through">
+                {key}
+              </Text>{" "}
+              <Text as="span" color="fg.muted" fontSize="xs">
+                ({t("custom_gpt_not_available")})
+              </Text>
             </Checkbox>
           ))}
         </Stack>
