@@ -19,6 +19,7 @@ import {
   Menu,
   Popover,
   Heading,
+  Separator,
 } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
 import { IoLogoMarkdown } from "react-icons/io5";
@@ -26,6 +27,7 @@ import { BiSolidFileJson } from "react-icons/bi";
 import {
   LuDownload,
   LuEllipsis,
+  LuInfo,
   LuMessageSquarePlus,
   LuMenu,
   LuSettings,
@@ -34,7 +36,7 @@ import {
 import { MdVpnKey } from "react-icons/md";
 import { useGlobal } from "./context";
 import { useApps } from "./apps/context";
-import { useMessage } from "./hooks";
+import { useActiveCustomGpt, useCustomGpts, useMessage } from "./hooks";
 import { classnames } from "../components/utils";
 import styles from "./style/menu.module.less";
 import chatStyles from "./style/chat.module.less";
@@ -262,9 +264,12 @@ interface ChatOptionsMenuContentProps {
   setOptions: GlobalActions["setOptions"];
   tools: Map<string, Tool>;
   toolsEnabled: Set<string>;
+  /** Set when the menu shows and edits the tools of a custom GPT. */
+  customGptName?: string;
 }
 
 function ChatOptionsMenuContent({
+  customGptName,
   mcpTools,
   onConfigureImageGeneration,
   onEditMcp,
@@ -303,6 +308,26 @@ function ChatOptionsMenuContent({
             onEditMcp={onEditMcp}
             onToolChange={onToolChange}
           />
+          {customGptName && (
+            <>
+              <Separator />
+              <HStack
+                px="3"
+                py="2"
+                gap="2"
+                maxW="20rem"
+                color="fg.muted"
+                fontSize="xs"
+                data-testid="ChatOptionsGptHint"
+              >
+                <LuInfo aria-hidden="true" />
+                <Text minW="0" wordBreak="break-word">
+                  {t("custom_gpt_model_saved_hint", { name: customGptName })}
+                </Text>
+              </HStack>
+              <Separator />
+            </>
+          )}
           <DocumentsMenu onManage={onManageVectorStores} />
         </Menu.Content>
       </Menu.Positioner>
@@ -428,9 +453,49 @@ function useChatOptionsMenuState({
   });
 }
 
+/**
+ * In chats with a custom GPT that sets its own tools, the tool menu shows and
+ * edits the GPT's tools instead of the global selection.
+ */
+function useCustomGptToolSelection(menuState: ChatOptionsMenuState) {
+  const { t } = useTranslation();
+  const activeGpt = useActiveCustomGpt();
+  const { updateCustomGpt } = useCustomGpts();
+  const gptTools = activeGpt?.tools;
+
+  if (!activeGpt || !gptTools) {
+    return {
+      customGptName: undefined,
+      onToolChange: menuState.handleToolChange,
+      toolsEnabled: menuState.toolsEnabled,
+    };
+  }
+
+  const onToolChange: React.Dispatch<ToolChangeRequest> = ({
+    checkedChange,
+    key,
+  }) => {
+    const checked =
+      typeof checkedChange === "boolean"
+        ? checkedChange
+        : checkedChange.checked === true;
+    const otherTools = gptTools.filter((tool) => tool !== key);
+    updateCustomGpt(activeGpt.id, {
+      tools: checked ? [...otherTools, key] : otherTools,
+    });
+  };
+
+  return {
+    customGptName: activeGpt.name || t("custom_gpt_default_name"),
+    onToolChange,
+    toolsEnabled: new Set(gptTools),
+  };
+}
+
 function ChatOptionsMenu({ openai, setOptions, user }: ChatOptionsMenuProps) {
   const { t } = useTranslation();
   const menuState = useChatOptionsMenuState({ openai, setOptions, t, user });
+  const toolSelection = useCustomGptToolSelection(menuState);
   const [vectorStoresOpen, setVectorStoresOpen] = useState(false);
   const [imageGenerationSettingsOpen, setImageGenerationSettingsOpen] =
     useState(false);
@@ -452,17 +517,18 @@ function ChatOptionsMenu({ openai, setOptions, user }: ChatOptionsMenuProps) {
   return (
     <>
       <ChatOptionsMenuContent
+        customGptName={toolSelection.customGptName}
         mcpTools={menuState.mcpTools}
         onConfigureImageGeneration={() =>
           setImageGenerationSettingsOpen(true)
         }
         onEditMcp={menuState.handleOpenMcp}
         onManageVectorStores={() => setVectorStoresOpen(true)}
-        onToolChange={menuState.handleToolChange}
+        onToolChange={toolSelection.onToolChange}
         openai={openai}
         setOptions={setOptions}
         tools={menuState.tools}
-        toolsEnabled={menuState.toolsEnabled}
+        toolsEnabled={toolSelection.toolsEnabled}
       />
 
       <McpServicesDialog
@@ -476,10 +542,10 @@ function ChatOptionsMenu({ openai, setOptions, user }: ChatOptionsMenuProps) {
         onEditTool={menuState.handleEditTool}
         onOpenChange={menuState.setDialogOpen}
         onSave={menuState.handleSave}
-        onToolChange={menuState.handleToolChange}
+        onToolChange={toolSelection.onToolChange}
         open={menuState.dialogOpen}
         setForm={menuState.setForm}
-        toolsEnabled={menuState.toolsEnabled}
+        toolsEnabled={toolSelection.toolsEnabled}
         user={user}
       />
 

@@ -3,6 +3,14 @@ import { useTranslation } from "react-i18next";
 import { useGlobal } from "../context";
 import { OptionActionType } from "../context/types";
 import type { CustomGpt } from "../context/types";
+import { findCustomGptForChat } from "../utils/customGptSettings";
+
+/** The custom GPT of the chat that is currently open, if any. */
+export function useActiveCustomGpt(): CustomGpt | undefined {
+  const { options, chat, currentChat } = useGlobal();
+  const activeChat = chat?.at(currentChat);
+  return activeChat ? findCustomGptForChat(options, activeChat) : undefined;
+}
 
 /** Read and change the user's custom GPTs stored in the general options. */
 export function useCustomGpts() {
