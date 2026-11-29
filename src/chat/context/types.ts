@@ -47,6 +47,11 @@ export type CustomGpt = {
   model?: string;
   /** Reasoning effort for chats with this GPT. Undefined uses the global effort. */
   reasoningEffort?: OpenAIOptions["reasoningEffort"];
+  /**
+   * Keys of `options.openai.tools` enabled in chats with this GPT.
+   * Undefined uses the global tool selection; an empty list disables all tools.
+   */
+  tools?: string[];
 };
 
 export type SharedTargetContent = {

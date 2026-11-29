@@ -10,7 +10,11 @@ const customGpt = {
 function buildOptions(customGpts: unknown[] = [customGpt]) {
   return {
     general: { customGpts },
-    openai: { model: "gpt-5.4-mini", reasoningEffort: "medium" },
+    openai: {
+      model: "gpt-5.4-mini",
+      reasoningEffort: "medium",
+      toolsEnabled: new Set(["Web Search", "File Search: Skript"]),
+    },
     account: {},
   } as any;
 }
@@ -123,5 +127,48 @@ describe("resolveCustomGptRequest options", () => {
     const result = resolveCustomGptRequest(options, buildChat("gpt-1"));
 
     expect(result.options.openai.model).toBe("gpt-6-luna");
+  });
+});
+
+describe("resolveCustomGptRequest tools", () => {
+  it("keeps the global tools when the GPT sets no tools", () => {
+    const options = buildOptions();
+
+    const result = resolveCustomGptRequest(options, buildChat("gpt-1"));
+
+    expect(result.options.openai.toolsEnabled).toBe(
+      options.openai.toolsEnabled,
+    );
+  });
+
+  it("uses the GPT tools instead of the global tools", () => {
+    const options = buildOptions([
+      { ...customGpt, tools: ["Code Interpreter"] },
+    ]);
+
+    const result = resolveCustomGptRequest(options, buildChat("gpt-1"));
+
+    expect(result.options.openai.toolsEnabled.has("Code Interpreter")).toBe(
+      true,
+    );
+    expect(result.options.openai.toolsEnabled.has("Web Search")).toBe(false);
+  });
+
+  it("disables all tools for an empty GPT tool list", () => {
+    const options = buildOptions([{ ...customGpt, tools: [] }]);
+
+    const result = resolveCustomGptRequest(options, buildChat("gpt-1"));
+
+    expect(result.options.openai.toolsEnabled.has("Web Search")).toBe(false);
+  });
+
+  it("keeps enabled document collections", () => {
+    const options = buildOptions([{ ...customGpt, tools: [] }]);
+
+    const result = resolveCustomGptRequest(options, buildChat("gpt-1"));
+
+    expect(result.options.openai.toolsEnabled.has("File Search: Skript")).toBe(
+      true,
+    );
   });
 });

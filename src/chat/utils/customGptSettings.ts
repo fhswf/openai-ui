@@ -1,4 +1,5 @@
 import type { Chat, CustomGpt, Messages, Options } from "../context/types";
+import { FILE_SEARCH_TOOL_PREFIX } from "./fileSearch";
 
 export type ResolvedCustomGptRequest = {
   options: Options;
@@ -32,20 +33,37 @@ function applyCustomGptPrompt(
   );
 }
 
+/**
+ * The GPT's tools replace the global selection. Activated document
+ * collections stay enabled until GPTs can manage their own knowledge base.
+ */
+function applyCustomGptTools(
+  toolsEnabled: Set<string> | undefined,
+  gptTools: string[],
+): Set<string> {
+  const documentTools = [...(toolsEnabled ?? [])].filter((key) =>
+    key.startsWith(FILE_SEARCH_TOOL_PREFIX),
+  );
+  return new Set([...gptTools, ...documentTools]);
+}
+
 function applyCustomGptOptions(
   options: Options,
   customGpt: CustomGpt,
 ): Options {
-  if (!customGpt.model && !customGpt.reasoningEffort) {
+  const { model, reasoningEffort, tools } = customGpt;
+  if (!model && !reasoningEffort && !tools) {
     return options;
   }
   return {
     ...options,
     openai: {
       ...options.openai,
-      model: customGpt.model || options.openai.model,
-      reasoningEffort:
-        customGpt.reasoningEffort || options.openai.reasoningEffort,
+      model: model || options.openai.model,
+      reasoningEffort: reasoningEffort || options.openai.reasoningEffort,
+      toolsEnabled: tools
+        ? applyCustomGptTools(options.openai.toolsEnabled, tools)
+        : options.openai.toolsEnabled,
     },
   };
 }
