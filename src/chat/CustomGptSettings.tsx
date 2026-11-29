@@ -42,6 +42,7 @@ function CustomGptNameField({
     <Field.Root>
       <Field.Label>{t("custom_gpt_name")}</Field.Label>
       <Input
+        maxLength={32}
         value={customGpt.name}
         onChange={(event) =>
           updateCustomGpt(customGpt.id, { name: event.target.value })
