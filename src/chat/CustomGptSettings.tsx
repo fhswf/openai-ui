@@ -13,6 +13,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { MdAdd, MdDeleteOutline } from "react-icons/md";
 import { Switch } from "../components/ui/switch";
+import { Checkbox } from "../components/ui/checkbox";
 import { useGlobal } from "./context";
 import { useCustomGpts } from "./hooks";
 import type { CustomGpt } from "./context/types";
@@ -21,6 +22,7 @@ import {
   reasoningEfforts,
   supportsReasoningEffort,
 } from "./utils/options";
+import { FILE_SEARCH_TOOL_PREFIX } from "./utils/fileSearch";
 
 type CustomGptCardProps = {
   customGpt: CustomGpt;
@@ -32,6 +34,8 @@ type CustomGptFieldProps = Pick<
   CustomGptCardProps,
   "customGpt" | "updateCustomGpt"
 >;
+
+const isRegularTool = (key: string) => !key.startsWith(FILE_SEARCH_TOOL_PREFIX);
 
 function CustomGptNameField({
   customGpt,
@@ -128,8 +132,7 @@ function CustomGptReasoningField({
           onChange={(event) =>
             updateCustomGpt(customGpt.id, {
               reasoningEffort: (event.target.value || undefined) as
-                | CustomGpt["reasoningEffort"]
-                | undefined,
+                CustomGpt["reasoningEffort"] | undefined,
             })
           }
         >
@@ -150,6 +153,70 @@ function CustomGptReasoningField({
   );
 }
 
+function CustomGptToolsField({
+  customGpt,
+  updateCustomGpt,
+}: CustomGptFieldProps) {
+  const { t } = useTranslation();
+  const { options } = useGlobal();
+  const availableTools =
+    options.openai.tools instanceof Map
+      ? [...options.openai.tools.keys()].filter(isRegularTool)
+      : [];
+  const gptTools = customGpt.tools;
+
+  const setOwnTools = (enabled: boolean) => {
+    updateCustomGpt(customGpt.id, {
+      tools: enabled
+        ? [...(options.openai.toolsEnabled ?? [])].filter(isRegularTool)
+        : undefined,
+    });
+  };
+
+  const toggleTool = (key: string, checked: boolean) => {
+    const current = gptTools ?? [];
+    updateCustomGpt(customGpt.id, {
+      tools: checked
+        ? [...current, key]
+        : current.filter((tool) => tool !== key),
+    });
+  };
+
+  return (
+    <Stack gap="2">
+      <Field.Root>
+        <Switch
+          checked={gptTools !== undefined}
+          onCheckedChange={(event) => setOwnTools(event.checked)}
+        >
+          {t("custom_gpt_own_tools")}
+        </Switch>
+        <Field.HelperText>{t("custom_gpt_own_tools_help")}</Field.HelperText>
+      </Field.Root>
+      {gptTools && (
+        <Stack
+          gap="2"
+          paddingInlineStart="2"
+          role="group"
+          aria-label={t("custom_gpt_own_tools")}
+        >
+          {availableTools.map((key) => (
+            <Checkbox
+              key={key}
+              checked={gptTools.includes(key)}
+              onCheckedChange={(event) =>
+                toggleTool(key, event.checked === true)
+              }
+            >
+              {key}
+            </Checkbox>
+          ))}
+        </Stack>
+      )}
+    </Stack>
+  );
+}
+
 function CustomGptSharePurposeField({
   customGpt,
   updateCustomGpt,
@@ -165,9 +232,7 @@ function CustomGptSharePurposeField({
           updateCustomGpt(customGpt.id, { sharePurpose: event.target.value })
         }
       />
-      <Field.HelperText>
-        {t("custom_gpt_share_purpose_help")}
-      </Field.HelperText>
+      <Field.HelperText>{t("custom_gpt_share_purpose_help")}</Field.HelperText>
     </Field.Root>
   );
 }
@@ -227,6 +292,7 @@ function CustomGptCard({
           <CustomGptPromptField {...{ customGpt, updateCustomGpt }} />
           <CustomGptModelField {...{ customGpt, updateCustomGpt }} />
           <CustomGptReasoningField {...{ customGpt, updateCustomGpt }} />
+          <CustomGptToolsField {...{ customGpt, updateCustomGpt }} />
           <CustomGptSharePurposeField {...{ customGpt, updateCustomGpt }} />
           <CustomGptShareTitleField {...{ customGpt, updateCustomGpt }} />
           <CustomGptBotStartsField {...{ customGpt, updateCustomGpt }} />
