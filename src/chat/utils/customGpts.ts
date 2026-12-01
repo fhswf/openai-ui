@@ -20,7 +20,12 @@ export function duplicateCustomGpt(
     0,
     CUSTOM_GPT_NAME_MAX_LENGTH - suffix.length,
   );
-  const copy: CustomGpt = { ...original, id: newId, name: baseName + suffix };
+  const copy: CustomGpt = {
+    ...original,
+    id: newId,
+    name: baseName + suffix,
+    favorite: undefined,
+  };
   return [
     ...customGpts.slice(0, index + 1),
     copy,
@@ -44,4 +49,15 @@ export function moveCustomGpt(
   const next = [...customGpts];
   [next[index], next[target]] = [next[target], next[index]];
   return next;
+}
+
+/** Splits GPTs into favorites and the rest, keeping their order. */
+export function splitFavoriteCustomGpts(customGpts: CustomGpt[]): {
+  favorites: CustomGpt[];
+  others: CustomGpt[];
+} {
+  return {
+    favorites: customGpts.filter((customGpt) => customGpt.favorite),
+    others: customGpts.filter((customGpt) => !customGpt.favorite),
+  };
 }

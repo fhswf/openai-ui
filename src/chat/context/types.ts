@@ -52,6 +52,8 @@ export type CustomGpt = {
    * Undefined uses the global tool selection; an empty list disables all tools.
    */
   tools?: string[];
+  /** Shown at the top of the app list. */
+  favorite?: boolean;
 };
 
 export type SharedTargetContent = {

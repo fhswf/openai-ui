@@ -1,5 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { duplicateCustomGpt, moveCustomGpt } from "../customGpts";
+import {
+  duplicateCustomGpt,
+  moveCustomGpt,
+  splitFavoriteCustomGpts,
+} from "../customGpts";
 
 const gptA = {
   id: "a",
@@ -46,6 +50,14 @@ describe("duplicateCustomGpt", () => {
 
     expect(duplicateCustomGpt(list, "unknown", "copy", "(Kopie)")).toBe(list);
   });
+
+  it("does not copy the favorite flag", () => {
+    const favoriteGpt = { ...gptA, favorite: true };
+
+    const result = duplicateCustomGpt([favoriteGpt], "a", "copy", "(Kopie)");
+
+    expect(result[1].favorite).toBeUndefined();
+  });
 });
 
 describe("moveCustomGpt", () => {
@@ -76,5 +88,35 @@ describe("moveCustomGpt", () => {
     moveCustomGpt(list, "b", "up");
 
     expect(ids(list)).toEqual(["a", "b", "c"]);
+  });
+});
+
+describe("splitFavoriteCustomGpts", () => {
+  it("splits favorites from the other GPTs", () => {
+    const list = [gptA, { ...gptB, favorite: true }, gptC];
+
+    const { favorites, others } = splitFavoriteCustomGpts(list);
+
+    expect(favorites.map((gpt) => gpt.id)).toEqual(["b"]);
+    expect(others.map((gpt) => gpt.id)).toEqual(["a", "c"]);
+  });
+
+  it("keeps the order within each group", () => {
+    const list = [
+      { ...gptC, favorite: true },
+      gptB,
+      { ...gptA, favorite: true },
+    ];
+
+    const { favorites } = splitFavoriteCustomGpts(list);
+
+    expect(favorites.map((gpt) => gpt.id)).toEqual(["c", "a"]);
+  });
+
+  it("returns no favorites when none are marked", () => {
+    const { favorites, others } = splitFavoriteCustomGpts([gptA, gptB]);
+
+    expect(favorites).toEqual([]);
+    expect(others).toHaveLength(2);
   });
 });

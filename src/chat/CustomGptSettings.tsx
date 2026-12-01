@@ -13,7 +13,7 @@ import {
 } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
 import { MdAdd, MdDeleteOutline } from "react-icons/md";
-import { LuArrowDown, LuArrowUp, LuCopy } from "react-icons/lu";
+import { LuArrowDown, LuArrowUp, LuCopy, LuStar } from "react-icons/lu";
 import { Switch } from "../components/ui/switch";
 import { Checkbox } from "../components/ui/checkbox";
 import { useGlobal } from "./context";
@@ -354,6 +354,20 @@ function CustomGptCard({
           <CustomGptBotStartsField {...{ customGpt, updateCustomGpt }} />
           <HStack justify="space-between" gap="2" flexWrap="wrap">
             <HStack gap="2">
+              <Button
+                variant={customGpt.favorite ? "subtle" : "outline"}
+                colorPalette={customGpt.favorite ? "yellow" : undefined}
+                aria-pressed={customGpt.favorite ?? false}
+                onClick={() =>
+                  updateCustomGpt(customGpt.id, {
+                    favorite: customGpt.favorite ? undefined : true,
+                  })
+                }
+                data-testid="CustomGptFavoriteBtn"
+              >
+                <LuStar fill={customGpt.favorite ? "currentColor" : "none"} />{" "}
+                {t("custom_gpt_favorite")}
+              </Button>
               <Button
                 variant="outline"
                 disabled={isFirst}
