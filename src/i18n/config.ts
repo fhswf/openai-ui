@@ -315,6 +315,8 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
             "Off: the tools selected in the chat are used. On: only the tools checked here. Enable web search if this GPT should read shared links.",
           custom_gpt_add: "Add custom GPT",
           custom_gpt_delete: "Delete",
+          custom_gpt_duplicate: "Duplicate",
+          custom_gpt_copy_suffix: "(copy)",
           share_target_title: "Use shared content",
           share_target_description:
             "Choose a custom GPT to work with the shared page or document.",
@@ -864,6 +866,8 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "Aus: Es gelten die im Chat gewählten Tools. An: Nur die hier angehakten Tools. Aktiviere die Websuche, wenn dieses GPT geteilte Links lesen soll.",
           custom_gpt_add: "GPT hinzufügen",
           custom_gpt_delete: "Löschen",
+          custom_gpt_duplicate: "Duplizieren",
+          custom_gpt_copy_suffix: "(Kopie)",
           share_target_title: "Geteilten Inhalt verwenden",
           share_target_description:
             "Wähle ein benutzerdefiniertes GPT für die geteilte Webseite oder das Dokument.",

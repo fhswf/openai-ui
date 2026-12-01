@@ -4,6 +4,7 @@ import { useGlobal } from "../context";
 import { OptionActionType } from "../context/types";
 import type { CustomGpt } from "../context/types";
 import { findCustomGptForChat } from "../utils/customGptSettings";
+import { duplicateCustomGpt as insertCustomGptCopy } from "../utils/customGpts";
 
 /** The custom GPT of the chat that is currently open, if any. */
 export function useActiveCustomGpt(): CustomGpt | undefined {
@@ -52,5 +53,22 @@ export function useCustomGpts() {
     saveCustomGpts(customGpts.filter((customGpt) => customGpt.id !== id));
   };
 
-  return { customGpts, updateCustomGpt, addCustomGpt, removeCustomGpt };
+  const duplicateCustomGpt = (id: string) => {
+    saveCustomGpts(
+      insertCustomGptCopy(
+        customGpts,
+        id,
+        uuidv7(),
+        t("custom_gpt_copy_suffix"),
+      ),
+    );
+  };
+
+  return {
+    customGpts,
+    updateCustomGpt,
+    addCustomGpt,
+    removeCustomGpt,
+    duplicateCustomGpt,
+  };
 }

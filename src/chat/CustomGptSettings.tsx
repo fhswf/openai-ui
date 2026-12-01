@@ -4,6 +4,7 @@ import {
   Card,
   Field,
   Heading,
+  HStack,
   Input,
   NativeSelect,
   Stack,
@@ -12,6 +13,7 @@ import {
 } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
 import { MdAdd, MdDeleteOutline } from "react-icons/md";
+import { LuCopy } from "react-icons/lu";
 import { Switch } from "../components/ui/switch";
 import { Checkbox } from "../components/ui/checkbox";
 import { useGlobal } from "./context";
@@ -23,11 +25,13 @@ import {
   supportsReasoningEffort,
 } from "./utils/options";
 import { FILE_SEARCH_TOOL_PREFIX } from "./utils/fileSearch";
+import { CUSTOM_GPT_NAME_MAX_LENGTH } from "./utils/customGpts";
 
 type CustomGptCardProps = {
   customGpt: CustomGpt;
   updateCustomGpt: (id: string, update: Partial<CustomGpt>) => void;
   removeCustomGpt: (id: string) => void;
+  duplicateCustomGpt: (id: string) => void;
 };
 
 type CustomGptFieldProps = Pick<
@@ -46,7 +50,7 @@ function CustomGptNameField({
     <Field.Root>
       <Field.Label>{t("custom_gpt_name")}</Field.Label>
       <Input
-        maxLength={32}
+        maxLength={CUSTOM_GPT_NAME_MAX_LENGTH}
         value={customGpt.name}
         onChange={(event) =>
           updateCustomGpt(customGpt.id, { name: event.target.value })
@@ -321,10 +325,16 @@ function CustomGptCard({
   customGpt,
   updateCustomGpt,
   removeCustomGpt,
+  duplicateCustomGpt,
 }: CustomGptCardProps) {
   const { t } = useTranslation();
   return (
     <Card.Root variant="outline">
+      <Card.Header paddingBlockEnd="0">
+        <Text fontWeight="semibold" minW="0" truncate>
+          {customGpt.name || t("custom_gpt_default_name")}
+        </Text>
+      </Card.Header>
       <Card.Body>
         <Stack gap="4">
           <CustomGptNameField {...{ customGpt, updateCustomGpt }} />
@@ -335,14 +345,22 @@ function CustomGptCard({
           <CustomGptSharePurposeField {...{ customGpt, updateCustomGpt }} />
           <CustomGptShareTitleField {...{ customGpt, updateCustomGpt }} />
           <CustomGptBotStartsField {...{ customGpt, updateCustomGpt }} />
-          <Button
-            alignSelf="flex-end"
-            variant="outline"
-            colorPalette="red"
-            onClick={() => removeCustomGpt(customGpt.id)}
-          >
-            <MdDeleteOutline /> {t("custom_gpt_delete")}
-          </Button>
+          <HStack justify="flex-end" gap="2" flexWrap="wrap">
+            <Button
+              variant="outline"
+              onClick={() => duplicateCustomGpt(customGpt.id)}
+              data-testid="CustomGptDuplicateBtn"
+            >
+              <LuCopy /> {t("custom_gpt_duplicate")}
+            </Button>
+            <Button
+              variant="outline"
+              colorPalette="red"
+              onClick={() => removeCustomGpt(customGpt.id)}
+            >
+              <MdDeleteOutline /> {t("custom_gpt_delete")}
+            </Button>
+          </HStack>
         </Stack>
       </Card.Body>
     </Card.Root>
@@ -351,8 +369,13 @@ function CustomGptCard({
 
 export function CustomGptSettings() {
   const { t } = useTranslation();
-  const { customGpts, updateCustomGpt, addCustomGpt, removeCustomGpt } =
-    useCustomGpts();
+  const {
+    customGpts,
+    updateCustomGpt,
+    addCustomGpt,
+    removeCustomGpt,
+    duplicateCustomGpt,
+  } = useCustomGpts();
 
   return (
     <Stack gap="3" paddingBlockStart="2em" data-tour="custom-gpt-settings">
@@ -365,6 +388,7 @@ export function CustomGptSettings() {
           customGpt={customGpt}
           updateCustomGpt={updateCustomGpt}
           removeCustomGpt={removeCustomGpt}
+          duplicateCustomGpt={duplicateCustomGpt}
         />
       ))}
 
