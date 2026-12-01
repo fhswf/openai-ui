@@ -32,6 +32,8 @@ export type GeneralOptions = {
   zkLazyHistory: boolean;
   /** User-defined system prompts that can be selected for shared content. */
   customGpts?: CustomGpt[];
+  /** GPT preselected when content is shared to the app. */
+  defaultCustomGptId?: string;
 };
 
 export type CustomGpt = {

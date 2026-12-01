@@ -3,6 +3,7 @@ import {
   duplicateCustomGpt,
   moveCustomGpt,
   splitFavoriteCustomGpts,
+  getInitialShareGptId
 } from "../customGpts";
 
 const gptA = {
@@ -118,5 +119,25 @@ describe("splitFavoriteCustomGpts", () => {
 
     expect(favorites).toEqual([]);
     expect(others).toHaveLength(2);
+  });
+});
+
+describe("getInitialShareGptId", () => {
+  const list = [gptA, gptB, gptC];
+
+  it("uses the default GPT", () => {
+    expect(getInitialShareGptId(list, "b")).toBe("b");
+  });
+
+  it("falls back to the first GPT when the default was deleted", () => {
+    expect(getInitialShareGptId(list, "deleted")).toBe("a");
+  });
+
+  it("uses the first GPT without a default", () => {
+    expect(getInitialShareGptId(list)).toBe("a");
+  });
+
+  it("returns an empty id without GPTs", () => {
+    expect(getInitialShareGptId([], "b")).toBe("");
   });
 });

@@ -13,7 +13,13 @@ import {
 } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
 import { MdAdd, MdDeleteOutline } from "react-icons/md";
-import { LuArrowDown, LuArrowUp, LuCopy, LuStar } from "react-icons/lu";
+import {
+  LuArrowDown,
+  LuArrowUp,
+  LuCopy,
+  LuShare2,
+  LuStar,
+} from "react-icons/lu";
 import { Switch } from "../components/ui/switch";
 import { Checkbox } from "../components/ui/checkbox";
 import { useGlobal } from "./context";
@@ -36,6 +42,8 @@ type CustomGptCardProps = {
   moveCustomGpt: (id: string, direction: MoveDirection) => void;
   isFirst: boolean;
   isLast: boolean;
+  isDefault: boolean;
+  setDefaultCustomGpt: (id: string | undefined) => void;
 };
 
 type CustomGptFieldProps = Pick<
@@ -333,6 +341,8 @@ function CustomGptCard({
   moveCustomGpt,
   isFirst,
   isLast,
+  isDefault,
+  setDefaultCustomGpt,
 }: CustomGptCardProps) {
   const { t } = useTranslation();
   return (
@@ -367,6 +377,17 @@ function CustomGptCard({
               >
                 <LuStar fill={customGpt.favorite ? "currentColor" : "none"} />{" "}
                 {t("custom_gpt_favorite")}
+              </Button>
+              <Button
+                variant={isDefault ? "subtle" : "outline"}
+                colorPalette={isDefault ? "blue" : undefined}
+                aria-pressed={isDefault}
+                onClick={() =>
+                  setDefaultCustomGpt(isDefault ? undefined : customGpt.id)
+                }
+                data-testid="CustomGptDefaultShareBtn"
+              >
+                <LuShare2 /> {t("custom_gpt_default_share")}
               </Button>
               <Button
                 variant="outline"
@@ -417,6 +438,8 @@ export function CustomGptSettings() {
     removeCustomGpt,
     duplicateCustomGpt,
     moveCustomGpt,
+    defaultCustomGptId,
+    setDefaultCustomGpt,
   } = useCustomGpts();
 
   return (
@@ -434,6 +457,8 @@ export function CustomGptSettings() {
           moveCustomGpt={moveCustomGpt}
           isFirst={index === 0}
           isLast={index === customGpts.length - 1}
+          isDefault={customGpt.id === defaultCustomGptId}
+          setDefaultCustomGpt={setDefaultCustomGpt}
         />
       ))}
 

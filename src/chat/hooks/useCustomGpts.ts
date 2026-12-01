@@ -53,8 +53,25 @@ export function useCustomGpts() {
     ]);
   };
 
+  const defaultCustomGptId = options.general.defaultCustomGptId;
+
   const removeCustomGpt = (id: string) => {
-    saveCustomGpts(customGpts.filter((customGpt) => customGpt.id !== id));
+    setOptions({
+      type: OptionActionType.GENERAL,
+      data: {
+        customGpts: customGpts.filter((customGpt) => customGpt.id !== id),
+        // A deleted GPT can no longer be the default for sharing.
+        ...(id === defaultCustomGptId ? { defaultCustomGptId: undefined } : {}),
+      },
+    });
+  };
+
+  /** Pass undefined to remove the default. */
+  const setDefaultCustomGpt = (id: string | undefined) => {
+    setOptions({
+      type: OptionActionType.GENERAL,
+      data: { defaultCustomGptId: id },
+    });
   };
 
   const duplicateCustomGpt = (id: string) => {
@@ -82,5 +99,7 @@ export function useCustomGpts() {
     removeCustomGpt,
     duplicateCustomGpt,
     moveCustomGpt,
+    defaultCustomGptId,
+    setDefaultCustomGpt,
   };
 }

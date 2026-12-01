@@ -61,3 +61,14 @@ export function splitFavoriteCustomGpts(customGpts: CustomGpt[]): {
     others: customGpts.filter((customGpt) => !customGpt.favorite),
   };
 }
+
+/** The default GPT if it still exists, otherwise the first one. */
+export function getInitialShareGptId(
+  customGpts: CustomGpt[],
+  defaultId?: string,
+): string {
+  if (defaultId && customGpts.some((customGpt) => customGpt.id === defaultId)) {
+    return defaultId;
+  }
+  return customGpts[0]?.id ?? "";
+}

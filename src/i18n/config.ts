@@ -320,6 +320,7 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           custom_gpt_move_down: "Move down",
           custom_gpt_favorite: "Favorite",
           custom_gpt_favorites: "Favorites",
+          custom_gpt_default_share: "Default for sharing",
           custom_gpt_copy_suffix: "(copy)",
           share_target_title: "Use shared content",
           share_target_description:
@@ -875,6 +876,7 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           custom_gpt_move_down: "Nach unten",
           custom_gpt_favorite: "Favorit",
           custom_gpt_favorites: "Favoriten",
+          custom_gpt_default_share: "Standard zum Teilen",
           custom_gpt_copy_suffix: "(Kopie)",
           share_target_title: "Geteilten Inhalt verwenden",
           share_target_description:
