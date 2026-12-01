@@ -4,7 +4,11 @@ import { useGlobal } from "../context";
 import { OptionActionType } from "../context/types";
 import type { CustomGpt } from "../context/types";
 import { findCustomGptForChat } from "../utils/customGptSettings";
-import { duplicateCustomGpt as insertCustomGptCopy } from "../utils/customGpts";
+import {
+  duplicateCustomGpt as insertCustomGptCopy,
+  moveCustomGpt as moveCustomGptInList,
+} from "../utils/customGpts";
+import type { MoveDirection } from "../utils/customGpts";
 
 /** The custom GPT of the chat that is currently open, if any. */
 export function useActiveCustomGpt(): CustomGpt | undefined {
@@ -64,11 +68,19 @@ export function useCustomGpts() {
     );
   };
 
+  const moveCustomGpt = (id: string, direction: MoveDirection) => {
+    const nextCustomGpts = moveCustomGptInList(customGpts, id, direction);
+    if (nextCustomGpts !== customGpts) {
+      saveCustomGpts(nextCustomGpts);
+    }
+  };
+
   return {
     customGpts,
     updateCustomGpt,
     addCustomGpt,
     removeCustomGpt,
     duplicateCustomGpt,
+    moveCustomGpt,
   };
 }

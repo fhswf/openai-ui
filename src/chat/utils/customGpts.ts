@@ -27,3 +27,21 @@ export function duplicateCustomGpt(
     ...customGpts.slice(index + 1),
   ];
 }
+
+export type MoveDirection = "up" | "down";
+
+/** Swaps the GPT with its neighbour; returns the same list at the edges. */
+export function moveCustomGpt(
+  customGpts: CustomGpt[],
+  id: string,
+  direction: MoveDirection,
+): CustomGpt[] {
+  const index = customGpts.findIndex((customGpt) => customGpt.id === id);
+  const target = direction === "up" ? index - 1 : index + 1;
+  if (index === -1 || target < 0 || target >= customGpts.length) {
+    return customGpts;
+  }
+  const next = [...customGpts];
+  [next[index], next[target]] = [next[target], next[index]];
+  return next;
+}

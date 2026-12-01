@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { duplicateCustomGpt } from "../customGpts";
+import { duplicateCustomGpt, moveCustomGpt } from "../customGpts";
 
 const gptA = {
   id: "a",
@@ -9,6 +9,7 @@ const gptA = {
   tools: ["Web Search"],
 };
 const gptB = { id: "b", name: "Coach", systemPrompt: "Prompt B" };
+const gptC = { id: "c", name: "Mentor", systemPrompt: "Prompt C" };
 
 describe("duplicateCustomGpt", () => {
   it("inserts the copy right after the original", () => {
@@ -44,5 +45,36 @@ describe("duplicateCustomGpt", () => {
     const list = [gptA, gptB];
 
     expect(duplicateCustomGpt(list, "unknown", "copy", "(Kopie)")).toBe(list);
+  });
+});
+
+describe("moveCustomGpt", () => {
+  const list = [gptA, gptB, gptC];
+  const ids = (gpts: { id: string }[]) => gpts.map((gpt) => gpt.id);
+
+  it("moves a GPT up", () => {
+    expect(ids(moveCustomGpt(list, "b", "up"))).toEqual(["b", "a", "c"]);
+  });
+
+  it("moves a GPT down", () => {
+    expect(ids(moveCustomGpt(list, "b", "down"))).toEqual(["a", "c", "b"]);
+  });
+
+  it("keeps the list when the first GPT moves up", () => {
+    expect(moveCustomGpt(list, "a", "up")).toBe(list);
+  });
+
+  it("keeps the list when the last GPT moves down", () => {
+    expect(moveCustomGpt(list, "c", "down")).toBe(list);
+  });
+
+  it("keeps the list for an unknown id", () => {
+    expect(moveCustomGpt(list, "unknown", "up")).toBe(list);
+  });
+
+  it("does not change the original list", () => {
+    moveCustomGpt(list, "b", "up");
+
+    expect(ids(list)).toEqual(["a", "b", "c"]);
   });
 });

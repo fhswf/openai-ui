@@ -13,7 +13,7 @@ import {
 } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
 import { MdAdd, MdDeleteOutline } from "react-icons/md";
-import { LuCopy } from "react-icons/lu";
+import { LuArrowDown, LuArrowUp, LuCopy } from "react-icons/lu";
 import { Switch } from "../components/ui/switch";
 import { Checkbox } from "../components/ui/checkbox";
 import { useGlobal } from "./context";
@@ -26,12 +26,16 @@ import {
 } from "./utils/options";
 import { FILE_SEARCH_TOOL_PREFIX } from "./utils/fileSearch";
 import { CUSTOM_GPT_NAME_MAX_LENGTH } from "./utils/customGpts";
+import type { MoveDirection } from "./utils/customGpts";
 
 type CustomGptCardProps = {
   customGpt: CustomGpt;
   updateCustomGpt: (id: string, update: Partial<CustomGpt>) => void;
   removeCustomGpt: (id: string) => void;
   duplicateCustomGpt: (id: string) => void;
+  moveCustomGpt: (id: string, direction: MoveDirection) => void;
+  isFirst: boolean;
+  isLast: boolean;
 };
 
 type CustomGptFieldProps = Pick<
@@ -326,6 +330,9 @@ function CustomGptCard({
   updateCustomGpt,
   removeCustomGpt,
   duplicateCustomGpt,
+  moveCustomGpt,
+  isFirst,
+  isLast,
 }: CustomGptCardProps) {
   const { t } = useTranslation();
   return (
@@ -345,21 +352,41 @@ function CustomGptCard({
           <CustomGptSharePurposeField {...{ customGpt, updateCustomGpt }} />
           <CustomGptShareTitleField {...{ customGpt, updateCustomGpt }} />
           <CustomGptBotStartsField {...{ customGpt, updateCustomGpt }} />
-          <HStack justify="flex-end" gap="2" flexWrap="wrap">
-            <Button
-              variant="outline"
-              onClick={() => duplicateCustomGpt(customGpt.id)}
-              data-testid="CustomGptDuplicateBtn"
-            >
-              <LuCopy /> {t("custom_gpt_duplicate")}
-            </Button>
-            <Button
-              variant="outline"
-              colorPalette="red"
-              onClick={() => removeCustomGpt(customGpt.id)}
-            >
-              <MdDeleteOutline /> {t("custom_gpt_delete")}
-            </Button>
+          <HStack justify="space-between" gap="2" flexWrap="wrap">
+            <HStack gap="2">
+              <Button
+                variant="outline"
+                disabled={isFirst}
+                onClick={() => moveCustomGpt(customGpt.id, "up")}
+                data-testid="CustomGptMoveUpBtn"
+              >
+                <LuArrowUp /> {t("custom_gpt_move_up")}
+              </Button>
+              <Button
+                variant="outline"
+                disabled={isLast}
+                onClick={() => moveCustomGpt(customGpt.id, "down")}
+                data-testid="CustomGptMoveDownBtn"
+              >
+                <LuArrowDown /> {t("custom_gpt_move_down")}
+              </Button>
+            </HStack>
+            <HStack gap="2">
+              <Button
+                variant="outline"
+                onClick={() => duplicateCustomGpt(customGpt.id)}
+                data-testid="CustomGptDuplicateBtn"
+              >
+                <LuCopy /> {t("custom_gpt_duplicate")}
+              </Button>
+              <Button
+                variant="outline"
+                colorPalette="red"
+                onClick={() => removeCustomGpt(customGpt.id)}
+              >
+                <MdDeleteOutline /> {t("custom_gpt_delete")}
+              </Button>
+            </HStack>
           </HStack>
         </Stack>
       </Card.Body>
@@ -375,6 +402,7 @@ export function CustomGptSettings() {
     addCustomGpt,
     removeCustomGpt,
     duplicateCustomGpt,
+    moveCustomGpt,
   } = useCustomGpts();
 
   return (
@@ -382,13 +410,16 @@ export function CustomGptSettings() {
       <Heading size="md">{t("custom_gpts")}</Heading>
       <Text>{t("custom_gpts_help")}</Text>
 
-      {customGpts.map((customGpt) => (
+      {customGpts.map((customGpt, index) => (
         <CustomGptCard
           key={customGpt.id}
           customGpt={customGpt}
           updateCustomGpt={updateCustomGpt}
           removeCustomGpt={removeCustomGpt}
           duplicateCustomGpt={duplicateCustomGpt}
+          moveCustomGpt={moveCustomGpt}
+          isFirst={index === 0}
+          isLast={index === customGpts.length - 1}
         />
       ))}
 

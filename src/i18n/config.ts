@@ -316,6 +316,8 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           custom_gpt_add: "Add custom GPT",
           custom_gpt_delete: "Delete",
           custom_gpt_duplicate: "Duplicate",
+          custom_gpt_move_up: "Move up",
+          custom_gpt_move_down: "Move down",
           custom_gpt_copy_suffix: "(copy)",
           share_target_title: "Use shared content",
           share_target_description:
@@ -867,6 +869,8 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           custom_gpt_add: "GPT hinzufügen",
           custom_gpt_delete: "Löschen",
           custom_gpt_duplicate: "Duplizieren",
+          custom_gpt_move_up: "Nach oben",
+          custom_gpt_move_down: "Nach unten",
           custom_gpt_copy_suffix: "(Kopie)",
           share_target_title: "Geteilten Inhalt verwenden",
           share_target_description:
