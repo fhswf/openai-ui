@@ -56,6 +56,10 @@ export type CustomGpt = {
   tools?: string[];
   /** Shown at the top of the app list. */
   favorite?: boolean;
+  /** Icon key from CUSTOM_GPT_ICON_KEYS. */
+  icon?: string;
+  /** Chakra color palette from CUSTOM_GPT_COLORS. */
+  color?: string;
 };
 
 export type SharedTargetContent = {
@@ -280,6 +284,10 @@ export type App = {
   content: string;
   botStarts?: boolean;
   role?: string;
+  /** Set for apps built from a custom GPT. */
+  isCustomGpt?: boolean;
+  icon?: string;
+  color?: string;
 };
 
 export interface McpScopeDefinition {

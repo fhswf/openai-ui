@@ -28,6 +28,9 @@ export function AppsProvider({ children }) {
     role: "system",
     botStarts: customGpt.botStarts ?? false,
     id: customGpt.id,
+    isCustomGpt: true,
+    icon: customGpt.icon,
+    color: customGpt.color,
   });
   // Favorites come first, then the built-in apps, then the other GPTs.
   const apps = [

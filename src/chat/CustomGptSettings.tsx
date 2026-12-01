@@ -1,10 +1,12 @@
 import React from "react";
 import {
+  Box,
   Button,
   Card,
   Field,
   Heading,
   HStack,
+  IconButton,
   Input,
   NativeSelect,
   Stack,
@@ -16,6 +18,7 @@ import { MdAdd, MdDeleteOutline } from "react-icons/md";
 import {
   LuArrowDown,
   LuArrowUp,
+  LuCheck,
   LuCopy,
   LuShare2,
   LuStar,
@@ -33,6 +36,12 @@ import {
 import { FILE_SEARCH_TOOL_PREFIX } from "./utils/fileSearch";
 import { CUSTOM_GPT_NAME_MAX_LENGTH } from "./utils/customGpts";
 import type { MoveDirection } from "./utils/customGpts";
+import {
+  CUSTOM_GPT_COLORS,
+  CUSTOM_GPT_ICON_KEYS,
+  resolveCustomGptAppearance,
+} from "./utils/customGptAppearance";
+import { CUSTOM_GPT_ICON_COMPONENTS, CustomGptIcon } from "./CustomGptIcon";
 
 type CustomGptCardProps = {
   customGpt: CustomGpt;
@@ -69,6 +78,90 @@ function CustomGptNameField({
         }
       />
     </Field.Root>
+  );
+}
+
+function CustomGptAppearanceField({
+  customGpt,
+  updateCustomGpt,
+}: CustomGptFieldProps) {
+  const { t } = useTranslation();
+  const { icon, color } = resolveCustomGptAppearance(customGpt);
+  return (
+    <Stack gap="3">
+      <Stack gap="1.5">
+        <Text fontSize="sm" fontWeight="medium">
+          {t("custom_gpt_icon")}
+        </Text>
+        <HStack
+          gap="1.5"
+          flexWrap="wrap"
+          role="group"
+          aria-label={t("custom_gpt_icon")}
+        >
+          {CUSTOM_GPT_ICON_KEYS.map((key) => {
+            const Icon = CUSTOM_GPT_ICON_COMPONENTS[key];
+            const selected = key === icon;
+            return (
+              <IconButton
+                key={key}
+                size="sm"
+                variant={selected ? "subtle" : "ghost"}
+                colorPalette={selected ? color : undefined}
+                aria-pressed={selected}
+                aria-label={t(`custom_gpt_icon_${key}`)}
+                title={t(`custom_gpt_icon_${key}`)}
+                onClick={() => updateCustomGpt(customGpt.id, { icon: key })}
+              >
+                <Icon />
+              </IconButton>
+            );
+          })}
+        </HStack>
+      </Stack>
+      <Stack gap="1.5">
+        <Text fontSize="sm" fontWeight="medium">
+          {t("custom_gpt_color")}
+        </Text>
+        <HStack
+          gap="1.5"
+          flexWrap="wrap"
+          role="group"
+          aria-label={t("custom_gpt_color")}
+        >
+          {CUSTOM_GPT_COLORS.map((key) => {
+            const selected = key === color;
+            return (
+              <IconButton
+                key={key}
+                size="sm"
+                variant="ghost"
+                aria-pressed={selected}
+                aria-label={t(`custom_gpt_color_${key}`)}
+                title={t(`custom_gpt_color_${key}`)}
+                onClick={() => updateCustomGpt(customGpt.id, { color: key })}
+              >
+                <Box
+                  as="span"
+                  display="inline-flex"
+                  alignItems="center"
+                  justifyContent="center"
+                  boxSize="5"
+                  borderRadius="full"
+                  bg={`${key}.solid`}
+                  color={`${key}.contrast`}
+                  outline={selected ? "2px solid" : undefined}
+                  outlineColor={selected ? `${key}.solid` : undefined}
+                  outlineOffset="2px"
+                >
+                  {selected && <LuCheck size={12} />}
+                </Box>
+              </IconButton>
+            );
+          })}
+        </HStack>
+      </Stack>
+    </Stack>
   );
 }
 
@@ -348,13 +441,17 @@ function CustomGptCard({
   return (
     <Card.Root variant="outline">
       <Card.Header paddingBlockEnd="0">
-        <Text fontWeight="semibold" minW="0" truncate>
-          {customGpt.name || t("custom_gpt_default_name")}
-        </Text>
+        <HStack gap="2" minW="0">
+          <CustomGptIcon customGpt={customGpt} size="md" />
+          <Text fontWeight="semibold" minW="0" truncate>
+            {customGpt.name || t("custom_gpt_default_name")}
+          </Text>
+        </HStack>
       </Card.Header>
       <Card.Body>
         <Stack gap="4">
           <CustomGptNameField {...{ customGpt, updateCustomGpt }} />
+          <CustomGptAppearanceField {...{ customGpt, updateCustomGpt }} />
           <CustomGptPromptField {...{ customGpt, updateCustomGpt }} />
           <CustomGptModelField {...{ customGpt, updateCustomGpt }} />
           <CustomGptReasoningField {...{ customGpt, updateCustomGpt }} />

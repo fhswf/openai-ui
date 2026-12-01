@@ -41,6 +41,7 @@ import { classnames } from "../components/utils";
 import styles from "./style/menu.module.less";
 import chatStyles from "./style/chat.module.less";
 import { MessageMenu } from "./MessageMenu";
+import { CustomGptIcon } from "./CustomGptIcon";
 import { ImageGenerationSettingsDialog } from "./ImageGenerationSettingsDialog";
 import {
   McpServicesDialog,
@@ -601,9 +602,13 @@ function NewChatMenu({ apps, category, newChat }: NewChatMenuProps) {
                 value={String(app.id)}
                 aria-keyshortcuts={String(index)}
               >
-                <span
-                  className={classnames(styles.icon, `ico - ${cat?.icon} `)}
-                ></span>{" "}
+                {app.isCustomGpt ? (
+                  <CustomGptIcon customGpt={app} />
+                ) : (
+                  <span
+                    className={classnames(styles.icon, `ico - ${cat?.icon} `)}
+                  ></span>
+                )}{" "}
                 {app.title}
               </Menu.Item>
             );

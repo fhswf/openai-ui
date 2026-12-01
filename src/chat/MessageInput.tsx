@@ -461,6 +461,7 @@ export function MessageInput() {
                   : undefined
               }
               customGptWarnings={customGptWarnings}
+              customGptAppearance={customGpt}
               openai={chatOptions.openai}
               effort={chatOptions.openai.reasoningEffort}
               onModelChange={(model) => {

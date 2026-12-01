@@ -10,8 +10,9 @@ import {
 } from "@chakra-ui/react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
-import { LuChevronDown, LuInfo, LuSparkles } from "react-icons/lu";
-import type { OpenAIOptions } from "./context/types";
+import { LuChevronDown, LuInfo } from "react-icons/lu";
+import { CustomGptIcon } from "./CustomGptIcon";
+import type { CustomGpt, OpenAIOptions } from "./context/types";
 import type { CustomGptWarning } from "./utils/customGptSettings";
 import {
   getModelOptions,
@@ -34,6 +35,8 @@ interface ModelSelectorProps {
   customGptName?: string;
   /** Fallbacks applied to the custom GPT's settings, shown as notes. */
   customGptWarnings?: CustomGptWarning[];
+  /** Icon and color of the custom GPT shown in the trigger. */
+  customGptAppearance?: Pick<CustomGpt, "icon" | "color">;
 }
 
 function getTriggerTitle(
@@ -96,6 +99,7 @@ export function ModelSelector({
   onEffortChange,
   customGptName,
   customGptWarnings = [],
+  customGptAppearance = {},
 }: ModelSelectorProps) {
   const { t } = useTranslation();
   const notes = customGptWarnings.map((warning) => getWarningText(t, warning));
@@ -191,7 +195,7 @@ export function ModelSelector({
         >
           {customGptName ? (
             <>
-              <LuSparkles aria-hidden="true" />
+              <CustomGptIcon customGpt={customGptAppearance} />
               <Text
                 minW="0"
                 maxW={{ base: "6rem", sm: "12rem" }}
