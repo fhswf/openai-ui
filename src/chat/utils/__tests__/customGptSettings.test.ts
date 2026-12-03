@@ -18,6 +18,14 @@ function buildOptions(customGpts: unknown[] = [customGpt]) {
         ["Web Search", { type: "web_search_preview" }],
         ["Code Interpreter", { type: "code_interpreter" }],
         ["FH SWF", { type: "mcp", server_label: "FH_SWF" }],
+        [
+          "File Search: Skript",
+          { type: "file_search", vector_store_ids: ["vs_skript"] },
+        ],
+        [
+          "File Search: Folien",
+          { type: "file_search", vector_store_ids: ["vs_folien"] },
+        ],
       ]),
       mcpAuthConfigs: new Map([
         [
@@ -239,6 +247,56 @@ describe("resolveCustomGptRequest fallbacks", () => {
     expect(result.options.openai.toolsEnabled.has("FH SWF")).toBe(false);
     expect(result.warnings).toEqual([
       { type: "mcp_login_required", tool: "FH SWF" },
+    ]);
+  });
+});
+
+describe("resolveCustomGptRequest knowledge", () => {
+  const enabled = (options: any) =>
+    resolveCustomGptRequest(options, buildChat("gpt-1")).options.openai
+      .toolsEnabled;
+
+  it("uses the GPT collections instead of the global ones", () => {
+    const options = buildOptions([
+      { ...customGpt, knowledgeStoreIds: ["vs_folien"] },
+    ]);
+
+    expect(enabled(options).has("File Search: Folien")).toBe(true);
+    expect(enabled(options).has("File Search: Skript")).toBe(false);
+  });
+
+  it("keeps the global regular tools when only collections are set", () => {
+    const options = buildOptions([
+      { ...customGpt, knowledgeStoreIds: ["vs_folien"] },
+    ]);
+
+    expect(enabled(options).has("Web Search")).toBe(true);
+  });
+
+  it("uses no collections for an empty list", () => {
+    const options = buildOptions([{ ...customGpt, knowledgeStoreIds: [] }]);
+
+    expect(enabled(options).has("File Search: Skript")).toBe(false);
+  });
+
+  it("keeps the global collections without GPT collections", () => {
+    const options = buildOptions([{ ...customGpt, tools: [] }]);
+
+    expect(enabled(options).has("File Search: Skript")).toBe(true);
+  });
+
+  it("skips deleted collections with a note", () => {
+    const options = buildOptions([
+      { ...customGpt, knowledgeStoreIds: ["vs_folien", "vs_deleted"] },
+    ]);
+
+    const result = resolveCustomGptRequest(options, buildChat("gpt-1"));
+
+    expect(result.options.openai.toolsEnabled.has("File Search: Folien")).toBe(
+      true,
+    );
+    expect(result.warnings).toEqual([
+      { type: "knowledge_missing", storeId: "vs_deleted" },
     ]);
   });
 });

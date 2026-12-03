@@ -60,6 +60,11 @@ export type CustomGpt = {
   icon?: string;
   /** Chakra color palette from CUSTOM_GPT_COLORS. */
   color?: string;
+  /**
+   * Vector store IDs searched in chats with this GPT.
+   * Undefined uses the global collections; an empty list uses none.
+   */
+  knowledgeStoreIds?: string[];
 };
 
 export type SharedTargetContent = {

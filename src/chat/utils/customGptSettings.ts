@@ -5,14 +5,15 @@ import type {
   OpenAIOptions,
   Options,
 } from "../context/types";
-import { FILE_SEARCH_TOOL_PREFIX } from "./fileSearch";
+import { FILE_SEARCH_TOOL_PREFIX, findFileSearchToolKey } from "./fileSearch";
 import { getModelOptions } from "./options";
 import { isMcpAuthorizationIncomplete } from "../hooks/useMcpAuth";
 
 export type CustomGptWarning =
   | { type: "model_unavailable"; model: string }
   | { type: "tool_missing"; tool: string }
-  | { type: "mcp_login_required"; tool: string };
+  | { type: "mcp_login_required"; tool: string }
+  | { type: "knowledge_missing"; storeId: string };
 
 export type ResolvedCustomGptRequest = {
   options: Options;
@@ -47,17 +48,24 @@ function applyCustomGptPrompt(
   );
 }
 
+const isDocumentTool = (key: string) => key.startsWith(FILE_SEARCH_TOOL_PREFIX);
+
 /**
- * The GPT's tools replace the global selection. Tools that no longer exist or
- * still need an MCP login are skipped. Activated document collections stay
- * enabled until GPTs can manage their own knowledge base.
+ * Regular tools (everything except document collections). The GPT's list
+ * replaces the global selection; tools that no longer exist or still need an
+ * MCP login are skipped.
  */
-function applyCustomGptTools(
+function resolveRegularTools(
   openai: OpenAIOptions,
-  gptTools: string[],
+  gptTools: string[] | undefined,
   warnings: CustomGptWarning[],
-): Set<string> {
-  const usableTools = gptTools.filter((key) => {
+): string[] {
+  if (!gptTools) {
+    return [...(openai.toolsEnabled ?? [])].filter(
+      (key) => !isDocumentTool(key),
+    );
+  }
+  return gptTools.filter((key) => {
     if (!(openai.tools instanceof Map) || !openai.tools.has(key)) {
       warnings.push({ type: "tool_missing", tool: key });
       return false;
@@ -68,10 +76,40 @@ function applyCustomGptTools(
     }
     return true;
   });
-  const documentTools = [...(openai.toolsEnabled ?? [])].filter((key) =>
-    key.startsWith(FILE_SEARCH_TOOL_PREFIX),
-  );
-  return new Set([...usableTools, ...documentTools]);
+}
+
+/**
+ * Document collections. The GPT's collections replace the global selection;
+ * collections without a registry entry were deleted and are skipped.
+ */
+function resolveDocumentTools(
+  openai: OpenAIOptions,
+  knowledgeStoreIds: string[] | undefined,
+  warnings: CustomGptWarning[],
+): string[] {
+  if (!knowledgeStoreIds) {
+    return [...(openai.toolsEnabled ?? [])].filter(isDocumentTool);
+  }
+  const tools = openai.tools instanceof Map ? openai.tools : new Map();
+  return knowledgeStoreIds.flatMap((storeId) => {
+    const key = findFileSearchToolKey(tools, storeId);
+    if (!key) {
+      warnings.push({ type: "knowledge_missing", storeId });
+      return [];
+    }
+    return [key];
+  });
+}
+
+function applyCustomGptTools(
+  openai: OpenAIOptions,
+  customGpt: CustomGpt,
+  warnings: CustomGptWarning[],
+): Set<string> {
+  return new Set([
+    ...resolveRegularTools(openai, customGpt.tools, warnings),
+    ...resolveDocumentTools(openai, customGpt.knowledgeStoreIds, warnings),
+  ]);
 }
 
 function resolveCustomGptModel(
@@ -99,8 +137,8 @@ function applyCustomGptOptions(
   customGpt: CustomGpt,
   warnings: CustomGptWarning[],
 ): Options {
-  const { model, reasoningEffort, tools } = customGpt;
-  if (!model && !reasoningEffort && !tools) {
+  const { model, reasoningEffort, tools, knowledgeStoreIds } = customGpt;
+  if (!model && !reasoningEffort && !tools && !knowledgeStoreIds) {
     return options;
   }
   return {
@@ -109,9 +147,10 @@ function applyCustomGptOptions(
       ...options.openai,
       model: resolveCustomGptModel(options, model, warnings),
       reasoningEffort: reasoningEffort || options.openai.reasoningEffort,
-      toolsEnabled: tools
-        ? applyCustomGptTools(options.openai, tools, warnings)
-        : options.openai.toolsEnabled,
+      toolsEnabled:
+        tools || knowledgeStoreIds
+          ? applyCustomGptTools(options.openai, customGpt, warnings)
+          : options.openai.toolsEnabled,
     },
   };
 }

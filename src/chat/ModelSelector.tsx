@@ -65,6 +65,8 @@ function getWarningText(t: TFunction, warning: CustomGptWarning): string {
       return t("custom_gpt_warning_mcp_login_required", {
         tool: warning.tool,
       });
+    case "knowledge_missing":
+      return t("custom_gpt_warning_knowledge_missing");
   }
 }
 
