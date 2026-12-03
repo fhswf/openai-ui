@@ -1,5 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { resolveCustomGptRequest } from "../customGptSettings";
+import {
+  KNOWLEDGE_ONLY_INSTRUCTION,
+  resolveCustomGptRequest,
+} from "../customGptSettings";
 
 const customGpt = {
   id: "gpt-1",
@@ -298,5 +301,73 @@ describe("resolveCustomGptRequest knowledge", () => {
     expect(result.warnings).toEqual([
       { type: "knowledge_missing", storeId: "vs_deleted" },
     ]);
+  });
+});
+
+describe("resolveCustomGptRequest knowledge only", () => {
+  const knowledgeGpt = {
+    ...customGpt,
+    knowledgeStoreIds: ["vs_folien"],
+    knowledgeOnly: true,
+  };
+
+  it("appends the instruction to the GPT prompt", () => {
+    const result = resolveCustomGptRequest(
+      buildOptions([knowledgeGpt]),
+      buildChat("gpt-1"),
+    );
+
+    expect(result.messages[0].content).toBe(
+      `Current prompt\n\n${KNOWLEDGE_ONLY_INSTRUCTION}`,
+    );
+  });
+
+  it("adds a system message when the chat has none", () => {
+    const chat = buildChat("gpt-1");
+    chat.messages = [{ id: "m2", role: "user", content: "Hello" }];
+
+    const result = resolveCustomGptRequest(buildOptions([knowledgeGpt]), chat);
+
+    expect(result.messages[0]).toMatchObject({
+      role: "system",
+      content: KNOWLEDGE_ONLY_INSTRUCTION,
+    });
+    expect(result.messages[1]).toBe(chat.messages[0]);
+  });
+
+  it("does not restrict the answer without a reachable collection", () => {
+    const options = buildOptions([
+      { ...knowledgeGpt, knowledgeStoreIds: ["vs_deleted"] },
+    ]);
+
+    const result = resolveCustomGptRequest(options, buildChat("gpt-1"));
+
+    expect(result.messages[0].content).toBe("Current prompt");
+  });
+
+  it("ignores the option without own collections", () => {
+    const options = buildOptions([
+      { ...knowledgeGpt, knowledgeStoreIds: undefined },
+    ]);
+
+    const result = resolveCustomGptRequest(options, buildChat("gpt-1"));
+
+    expect(result.messages[0].content).toBe("Current prompt");
+  });
+
+  it("does nothing when the option is off", () => {
+    const options = buildOptions([{ ...knowledgeGpt, knowledgeOnly: false }]);
+
+    const result = resolveCustomGptRequest(options, buildChat("gpt-1"));
+
+    expect(result.messages[0].content).toBe("Current prompt");
+  });
+
+  it("does not change the stored chat messages", () => {
+    const chat = buildChat("gpt-1");
+
+    resolveCustomGptRequest(buildOptions([knowledgeGpt]), chat);
+
+    expect(chat.messages[0].content).toBe("Stored copy");
   });
 });

@@ -32,6 +32,40 @@ export function findCustomGptForChat(
   return customGpts.find((customGpt) => customGpt.id === chat.app);
 }
 
+/** Instruction for the model; English because it is not shown to users. */
+export const KNOWLEDGE_ONLY_INSTRUCTION =
+  "Answer only with information from the documents returned by the document search tool. " +
+  "Always search the documents before answering. " +
+  "Cite only excerpts whose content you actually used in your answer. " +
+  "Never cite a document just to say that it is not relevant. " +
+  "If the documents do not contain the answer, say so briefly, do not use general knowledge, " +
+  "and do not add any citation.";
+
+/** Adds the knowledge-only instruction to the system message (or creates one). */
+function appendKnowledgeOnlyInstruction(messages: Messages): Messages {
+  const systemIndex = messages.findIndex(
+    (message) => message.role === "system",
+  );
+  if (systemIndex === -1) {
+    return [
+      {
+        id: "knowledge-only-instruction",
+        role: "system",
+        content: KNOWLEDGE_ONLY_INSTRUCTION,
+      },
+      ...messages,
+    ];
+  }
+  return messages.map((message, index) =>
+    index === systemIndex
+      ? {
+          ...message,
+          content: `${message.content}\n\n${KNOWLEDGE_ONLY_INSTRUCTION}`,
+        }
+      : message,
+  );
+}
+
 function applyCustomGptPrompt(
   messages: Messages,
   customGpt: CustomGpt,
@@ -164,9 +198,19 @@ export function resolveCustomGptRequest(
     return { options, messages: chat.messages, warnings: [] };
   }
   const warnings: CustomGptWarning[] = [];
+  const resolvedOptions = applyCustomGptOptions(options, customGpt, warnings);
+  const messages = applyCustomGptPrompt(chat.messages, customGpt);
+  // Only restrict the answer when the GPT has its own collections and at
+  // least one of them can be searched.
+  const hasKnowledge =
+    customGpt.knowledgeStoreIds !== undefined &&
+    [...(resolvedOptions.openai.toolsEnabled ?? [])].some(isDocumentTool);
   return {
-    options: applyCustomGptOptions(options, customGpt, warnings),
-    messages: applyCustomGptPrompt(chat.messages, customGpt),
+    options: resolvedOptions,
+    messages:
+      customGpt.knowledgeOnly && hasKnowledge
+        ? appendKnowledgeOnlyInstruction(messages)
+        : messages,
     customGpt,
     warnings,
   };

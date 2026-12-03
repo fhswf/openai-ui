@@ -65,6 +65,8 @@ export type CustomGpt = {
    * Undefined uses the global collections; an empty list uses none.
    */
   knowledgeStoreIds?: string[];
+  /** Answer only from the searched document collections. */
+  knowledgeOnly?: boolean;
 };
 
 export type SharedTargetContent = {

@@ -451,6 +451,8 @@ function CustomGptKnowledgeField({
       knowledgeStoreIds: enabled
         ? stores.filter((store) => isInChat(store.id)).map((store) => store.id)
         : undefined,
+      // "Answer only from the knowledge" belongs to the GPT's own collections.
+      ...(enabled ? {} : { knowledgeOnly: undefined }),
     });
   };
 
@@ -547,6 +549,24 @@ function CustomGptKnowledgeField({
               </Checkbox>
             ))}
         </Stack>
+      )}
+      {gptStoreIds && gptStoreIds.length > 0 && (
+        <Field.Root paddingBlockStart="2">
+          <Switch
+            checked={customGpt.knowledgeOnly ?? false}
+            onCheckedChange={(event) =>
+              updateCustomGpt(customGpt.id, {
+                knowledgeOnly: event.checked || undefined,
+              })
+            }
+            data-testid="CustomGptKnowledgeOnlySwitch"
+          >
+            {t("custom_gpt_knowledge_only")}
+          </Switch>
+          <Field.HelperText>
+            {t("custom_gpt_knowledge_only_help")}
+          </Field.HelperText>
+        </Field.Root>
       )}
     </Stack>
   );

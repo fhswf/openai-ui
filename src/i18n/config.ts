@@ -321,6 +321,9 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           custom_gpt_no_knowledge_stores:
             "There are no document collections yet. Create them in the chat via Documents → Manage collections.",
           custom_gpt_knowledge_store: "Document collection",
+          custom_gpt_knowledge_only: "Answer only from the knowledge",
+          custom_gpt_knowledge_only_help:
+            "The GPT searches the collections before every answer and says so when they do not contain the answer, instead of using general knowledge.",
           custom_gpt_knowledge_load_failed:
             "The document collections could not be loaded. The last known collections are shown.",
           custom_gpt_knowledge_access_denied:
@@ -908,6 +911,9 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           custom_gpt_no_knowledge_stores:
             "Es gibt noch keine Dokumentsammlungen. Lege sie im Chat über Dokumente → Sammlungen verwalten an.",
           custom_gpt_knowledge_store: "Dokumentsammlung",
+          custom_gpt_knowledge_only: "Nur aus dem Wissen antworten",
+          custom_gpt_knowledge_only_help:
+            "Das GPT durchsucht vor jeder Antwort die Sammlungen und sagt es, wenn dort nichts dazu steht, statt allgemeines Wissen zu nutzen.",
           custom_gpt_knowledge_load_failed:
             "Die Dokumentsammlungen konnten nicht geladen werden. Es werden die zuletzt bekannten angezeigt.",
           custom_gpt_knowledge_access_denied:
