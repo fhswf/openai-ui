@@ -22,6 +22,7 @@ vi.mock("../../component/McpToast", () => ({ showMcpApprovalToast: vi.fn() }));
 vi.mock("@sentry/react", () => ({ captureException: vi.fn() }));
 
 import { createResponse } from "../openai";
+import { KNOWLEDGE_ONLY_INSTRUCTION } from "../../utils/customGptSettings";
 
 const customGpt = {
   id: "gpt-1",
@@ -42,9 +43,14 @@ function buildGlobal(
         baseUrl: "https://api.example.test/v1",
         model: "gpt-5.4-mini",
         reasoningEffort: "medium",
-        tools: new Map([
+        tools: new Map<string, unknown>([
           ["Web Search", { type: "web_search_preview" }],
           ["Code Interpreter", { type: "code_interpreter" }],
+          // Known but not enabled globally, like a collection only a GPT uses.
+          [
+            "File Search: Skript",
+            { type: "file_search", vector_store_ids: ["vs_skript"] },
+          ],
         ]),
         toolsEnabled: new Set(["Web Search"]),
       },
@@ -149,5 +155,62 @@ describe("createResponse request for chats with a custom GPT", () => {
     const request = create.mock.calls[0][0] as typeof globalRequest;
     expect(request.model).toBe("gpt-5.4-mini");
     expect(request.tools).toEqual([]);
+  });
+});
+
+describe("createResponse request for a custom GPT with knowledge", () => {
+  const searchTool = expect.objectContaining({
+    type: "function",
+    name: "search_documents",
+  });
+
+  beforeEach(() => {
+    create.mockClear();
+  });
+
+  it("adds the document search for the GPT's collections", async () => {
+    await createResponse(
+      buildGlobal("gpt-1", { knowledgeStoreIds: ["vs_skript"] }),
+      null,
+    );
+
+    const request = create.mock.calls[0][0] as typeof globalRequest;
+    expect(request.tools).toEqual([{ type: "web_search_preview" }, searchTool]);
+  });
+
+  it("sends the knowledge-only instruction with the GPT prompt", async () => {
+    await createResponse(
+      buildGlobal("gpt-1", {
+        knowledgeStoreIds: ["vs_skript"],
+        knowledgeOnly: true,
+      }),
+      null,
+    );
+
+    const request = create.mock.calls[0][0] as typeof globalRequest;
+    expect(request.input[0]).toEqual({
+      role: "system",
+      content: `Current GPT prompt\n\n${KNOWLEDGE_ONLY_INSTRUCTION}`,
+    });
+  });
+
+  it("skips the document search when the collection was deleted", async () => {
+    await createResponse(
+      buildGlobal("gpt-1", {
+        knowledgeStoreIds: ["vs_deleted"],
+        knowledgeOnly: true,
+      }),
+      null,
+    );
+
+    const request = create.mock.calls[0][0] as typeof globalRequest;
+    expect(request.tools).toEqual([{ type: "web_search_preview" }]);
+    expect(request.input[0].content).toBe("Current GPT prompt");
+  });
+
+  it("keeps the request of chats without a GPT unchanged", async () => {
+    await createResponse(buildGlobal(0), null);
+
+    expect(create.mock.calls[0][0]).toEqual(globalRequest);
   });
 });
