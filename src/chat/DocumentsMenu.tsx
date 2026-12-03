@@ -4,7 +4,10 @@ import { useTranslation } from "react-i18next";
 import { LuChevronRight } from "react-icons/lu";
 import { useGlobal } from "./context";
 import { useFileSearchRegistry } from "./hooks/useFileSearchRegistry";
-import { listVectorStores } from "./service/vectorStores";
+import {
+  isVectorStoreAccessDenied,
+  listVectorStores,
+} from "./service/vectorStores";
 import {
   listFileSearchStores,
   pruneFileSearchTools,
@@ -29,11 +32,15 @@ export function DocumentsMenu({ onManage }: DocumentsMenuProps) {
   const { options } = useGlobal();
   const { registry, updateRegistry, isInChat } = useFileSearchRegistry();
   const [stores, setStores] = useState<StoreEntry[] | null>(null);
+  // Set when the server refused the key (e.g. no AI-Hub key): the known
+  // collections are shown but cannot be toggled.
+  const [accessDenied, setAccessDenied] = useState(false);
 
   const loadStores = async () => {
     try {
       const loaded = await listVectorStores(options);
       setStores(loaded.map(({ id, name }) => ({ id, name })));
+      setAccessDenied(false);
       updateRegistry((current) =>
         pruneFileSearchTools(
           current,
@@ -43,6 +50,8 @@ export function DocumentsMenu({ onManage }: DocumentsMenuProps) {
     } catch (error) {
       // Fall back to the collections known from the tool registry.
       console.error("Could not load vector stores: %o", error);
+      setStores(null);
+      setAccessDenied(isVectorStoreAccessDenied(error));
     }
   };
 
@@ -80,6 +89,7 @@ export function DocumentsMenu({ onManage }: DocumentsMenuProps) {
                 key={store.id}
                 value={store.id}
                 checked={isInChat(store.id)}
+                disabled={accessDenied}
                 // Keep the menu open to toggle several collections at once.
                 closeOnSelect={false}
                 onCheckedChange={(checked) =>
@@ -91,6 +101,7 @@ export function DocumentsMenu({ onManage }: DocumentsMenuProps) {
               >
                 <Menu.ItemIndicator />
                 {store.name}
+                {accessDenied && ` (${t("vector_store_unreachable")})`}
               </Menu.CheckboxItem>
             ))}
           </Menu.Content>

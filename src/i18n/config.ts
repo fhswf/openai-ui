@@ -315,6 +315,16 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           custom_gpt_own_tools: "Use own tools",
           custom_gpt_own_tools_help:
             "Off: the tools selected in the chat are used. On: only the tools checked here. Enable web search if this GPT should read shared links.",
+          custom_gpt_own_knowledge: "Use own document collections",
+          custom_gpt_own_knowledge_help:
+            "Off: the collections activated in the chat are searched. On: this GPT only searches the collections checked here.",
+          custom_gpt_no_knowledge_stores:
+            "There are no document collections yet. Create them in the chat via Documents → Manage collections.",
+          custom_gpt_knowledge_store: "Document collection",
+          custom_gpt_knowledge_load_failed:
+            "The document collections could not be loaded. The last known collections are shown.",
+          custom_gpt_knowledge_access_denied:
+            "No access to the document collections. Check your login or AI-Hub budget. Your selection is kept.",
           custom_gpt_add: "Add custom GPT",
           custom_gpt_delete: "Delete",
           custom_gpt_duplicate: "Duplicate",
@@ -417,6 +427,7 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           vector_stores: "Document collections",
           documents_menu: "Documents",
           vector_stores_manage_short: "Manage collections",
+          vector_store_unreachable: "not reachable",
           vector_store_use_in_chat: "Use in chat",
           file_search: "Searching documents",
           file_search_call_title: "Document search",
@@ -891,6 +902,16 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           custom_gpt_own_tools: "Eigene Tools festlegen",
           custom_gpt_own_tools_help:
             "Aus: Es gelten die im Chat gewählten Tools. An: Nur die hier angehakten Tools. Aktiviere die Websuche, wenn dieses GPT geteilte Links lesen soll.",
+          custom_gpt_own_knowledge: "Eigene Dokumentsammlungen festlegen",
+          custom_gpt_own_knowledge_help:
+            "Aus: Es werden die im Chat aktivierten Sammlungen durchsucht. An: Dieses GPT durchsucht nur die hier angehakten Sammlungen.",
+          custom_gpt_no_knowledge_stores:
+            "Es gibt noch keine Dokumentsammlungen. Lege sie im Chat über Dokumente → Sammlungen verwalten an.",
+          custom_gpt_knowledge_store: "Dokumentsammlung",
+          custom_gpt_knowledge_load_failed:
+            "Die Dokumentsammlungen konnten nicht geladen werden. Es werden die zuletzt bekannten angezeigt.",
+          custom_gpt_knowledge_access_denied:
+            "Kein Zugriff auf die Dokumentsammlungen. Prüfe deine Anmeldung bzw. das AI-Hub-Budget. Deine Auswahl bleibt gespeichert.",
           custom_gpt_add: "GPT hinzufügen",
           custom_gpt_delete: "Löschen",
           custom_gpt_duplicate: "Duplizieren",
@@ -1221,6 +1242,7 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           vector_stores: "Dokumentensammlungen",
           documents_menu: "Dokumente",
           vector_stores_manage_short: "Sammlungen verwalten",
+          vector_store_unreachable: "nicht erreichbar",
           vector_store_use_in_chat: "Im Chat nutzen",
           file_search: "Durchsuche Dokumente",
           file_search_call_title: "Dokumentensuche",

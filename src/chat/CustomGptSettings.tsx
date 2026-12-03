@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Box,
   Button,
@@ -33,7 +33,17 @@ import {
   reasoningEfforts,
   supportsReasoningEffort,
 } from "./utils/options";
-import { FILE_SEARCH_TOOL_PREFIX } from "./utils/fileSearch";
+import {
+  FILE_SEARCH_TOOL_PREFIX,
+  listFileSearchStores,
+  pruneFileSearchTools,
+  registerVectorStore,
+} from "./utils/fileSearch";
+import { useFileSearchRegistry } from "./hooks/useFileSearchRegistry";
+import {
+  isVectorStoreAccessDenied,
+  listVectorStores,
+} from "./service/vectorStores";
 import { CUSTOM_GPT_NAME_MAX_LENGTH } from "./utils/customGpts";
 import type { MoveDirection } from "./utils/customGpts";
 import {
@@ -365,6 +375,193 @@ function CustomGptToolsField({
   );
 }
 
+type StoreEntry = { id: string; name: string };
+
+/** Loads the collections from the server and keeps the registry in sync. */
+function useKnowledgeStores(enabled: boolean, gptStoreIds: string[]) {
+  const { options } = useGlobal();
+  const { registry, updateRegistry } = useFileSearchRegistry();
+  const [serverStores, setServerStores] = useState<StoreEntry[] | null>(null);
+  const [loadError, setLoadError] = useState<"access_denied" | "failed" | null>(
+    null,
+  );
+  const { apiKey, vectorStoreBaseUrl } = options.openai;
+
+  useEffect(() => {
+    if (!enabled) return;
+    let cancelled = false;
+    listVectorStores(options)
+      .then((loaded) => {
+        if (cancelled) return;
+        const stores = loaded.map(({ id, name }) => ({ id, name: name || id }));
+        setServerStores(stores);
+        setLoadError(null);
+        updateRegistry((current) =>
+          // Drop deleted collections, then register the GPT's collections so
+          // requests can find them (e.g. after a sync from another device).
+          stores
+            .filter((store) => gptStoreIds.includes(store.id))
+            .reduce(
+              (next, store) => registerVectorStore(next, store),
+              pruneFileSearchTools(
+                current,
+                stores.map((store) => store.id),
+              ),
+            ),
+        );
+      })
+      .catch((error) => {
+        if (cancelled) return;
+        // Fall back to the collections known from the tool registry.
+        console.error("Could not load vector stores: %o", error);
+        setServerStores(null);
+        setLoadError(
+          isVectorStoreAccessDenied(error) ? "access_denied" : "failed",
+        );
+      });
+    return () => {
+      cancelled = true;
+    };
+    // Reload when the section opens or the account changes (e.g. AI-Hub on or
+    // off), but not on every other options change.
+  }, [enabled, apiKey, vectorStoreBaseUrl]);
+
+  return {
+    stores: serverStores ?? listFileSearchStores(registry.tools),
+    loadError,
+  };
+}
+
+function CustomGptKnowledgeField({
+  customGpt,
+  updateCustomGpt,
+}: CustomGptFieldProps) {
+  const { t } = useTranslation();
+  const { updateRegistry, isInChat } = useFileSearchRegistry();
+  const gptStoreIds = customGpt.knowledgeStoreIds;
+  const { stores, loadError } = useKnowledgeStores(
+    gptStoreIds !== undefined,
+    gptStoreIds ?? [],
+  );
+  // Without access the selection is kept but cannot be changed.
+  const accessDenied = loadError === "access_denied";
+  const unreachableLabel = (
+    <Text as="span" color="fg.muted" fontSize="xs">
+      ({t("vector_store_unreachable")})
+    </Text>
+  );
+  // Collections the GPT still lists although they were deleted.
+  const missingStoreIds = (gptStoreIds ?? []).filter(
+    (id) => !stores.some((store) => store.id === id),
+  );
+
+  const setOwnKnowledge = (enabled: boolean) => {
+    updateCustomGpt(customGpt.id, {
+      // Start with the collections that are active in the chat right now.
+      knowledgeStoreIds: enabled
+        ? stores.filter((store) => isInChat(store.id)).map((store) => store.id)
+        : undefined,
+    });
+  };
+
+  const toggleStore = (store: StoreEntry, checked: boolean) => {
+    const otherIds = (gptStoreIds ?? []).filter((id) => id !== store.id);
+    if (checked) {
+      updateRegistry((current) => registerVectorStore(current, store));
+    }
+    updateCustomGpt(customGpt.id, {
+      knowledgeStoreIds: checked ? [...otherIds, store.id] : otherIds,
+    });
+  };
+
+  return (
+    <Stack gap="2">
+      <Field.Root>
+        <Switch
+          checked={gptStoreIds !== undefined}
+          onCheckedChange={(event) => setOwnKnowledge(event.checked)}
+          data-testid="CustomGptOwnKnowledgeSwitch"
+        >
+          {t("custom_gpt_own_knowledge")}
+        </Switch>
+        <Field.HelperText>
+          {t("custom_gpt_own_knowledge_help")}
+        </Field.HelperText>
+      </Field.Root>
+      {gptStoreIds && (
+        <Stack
+          gap="2"
+          paddingInlineStart="2"
+          role="group"
+          aria-label={t("custom_gpt_own_knowledge")}
+        >
+          {loadError && (
+            <Text
+              fontSize="sm"
+              color="orange.fg"
+              data-testid="CustomGptKnowledgeLoadFailed"
+            >
+              {t(
+                accessDenied
+                  ? "custom_gpt_knowledge_access_denied"
+                  : "custom_gpt_knowledge_load_failed",
+              )}
+            </Text>
+          )}
+          {!loadError &&
+            stores.length === 0 &&
+            missingStoreIds.length === 0 && (
+              <Text fontSize="sm" color="fg.muted">
+                {t("custom_gpt_no_knowledge_stores")}
+              </Text>
+            )}
+          {stores.map((store) => (
+            <Checkbox
+              key={store.id}
+              checked={gptStoreIds.includes(store.id)}
+              disabled={accessDenied}
+              onCheckedChange={(event) =>
+                toggleStore(store, event.checked === true)
+              }
+              data-testid={`CustomGptKnowledgeStore-${store.id}`}
+            >
+              {store.name} {accessDenied && unreachableLabel}
+            </Checkbox>
+          ))}
+          {accessDenied &&
+            missingStoreIds.map((id) => (
+              <Checkbox key={id} checked disabled>
+                {t("custom_gpt_knowledge_store")} {unreachableLabel}
+              </Checkbox>
+            ))}
+          {!accessDenied &&
+            missingStoreIds.map((id) => (
+              <Checkbox
+                key={id}
+                checked
+                onCheckedChange={() =>
+                  updateCustomGpt(customGpt.id, {
+                    knowledgeStoreIds: gptStoreIds.filter(
+                      (storeId) => storeId !== id,
+                    ),
+                  })
+                }
+                data-testid="CustomGptMissingKnowledgeStore"
+              >
+                <Text as="span" color="fg.muted" textDecoration="line-through">
+                  {t("custom_gpt_knowledge_store")}
+                </Text>{" "}
+                <Text as="span" color="fg.muted" fontSize="xs">
+                  ({t("custom_gpt_not_available")})
+                </Text>
+              </Checkbox>
+            ))}
+        </Stack>
+      )}
+    </Stack>
+  );
+}
+
 function CustomGptSharePurposeField({
   customGpt,
   updateCustomGpt,
@@ -456,6 +653,7 @@ function CustomGptCard({
           <CustomGptModelField {...{ customGpt, updateCustomGpt }} />
           <CustomGptReasoningField {...{ customGpt, updateCustomGpt }} />
           <CustomGptToolsField {...{ customGpt, updateCustomGpt }} />
+          <CustomGptKnowledgeField {...{ customGpt, updateCustomGpt }} />
           <CustomGptSharePurposeField {...{ customGpt, updateCustomGpt }} />
           <CustomGptShareTitleField {...{ customGpt, updateCustomGpt }} />
           <CustomGptBotStartsField {...{ customGpt, updateCustomGpt }} />
