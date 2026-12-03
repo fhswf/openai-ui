@@ -36,8 +36,8 @@ import {
 import {
   FILE_SEARCH_TOOL_PREFIX,
   listFileSearchStores,
-  pruneFileSearchTools,
   registerVectorStore,
+  syncFileSearchRegistry,
 } from "./utils/fileSearch";
 import { useFileSearchRegistry } from "./hooks/useFileSearchRegistry";
 import {
@@ -397,17 +397,7 @@ function useKnowledgeStores(enabled: boolean, gptStoreIds: string[]) {
         setServerStores(stores);
         setLoadError(null);
         updateRegistry((current) =>
-          // Drop deleted collections, then register the GPT's collections so
-          // requests can find them (e.g. after a sync from another device).
-          stores
-            .filter((store) => gptStoreIds.includes(store.id))
-            .reduce(
-              (next, store) => registerVectorStore(next, store),
-              pruneFileSearchTools(
-                current,
-                stores.map((store) => store.id),
-              ),
-            ),
+          syncFileSearchRegistry(current, stores, gptStoreIds),
         );
       })
       .catch((error) => {

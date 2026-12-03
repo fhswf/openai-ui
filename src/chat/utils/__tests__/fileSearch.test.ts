@@ -23,6 +23,7 @@ import {
   retrieveFileSearchContext,
   setVectorStoreInChat,
   splitFileSearchTools,
+  syncFileSearchRegistry,
 } from "../fileSearch";
 
 const options = { openai: {} } as unknown as Options;
@@ -286,5 +287,46 @@ describe("listFileSearchStores and pruneFileSearchTools", () => {
 
   it("returns the same registry when nothing changes", () => {
     expect(pruneFileSearchTools(registry, ["vsA", "vsB"])).toBe(registry);
+  });
+});
+
+describe("syncFileSearchRegistry", () => {
+  const registry = setVectorStoreInChat(
+    { tools: new Map(), toolsEnabled: new Set() } as ToolRegistry,
+    { id: "vsA", name: "Skript" },
+    true
+  );
+
+  it("drops deleted collections and registers the requested ones", () => {
+    const synced = syncFileSearchRegistry(
+      registry,
+      [{ id: "vsB", name: "Folien" }],
+      ["vsB"]
+    );
+
+    expect(listFileSearchStores(synced.tools)).toEqual([
+      { id: "vsB", name: "Folien" },
+    ]);
+  });
+
+  it("does not enable newly registered collections", () => {
+    const synced = syncFileSearchRegistry(
+      registry,
+      [
+        { id: "vsA", name: "Skript" },
+        { id: "vsB", name: "Folien" },
+      ],
+      ["vsB"]
+    );
+
+    const key = findFileSearchToolKey(synced.tools, "vsB");
+    expect(key).toBeDefined();
+    expect(synced.toolsEnabled.has(key as string)).toBe(false);
+  });
+
+  it("registers nothing that is not on the server", () => {
+    const synced = syncFileSearchRegistry(registry, [], ["vsGone"]);
+
+    expect(listFileSearchStores(synced.tools)).toEqual([]);
   });
 });

@@ -458,3 +458,22 @@ export function pruneFileSearchTools(
   }
   return next;
 }
+
+/**
+ * Aligns the registry with the collections loaded from the server: drops
+ * deleted ones and registers the listed IDs (e.g. a GPT's collections that
+ * were selected on another device) so requests can find them.
+ */
+export function syncFileSearchRegistry(
+  registry: ToolRegistry,
+  loadedStores: { id: string; name: string }[],
+  registerIds: string[]
+): ToolRegistry {
+  const pruned = pruneFileSearchTools(
+    registry,
+    loadedStores.map((store) => store.id)
+  );
+  return loadedStores
+    .filter((store) => registerIds.includes(store.id))
+    .reduce((next, store) => registerVectorStore(next, store), pruned);
+}
