@@ -11,10 +11,10 @@ export function duplicateCustomGpt(
   copySuffix: string,
 ): CustomGpt[] {
   const index = customGpts.findIndex((customGpt) => customGpt.id === id);
-  if (index === -1) {
+  const original = customGpts.at(index);
+  if (index === -1 || !original) {
     return customGpts;
   }
-  const original = customGpts[index];
   const suffix = ` ${copySuffix}`;
   const baseName = original.name.slice(
     0,
@@ -46,9 +46,15 @@ export function moveCustomGpt(
   if (index === -1 || target < 0 || target >= customGpts.length) {
     return customGpts;
   }
-  const next = [...customGpts];
-  [next[index], next[target]] = [next[target], next[index]];
-  return next;
+  return customGpts.map((customGpt, position) => {
+    if (position === index) {
+      return customGpts.at(target) ?? customGpt;
+    }
+    if (position === target) {
+      return customGpts.at(index) ?? customGpt;
+    }
+    return customGpt;
+  });
 }
 
 /** Splits GPTs into favorites and the rest, keeping their order. */

@@ -16,26 +16,31 @@ import { resolveCustomGptAppearance } from "./utils/customGptAppearance";
 import type { CustomGptIconKey } from "./utils/customGptAppearance";
 
 /** Maps every stored icon key to the icon component that is shown. */
-export const CUSTOM_GPT_ICON_COMPONENTS: Record<CustomGptIconKey, IconType> = {
-  sparkles: LuSparkles,
-  book: LuBookOpen,
-  graduation: LuGraduationCap,
-  code: LuCode,
-  pen: LuPenLine,
-  flask: LuFlaskConical,
-  globe: LuGlobe,
-  message: LuMessageCircle,
-};
+const CUSTOM_GPT_ICON_COMPONENTS = new Map<CustomGptIconKey, IconType>([
+  ["sparkles", LuSparkles],
+  ["book", LuBookOpen],
+  ["graduation", LuGraduationCap],
+  ["code", LuCode],
+  ["pen", LuPenLine],
+  ["flask", LuFlaskConical],
+  ["globe", LuGlobe],
+  ["message", LuMessageCircle],
+]);
 
-type CustomGptIconProps = {
+/** The icon component for a key; falls back to the sparkles icon. */
+export function getCustomGptIconComponent(key: CustomGptIconKey): IconType {
+  return CUSTOM_GPT_ICON_COMPONENTS.get(key) ?? LuSparkles;
+}
+
+interface CustomGptIconProps {
   customGpt: Pick<CustomGpt, "icon" | "color">;
   size?: "sm" | "md";
-};
+}
 
 /** Small colored tile with the GPT's icon; decorative for screen readers. */
 export function CustomGptIcon({ customGpt, size = "sm" }: CustomGptIconProps) {
   const { icon, color } = resolveCustomGptAppearance(customGpt);
-  const Icon = CUSTOM_GPT_ICON_COMPONENTS[icon];
+  const Icon = getCustomGptIconComponent(icon);
   return (
     <Box
       as="span"

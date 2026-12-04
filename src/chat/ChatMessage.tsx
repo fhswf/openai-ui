@@ -38,6 +38,7 @@ import avatar_white from "../assets/images/OpenAI-white-monoblossom.svg";
 import styles from "./style/message.module.less";
 import { useTranslation } from "react-i18next";
 import { processLaTeX } from "./utils/latex";
+import { nonEmpty } from "./utils/text";
 import { LuChevronDown } from "react-icons/lu";
 
 type UsageProps = {
@@ -319,7 +320,7 @@ export function MessageItem(props) {
   const { removeMessage, editMessage, user, options } = useGlobal();
   const { t } = useTranslation();
   const activeGpt = useActiveCustomGpt();
-  const assistantName = activeGpt?.name || "K!mpuls";
+  const assistantName = nonEmpty(activeGpt?.name) ?? "K!mpuls";
   const [showActivityBubbles, setShowActivityBubbles] = useState(false);
   const avatar = options.general.theme === "dark" ? avatar_white : avatar_black;
   const bubbleActivities = getBubbleActivities(toolsUsed);

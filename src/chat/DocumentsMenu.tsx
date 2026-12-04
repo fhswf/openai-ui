@@ -114,7 +114,9 @@ export function DocumentsMenu({ onManage }: DocumentsMenuProps) {
                 disabled={accessDenied}
                 // Keep the menu open to toggle several collections at once.
                 closeOnSelect={false}
-                onCheckedChange={(checked) => toggleStore(store, checked)}
+                onCheckedChange={(checked) => {
+                  toggleStore(store, checked);
+                }}
                 data-testid={`documents-menu-store-${store.id}`}
               >
                 <Menu.ItemIndicator />

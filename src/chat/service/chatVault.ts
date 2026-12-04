@@ -114,11 +114,11 @@ export type VaultShareLink = {
 };
 
 /** Encrypted custom GPT returned when a GPT share link is redeemed. */
-export type VaultSharedGpt = {
+export interface VaultSharedGpt {
   ciphertext: string;
   iv: string;
   expiresAt: string;
-};
+}
 
 export type PutChatPayload = {
   ciphertext: string;

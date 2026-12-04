@@ -38,11 +38,11 @@ export class CustomGptShareError extends Error {
   }
 }
 
-export type CustomGptShareLink = {
+export interface CustomGptShareLink {
   url: string;
   token: string;
   expiresAt: string;
-};
+}
 
 export type RedeemedCustomGpt = CustomGptImport & { expiresAt: string };
 

@@ -13,7 +13,7 @@ import type { MoveDirection } from "../utils/customGpts";
 /** The custom GPT of the chat that is currently open, if any. */
 export function useActiveCustomGpt(): CustomGpt | undefined {
   const { options, chat, currentChat } = useGlobal();
-  const activeChat = chat?.at(currentChat);
+  const activeChat = chat.at(currentChat);
   return activeChat ? findCustomGptForChat(options, activeChat) : undefined;
 }
 

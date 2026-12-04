@@ -156,7 +156,12 @@ export function CustomGptShareHandler() {
             </Stack>
           </Dialog.Body>
           <Dialog.Footer>
-            <Button variant="outline" onClick={() => setPreview(null)}>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setPreview(null);
+              }}
+            >
               {t("custom_gpt_share_preview_cancel")}
             </Button>
             <Button

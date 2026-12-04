@@ -56,7 +56,7 @@ export function MessageInput() {
   const { setGeneral, setModel } = useOptions();
   const { t } = useTranslation();
   const { updateCustomGpt } = useCustomGpts();
-  const activeChat = chat?.at(currentChat);
+  const activeChat = chat.at(currentChat);
   const {
     options: chatOptions,
     customGpt,

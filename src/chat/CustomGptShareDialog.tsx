@@ -24,11 +24,11 @@ import {
   type CustomGptShareLink,
 } from "./service/customGptShare";
 
-type CustomGptShareDialogProps = {
+interface CustomGptShareDialogProps {
   customGpt: CustomGpt;
   /** Builds the export at the moment the link is created. */
   getExportData: () => CustomGptExport;
-};
+}
 
 function showError(title: string, description?: string) {
   toaster.create({ title, description, type: "error", duration: 6000 });
@@ -103,7 +103,9 @@ export function CustomGptShareDialog({
   return (
     <Dialog.Root
       open={open}
-      onOpenChange={(event) => setOpen(event.open)}
+      onOpenChange={(event) => {
+        setOpen(event.open);
+      }}
       size="md"
     >
       <Dialog.Trigger asChild>
@@ -165,13 +167,13 @@ export function CustomGptShareDialog({
                     <NativeSelect.Root>
                       <NativeSelect.Field
                         value={String(expiresInDays)}
-                        onChange={(event) =>
+                        onChange={(event) => {
                           setExpiresInDays(
                             Number(
                               event.target.value,
                             ) as CustomGptShareExpiryDays,
-                          )
-                        }
+                          );
+                        }}
                         data-testid="CustomGptShareLinkExpiry"
                       >
                         {CUSTOM_GPT_SHARE_EXPIRY_DAYS.map((days) => (

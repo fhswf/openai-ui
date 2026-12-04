@@ -21,18 +21,18 @@ export type CustomGptExportFields = Pick<
 >;
 
 /** Document collections are only passed on as names, never as IDs. */
-export type CustomGptKnowledgeHint = {
+export interface CustomGptKnowledgeHint {
   collectionNames: string[];
   knowledgeOnly: boolean;
-};
+}
 
-export type CustomGptExport = {
+export interface CustomGptExport {
   format: typeof CUSTOM_GPT_EXPORT_FORMAT;
   version: number;
   exportedAt: string;
   gpt: CustomGptExportFields;
   knowledge?: CustomGptKnowledgeHint;
-};
+}
 
 export function serializeCustomGpt(
   customGpt: CustomGpt,
@@ -81,10 +81,10 @@ export class CustomGptImportError extends Error {
   }
 }
 
-export type CustomGptImport = {
+export interface CustomGptImport {
   gpt: CustomGpt;
   knowledge?: CustomGptKnowledgeHint;
-};
+}
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);

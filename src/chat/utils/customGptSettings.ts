@@ -15,12 +15,12 @@ export type CustomGptWarning =
   | { type: "mcp_login_required"; tool: string }
   | { type: "knowledge_missing"; storeId: string };
 
-export type ResolvedCustomGptRequest = {
+export interface ResolvedCustomGptRequest {
   options: Options;
   messages: Messages;
   customGpt?: CustomGpt;
   warnings: CustomGptWarning[];
-};
+}
 
 export function findCustomGptForChat(
   options: Options,
@@ -98,9 +98,7 @@ function resolveRegularTools(
   warnings: CustomGptWarning[],
 ): string[] {
   if (!gptTools) {
-    return [...(openai.toolsEnabled ?? [])].filter(
-      (key) => !isDocumentTool(key),
-    );
+    return [...openai.toolsEnabled].filter((key) => !isDocumentTool(key));
   }
   return gptTools.filter((key) => {
     if (!(openai.tools instanceof Map) || !openai.tools.has(key)) {
@@ -125,7 +123,7 @@ function resolveDocumentTools(
   warnings: CustomGptWarning[],
 ): string[] {
   if (!knowledgeStoreIds) {
-    return [...(openai.toolsEnabled ?? [])].filter(isDocumentTool);
+    return [...openai.toolsEnabled].filter(isDocumentTool);
   }
   const tools = openai.tools instanceof Map ? openai.tools : new Map();
   return knowledgeStoreIds.flatMap((storeId) => {
@@ -185,7 +183,7 @@ function applyCustomGptOptions(
       model: resolveCustomGptModel(options, model, warnings),
       reasoningEffort: reasoningEffort || options.openai.reasoningEffort,
       toolsEnabled:
-        tools || knowledgeStoreIds
+        tools !== undefined || knowledgeStoreIds !== undefined
           ? applyCustomGptTools(options.openai, customGpt, warnings)
           : options.openai.toolsEnabled,
     },
@@ -207,7 +205,7 @@ export function resolveCustomGptRequest(
   // least one of them can be searched.
   const hasKnowledge =
     customGpt.knowledgeStoreIds !== undefined &&
-    [...(resolvedOptions.openai.toolsEnabled ?? [])].some(isDocumentTool);
+    [...resolvedOptions.openai.toolsEnabled].some(isDocumentTool);
   return {
     options: resolvedOptions,
     messages:

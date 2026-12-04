@@ -57,25 +57,28 @@ import {
   listVectorStores,
 } from "./service/vectorStores";
 import { CUSTOM_GPT_NAME_MAX_LENGTH } from "./utils/customGpts";
-import type { MoveDirection } from "./utils/customGpts";
 import {
   CUSTOM_GPT_COLORS,
   CUSTOM_GPT_ICON_KEYS,
   resolveCustomGptAppearance,
 } from "./utils/customGptAppearance";
-import { CUSTOM_GPT_ICON_COMPONENTS, CustomGptIcon } from "./CustomGptIcon";
+import { CustomGptIcon, getCustomGptIconComponent } from "./CustomGptIcon";
+import { nonEmpty } from "./utils/text";
 
-type CustomGptCardProps = {
+/** The actions come straight from the hook, so their types stay in sync. */
+type CustomGptActions = ReturnType<typeof useCustomGpts>;
+
+interface CustomGptCardProps {
   customGpt: CustomGpt;
-  updateCustomGpt: (id: string, update: Partial<CustomGpt>) => void;
-  removeCustomGpt: (id: string) => void;
-  duplicateCustomGpt: (id: string) => void;
-  moveCustomGpt: (id: string, direction: MoveDirection) => void;
+  updateCustomGpt: CustomGptActions["updateCustomGpt"];
+  removeCustomGpt: CustomGptActions["removeCustomGpt"];
+  duplicateCustomGpt: CustomGptActions["duplicateCustomGpt"];
+  moveCustomGpt: CustomGptActions["moveCustomGpt"];
   isFirst: boolean;
   isLast: boolean;
   isDefault: boolean;
-  setDefaultCustomGpt: (id: string | undefined) => void;
-};
+  setDefaultCustomGpt: CustomGptActions["setDefaultCustomGpt"];
+}
 
 type CustomGptFieldProps = Pick<
   CustomGptCardProps,
@@ -122,7 +125,7 @@ function CustomGptAppearanceField({
           aria-label={t("custom_gpt_icon")}
         >
           {CUSTOM_GPT_ICON_KEYS.map((key) => {
-            const Icon = CUSTOM_GPT_ICON_COMPONENTS[key];
+            const Icon = getCustomGptIconComponent(key);
             const selected = key === icon;
             return (
               <IconButton
@@ -133,7 +136,9 @@ function CustomGptAppearanceField({
                 aria-pressed={selected}
                 aria-label={t(`custom_gpt_icon_${key}`)}
                 title={t(`custom_gpt_icon_${key}`)}
-                onClick={() => updateCustomGpt(customGpt.id, { icon: key })}
+                onClick={() => {
+                  updateCustomGpt(customGpt.id, { icon: key });
+                }}
               >
                 <Icon />
               </IconButton>
@@ -161,7 +166,9 @@ function CustomGptAppearanceField({
                 aria-pressed={selected}
                 aria-label={t(`custom_gpt_color_${key}`)}
                 title={t(`custom_gpt_color_${key}`)}
-                onClick={() => updateCustomGpt(customGpt.id, { color: key })}
+                onClick={() => {
+                  updateCustomGpt(customGpt.id, { color: key });
+                }}
               >
                 <Box
                   as="span"
@@ -267,7 +274,7 @@ function CustomGptReasoningField({
 }: CustomGptFieldProps) {
   const { t } = useTranslation();
   const { options } = useGlobal();
-  const model = customGpt.model || options.openai.model;
+  const model = nonEmpty(customGpt.model) ?? options.openai.model;
   if (!supportsReasoningEffort(model)) {
     return null;
   }
@@ -277,12 +284,14 @@ function CustomGptReasoningField({
       <NativeSelect.Root>
         <NativeSelect.Field
           value={customGpt.reasoningEffort ?? ""}
-          onChange={(event) =>
+          onChange={(event) => {
+            // "" (use the global setting) matches no effort and becomes undefined.
             updateCustomGpt(customGpt.id, {
-              reasoningEffort: (event.target.value || undefined) as
-                CustomGpt["reasoningEffort"] | undefined,
-            })
-          }
+              reasoningEffort: reasoningEfforts.find(
+                (effort) => effort === event.target.value,
+              ),
+            });
+          }}
         >
           <option value="">
             {t("custom_gpt_use_global", {
@@ -321,7 +330,7 @@ function CustomGptToolsField({
   const setOwnTools = (enabled: boolean) => {
     updateCustomGpt(customGpt.id, {
       tools: enabled
-        ? [...(options.openai.toolsEnabled ?? [])].filter(isRegularTool)
+        ? [...options.openai.toolsEnabled].filter(isRegularTool)
         : undefined,
     });
   };
@@ -340,7 +349,9 @@ function CustomGptToolsField({
       <Field.Root>
         <Switch
           checked={gptTools !== undefined}
-          onCheckedChange={(event) => setOwnTools(event.checked)}
+          onCheckedChange={(event) => {
+            setOwnTools(event.checked);
+          }}
         >
           {t("custom_gpt_own_tools")}
         </Switch>
@@ -357,9 +368,9 @@ function CustomGptToolsField({
             <Checkbox
               key={key}
               checked={gptTools.includes(key)}
-              onCheckedChange={(event) =>
-                toggleTool(key, event.checked === true)
-              }
+              onCheckedChange={(event) => {
+                toggleTool(key, event.checked === true);
+              }}
             >
               {key}
             </Checkbox>
@@ -368,9 +379,9 @@ function CustomGptToolsField({
             <Checkbox
               key={key}
               checked
-              onCheckedChange={(event) =>
-                toggleTool(key, event.checked === true)
-              }
+              onCheckedChange={(event) => {
+                toggleTool(key, event.checked === true);
+              }}
               data-testid="CustomGptMissingTool"
             >
               <Text as="span" color="fg.muted" textDecoration="line-through">
@@ -387,7 +398,10 @@ function CustomGptToolsField({
   );
 }
 
-type StoreEntry = { id: string; name: string };
+interface StoreEntry {
+  id: string;
+  name: string;
+}
 
 /** Loads the collections from the server and keeps the registry in sync. */
 function useKnowledgeStores(enabled: boolean, gptStoreIds: string[]) {
@@ -483,7 +497,9 @@ function CustomGptKnowledgeField({
       <Field.Root>
         <Switch
           checked={gptStoreIds !== undefined}
-          onCheckedChange={(event) => setOwnKnowledge(event.checked)}
+          onCheckedChange={(event) => {
+            setOwnKnowledge(event.checked);
+          }}
           data-testid="CustomGptOwnKnowledgeSwitch"
         >
           {t("custom_gpt_own_knowledge")}
@@ -524,9 +540,9 @@ function CustomGptKnowledgeField({
               key={store.id}
               checked={gptStoreIds.includes(store.id)}
               disabled={accessDenied}
-              onCheckedChange={(event) =>
-                toggleStore(store, event.checked === true)
-              }
+              onCheckedChange={(event) => {
+                toggleStore(store, event.checked === true);
+              }}
               data-testid={`CustomGptKnowledgeStore-${store.id}`}
             >
               {store.name} {accessDenied && unreachableLabel}
@@ -710,11 +726,11 @@ function CustomGptCard({
                 variant={customGpt.favorite ? "subtle" : "outline"}
                 colorPalette={customGpt.favorite ? "yellow" : undefined}
                 aria-pressed={customGpt.favorite ?? false}
-                onClick={() =>
+                onClick={() => {
                   updateCustomGpt(customGpt.id, {
                     favorite: customGpt.favorite ? undefined : true,
-                  })
-                }
+                  });
+                }}
                 data-testid="CustomGptFavoriteBtn"
               >
                 <LuStar fill={customGpt.favorite ? "currentColor" : "none"} />{" "}
@@ -724,9 +740,9 @@ function CustomGptCard({
                 variant={isDefault ? "subtle" : "outline"}
                 colorPalette={isDefault ? "blue" : undefined}
                 aria-pressed={isDefault}
-                onClick={() =>
-                  setDefaultCustomGpt(isDefault ? undefined : customGpt.id)
-                }
+                onClick={() => {
+                  setDefaultCustomGpt(isDefault ? undefined : customGpt.id);
+                }}
                 data-testid="CustomGptDefaultShareBtn"
               >
                 <LuShare2 /> {t("custom_gpt_default_share")}
@@ -734,7 +750,9 @@ function CustomGptCard({
               <Button
                 variant="outline"
                 disabled={isFirst}
-                onClick={() => moveCustomGpt(customGpt.id, "up")}
+                onClick={() => {
+                  moveCustomGpt(customGpt.id, "up");
+                }}
                 data-testid="CustomGptMoveUpBtn"
               >
                 <LuArrowUp /> {t("custom_gpt_move_up")}
@@ -742,7 +760,9 @@ function CustomGptCard({
               <Button
                 variant="outline"
                 disabled={isLast}
-                onClick={() => moveCustomGpt(customGpt.id, "down")}
+                onClick={() => {
+                  moveCustomGpt(customGpt.id, "down");
+                }}
                 data-testid="CustomGptMoveDownBtn"
               >
                 <LuArrowDown /> {t("custom_gpt_move_down")}
@@ -762,7 +782,9 @@ function CustomGptCard({
               </Button>
               <Button
                 variant="outline"
-                onClick={() => duplicateCustomGpt(customGpt.id)}
+                onClick={() => {
+                  duplicateCustomGpt(customGpt.id);
+                }}
                 data-testid="CustomGptDuplicateBtn"
               >
                 <LuCopy /> {t("custom_gpt_duplicate")}
@@ -770,7 +792,9 @@ function CustomGptCard({
               <Button
                 variant="outline"
                 colorPalette="red"
-                onClick={() => removeCustomGpt(customGpt.id)}
+                onClick={() => {
+                  removeCustomGpt(customGpt.id);
+                }}
               >
                 <MdDeleteOutline /> {t("custom_gpt_delete")}
               </Button>

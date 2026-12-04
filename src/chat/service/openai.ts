@@ -99,15 +99,16 @@ export async function createResponse(
     setIs,
     setOptions,
   } = global;
+  const activeChat = chat.at(currentChat);
   const { options, messages } = resolveCustomGptRequest(
     globalOptions,
-    chat[currentChat],
+    activeChat,
   );
   const client = createClient(options);
 
-  console.log("messages: %o", chat[currentChat].messages);
+  console.log("messages: %o", activeChat.messages);
   console.log("parent: %o", parent);
-  const activeChatId = String(chat[currentChat].id);
+  const activeChatId = String(activeChat.id);
 
   let input: ResponseInput;
   if (explicitInput) {
