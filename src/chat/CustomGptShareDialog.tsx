@@ -91,13 +91,13 @@ function useCustomGptShareLink(getExportData: () => CustomGptExport) {
   return { link, busy, createLink, copyLink, revokeLink };
 }
 
-interface ShareLinkFormProps {
-  busy: boolean;
-  onCreate: (expiresInDays: CustomGptShareExpiryDays) => void;
-}
+/** The actions come straight from the hook, so their types stay in sync. */
+type ShareLinkActions = ReturnType<typeof useCustomGptShareLink>;
+
+type ShareLinkFormProps = Pick<ShareLinkActions, "busy" | "createLink">;
 
 /** Choose the expiry and create the link. */
-function ShareLinkForm({ busy, onCreate }: ShareLinkFormProps) {
+function ShareLinkForm({ busy, createLink }: ShareLinkFormProps) {
   const { t } = useTranslation();
   const [expiresInDays, setExpiresInDays] =
     useState<CustomGptShareExpiryDays>(7);
@@ -130,7 +130,7 @@ function ShareLinkForm({ busy, onCreate }: ShareLinkFormProps) {
         colorPalette="blue"
         loading={busy}
         onClick={() => {
-          onCreate(expiresInDays);
+          void createLink(expiresInDays);
         }}
         data-testid="CustomGptCreateShareLinkBtn"
       >
@@ -140,19 +140,19 @@ function ShareLinkForm({ busy, onCreate }: ShareLinkFormProps) {
   );
 }
 
-interface ShareLinkResultProps {
+interface ShareLinkResultProps extends Pick<
+  ShareLinkActions,
+  "busy" | "copyLink" | "revokeLink"
+> {
   link: CustomGptShareLink;
-  busy: boolean;
-  onCopy: () => void;
-  onRevoke: () => void;
 }
 
 /** The created link with copy and revoke. */
 function ShareLinkResult({
   link,
   busy,
-  onCopy,
-  onRevoke,
+  copyLink,
+  revokeLink,
 }: ShareLinkResultProps) {
   const { t } = useTranslation();
   return (
@@ -169,14 +169,21 @@ function ShareLinkResult({
         })}
       </Text>
       <HStack flexWrap="wrap">
-        <Button variant="outline" onClick={onCopy}>
+        <Button
+          variant="outline"
+          onClick={() => {
+            void copyLink(link.url);
+          }}
+        >
           {t("share_chat_copy_link")}
         </Button>
         <Button
           colorPalette="red"
           variant="outline"
           loading={busy}
-          onClick={onRevoke}
+          onClick={() => {
+            void revokeLink(link.token);
+          }}
         >
           {t("share_chat_revoke_link")}
         </Button>
@@ -228,23 +235,9 @@ export function CustomGptShareDialog({
                 {t("custom_gpt_share_link_help")}
               </Text>
               {link ? (
-                <ShareLinkResult
-                  link={link}
-                  busy={busy}
-                  onCopy={() => {
-                    void copyLink(link.url);
-                  }}
-                  onRevoke={() => {
-                    void revokeLink(link.token);
-                  }}
-                />
+                <ShareLinkResult {...{ link, busy, copyLink, revokeLink }} />
               ) : (
-                <ShareLinkForm
-                  busy={busy}
-                  onCreate={(days) => {
-                    void createLink(days);
-                  }}
-                />
+                <ShareLinkForm {...{ busy, createLink }} />
               )}
             </Stack>
           </Dialog.Body>

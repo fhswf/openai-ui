@@ -7,25 +7,15 @@ import {
   CUSTOM_GPT_ICON_KEYS,
   resolveCustomGptAppearance,
 } from "./utils/customGptAppearance";
-import type {
-  CustomGptColor,
-  CustomGptIconKey,
-} from "./utils/customGptAppearance";
 import { getCustomGptIconComponent } from "./CustomGptIcon";
 import type { CustomGptFieldProps } from "./customGptEditorTypes";
 
-interface PickerProps<Key> {
-  selected: Key;
-  color: CustomGptColor;
-  onSelect: (key: Key) => void;
-}
-
 function CustomGptIconPicker({
-  selected,
-  color,
-  onSelect,
-}: PickerProps<CustomGptIconKey>) {
+  customGpt,
+  updateCustomGpt,
+}: CustomGptFieldProps) {
   const { t } = useTranslation();
+  const { icon, color } = resolveCustomGptAppearance(customGpt);
   return (
     <HStack
       gap="1.5"
@@ -35,7 +25,7 @@ function CustomGptIconPicker({
     >
       {CUSTOM_GPT_ICON_KEYS.map((key) => {
         const Icon = getCustomGptIconComponent(key);
-        const isSelected = key === selected;
+        const isSelected = key === icon;
         return (
           <IconButton
             key={key}
@@ -46,7 +36,7 @@ function CustomGptIconPicker({
             aria-label={t(`custom_gpt_icon_${key}`)}
             title={t(`custom_gpt_icon_${key}`)}
             onClick={() => {
-              onSelect(key);
+              updateCustomGpt(customGpt.id, { icon: key });
             }}
           >
             <Icon />
@@ -58,10 +48,11 @@ function CustomGptIconPicker({
 }
 
 function CustomGptColorPicker({
-  selected,
-  onSelect,
-}: Omit<PickerProps<CustomGptColor>, "color">) {
+  customGpt,
+  updateCustomGpt,
+}: CustomGptFieldProps) {
   const { t } = useTranslation();
+  const { color } = resolveCustomGptAppearance(customGpt);
   return (
     <HStack
       gap="1.5"
@@ -70,7 +61,7 @@ function CustomGptColorPicker({
       aria-label={t("custom_gpt_color")}
     >
       {CUSTOM_GPT_COLORS.map((key) => {
-        const isSelected = key === selected;
+        const isSelected = key === color;
         return (
           <IconButton
             key={key}
@@ -80,7 +71,7 @@ function CustomGptColorPicker({
             aria-label={t(`custom_gpt_color_${key}`)}
             title={t(`custom_gpt_color_${key}`)}
             onClick={() => {
-              onSelect(key);
+              updateCustomGpt(customGpt.id, { color: key });
             }}
           >
             <Box
@@ -105,36 +96,21 @@ function CustomGptColorPicker({
   );
 }
 
-export function CustomGptAppearanceField({
-  customGpt,
-  updateCustomGpt,
-}: CustomGptFieldProps) {
+export function CustomGptAppearanceField(props: CustomGptFieldProps) {
   const { t } = useTranslation();
-  const { icon, color } = resolveCustomGptAppearance(customGpt);
   return (
     <Stack gap="3">
       <Stack gap="1.5">
         <Text fontSize="sm" fontWeight="medium">
           {t("custom_gpt_icon")}
         </Text>
-        <CustomGptIconPicker
-          selected={icon}
-          color={color}
-          onSelect={(key) => {
-            updateCustomGpt(customGpt.id, { icon: key });
-          }}
-        />
+        <CustomGptIconPicker {...props} />
       </Stack>
       <Stack gap="1.5">
         <Text fontSize="sm" fontWeight="medium">
           {t("custom_gpt_color")}
         </Text>
-        <CustomGptColorPicker
-          selected={color}
-          onSelect={(key) => {
-            updateCustomGpt(customGpt.id, { color: key });
-          }}
-        />
+        <CustomGptColorPicker {...props} />
       </Stack>
     </Stack>
   );
