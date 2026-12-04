@@ -38,8 +38,11 @@ function settingsReplacer(_key: string, value: unknown) {
   return value;
 }
 
-/** The vault opt-in is device-local and must never enable storage by itself. */
-function settingsJson(options: Options): string {
+/**
+ * The vault opt-in is device-local and must never enable storage by itself.
+ * Exported for tests.
+ */
+export function settingsJson(options: Options): string {
   return JSON.stringify(
     {
       ...options,
@@ -53,7 +56,8 @@ function fingerprint(options: Options): string {
   return settingsJson(options);
 }
 
-function mergeSyncedSettings(
+/** Combines downloaded settings with this device's choices. Exported for tests. */
+export function mergeSyncedSettings(
   json: string,
   currentOptions: Options
 ): Options {
@@ -169,7 +173,8 @@ export async function syncVaultSettings(
   for (let attempt = 0; attempt < 3; attempt += 1) {
     try {
       const rev = await writeSettings(options, userKey, baseRev);
-      return { rev, fingerprint: nextFingerprint };
+      // Keep `available`, otherwise every later change would be skipped.
+      return { rev, fingerprint: nextFingerprint, available: true };
     } catch (error) {
       if (!(error instanceof VaultError && error.status === 409)) throw error;
       const current = await chatVault.getSettings();
