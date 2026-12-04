@@ -34,6 +34,7 @@ import {
   serializeCustomGpt,
 } from "./utils/customGptTransfer";
 import { downloadJsonFile } from "./utils/settings";
+import { CustomGptShareDialog } from "./CustomGptShareDialog";
 import { Switch } from "../components/ui/switch";
 import { Checkbox } from "../components/ui/checkbox";
 import { useGlobal } from "./context";
@@ -658,16 +659,20 @@ function CustomGptCard({
   const { t } = useTranslation();
   const { registry } = useFileSearchRegistry();
 
-  const exportGpt = () => {
+  /** Same export for the file download and the share link. */
+  const getExportData = () => {
     // Collections are exported by name only, as a hint for the recipient.
     const knownStores = listFileSearchStores(registry.tools);
     const collectionNames = (customGpt.knowledgeStoreIds ?? []).flatMap((id) =>
       knownStores.filter((store) => store.id === id).map((store) => store.name),
     );
-    const data = serializeCustomGpt(customGpt, collectionNames, new Date());
+    return serializeCustomGpt(customGpt, collectionNames, new Date());
+  };
+
+  const exportGpt = () => {
     downloadJsonFile(
       customGptExportFileName(customGpt.name),
-      JSON.stringify(data, null, 2),
+      JSON.stringify(getExportData(), null, 2),
     );
   };
 
@@ -737,7 +742,11 @@ function CustomGptCard({
                 <LuArrowDown /> {t("custom_gpt_move_down")}
               </Button>
             </HStack>
-            <HStack gap="2">
+            <HStack gap="2" flexWrap="wrap">
+              <CustomGptShareDialog
+                customGpt={customGpt}
+                getExportData={getExportData}
+              />
               <Button
                 variant="outline"
                 onClick={exportGpt}

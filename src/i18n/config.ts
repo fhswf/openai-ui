@@ -344,6 +344,20 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
             "The file comes from a newer version of K!mpuls. Please update the app.",
           custom_gpt_import_error_invalid_gpt:
             "The GPT in the file has no name or no system prompt.",
+          custom_gpt_share_link: "Share GPT",
+          custom_gpt_share_link_title: "Share “{{name}}” via link",
+          custom_gpt_share_link_help:
+            "Anyone with the link can add a copy of this GPT to their own GPTs. The link is encrypted. Document collections and credentials are not shared.",
+          custom_gpt_share_link_expiry: "Valid for",
+          custom_gpt_share_link_expiry_1: "1 day",
+          custom_gpt_share_link_expiry_7: "7 days",
+          custom_gpt_share_link_expiry_30: "30 days",
+          custom_gpt_share_link_create: "Create link",
+          custom_gpt_share_link_unavailable:
+            "Sharing via link is not available yet.",
+          custom_gpt_share_link_failed: "The link could not be created.",
+          custom_gpt_share_link_copy_failed: "The link could not be copied.",
+          custom_gpt_share_link_revoke_failed: "The link could not be revoked.",
           custom_gpt_move_up: "Move up",
           custom_gpt_move_down: "Move down",
           custom_gpt_favorite: "Favorite",
@@ -949,6 +963,22 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "Die Datei stammt aus einer neueren K!mpuls-Version. Bitte aktualisiere die App.",
           custom_gpt_import_error_invalid_gpt:
             "Das GPT in der Datei hat keinen Namen oder keinen System-Prompt.",
+          custom_gpt_share_link: "GPT teilen",
+          custom_gpt_share_link_title: "„{{name}}“ per Link teilen",
+          custom_gpt_share_link_help:
+            "Alle mit dem Link können eine Kopie dieses GPTs zu ihren eigenen GPTs hinzufügen. Der Link ist verschlüsselt. Dokumentsammlungen und Zugangsdaten werden nicht geteilt.",
+          custom_gpt_share_link_expiry: "Gültig für",
+          custom_gpt_share_link_expiry_1: "1 Tag",
+          custom_gpt_share_link_expiry_7: "7 Tage",
+          custom_gpt_share_link_expiry_30: "30 Tage",
+          custom_gpt_share_link_create: "Link erstellen",
+          custom_gpt_share_link_unavailable:
+            "Teilen per Link ist noch nicht verfügbar.",
+          custom_gpt_share_link_failed: "Der Link konnte nicht erstellt werden.",
+          custom_gpt_share_link_copy_failed:
+            "Der Link konnte nicht kopiert werden.",
+          custom_gpt_share_link_revoke_failed:
+            "Der Link konnte nicht widerrufen werden.",
           custom_gpt_move_up: "Nach oben",
           custom_gpt_move_down: "Nach unten",
           custom_gpt_favorite: "Favorit",
