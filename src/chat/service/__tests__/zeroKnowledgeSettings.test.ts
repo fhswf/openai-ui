@@ -1,9 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
 const { putSettings } = vi.hoisted(() => ({
-  putSettings: vi.fn<(payload: unknown) => Promise<{ rev: number }>>(() =>
-    Promise.resolve({ rev: 1 }),
-  ),
+  putSettings: vi.fn(() => Promise.resolve({ rev: 1 })),
 }));
 
 vi.mock("../chatVault", async (importOriginal) => ({

@@ -340,7 +340,7 @@ describe("syncFileSearchRegistry", () => {
 
     const key = findFileSearchToolKey(synced.tools, "vsB");
     expect(key).toBeDefined();
-    expect(synced.toolsEnabled.has(key!)).toBe(false);
+    expect([...synced.toolsEnabled]).not.toContain(key);
   });
 
   it("registers nothing that is not on the server", () => {

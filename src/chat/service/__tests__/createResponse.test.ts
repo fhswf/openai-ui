@@ -4,9 +4,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 // created with vi.hoisted() to exist at that point.
 const { create } = vi.hoisted(() => ({
   // Never resolves: we only want the request, not the streaming response.
-  create: vi.fn<(request: unknown) => Promise<never>>(
-    () => new Promise<never>(() => undefined),
-  ),
+  create: vi.fn(() => new Promise<never>(() => undefined)),
 }));
 
 vi.mock("openai", () => {
@@ -89,6 +87,12 @@ const globalRequest = {
   reasoning: { effort: "medium", summary: "detailed" },
 };
 
+/** Body of the first request sent to the mocked `responses.create`. */
+function sentRequest() {
+  const [firstCall] = create.mock.calls as unknown[][];
+  return firstCall[0] as typeof globalRequest;
+}
+
 describe("createResponse request for chats without a custom GPT", () => {
   beforeEach(() => {
     create.mockClear();
@@ -102,7 +106,7 @@ describe("createResponse request for chats without a custom GPT", () => {
     await createResponse(buildGlobal(app), null);
 
     expect(create).toHaveBeenCalledTimes(1);
-    expect(create.mock.calls[0][0]).toEqual(globalRequest);
+    expect(sentRequest()).toEqual(globalRequest);
   });
 });
 
@@ -114,7 +118,7 @@ describe("createResponse request for chats with a custom GPT", () => {
   it("uses the current GPT prompt and otherwise the global settings", async () => {
     await createResponse(buildGlobal("gpt-1"), null);
 
-    expect(create.mock.calls[0][0]).toEqual({
+    expect(sentRequest()).toEqual({
       ...globalRequest,
       input: [
         { role: "system", content: "Current GPT prompt" },
@@ -132,7 +136,7 @@ describe("createResponse request for chats with a custom GPT", () => {
 
     await createResponse(global, null);
 
-    const request = create.mock.calls[0][0] as typeof globalRequest;
+    const request = sentRequest();
     expect(request.model).toBe("gpt-6-luna");
     expect(request.reasoning).toEqual({ effort: "high", summary: "detailed" });
     expect(request.tools).toEqual([{ type: "code_interpreter" }]);
@@ -141,7 +145,7 @@ describe("createResponse request for chats with a custom GPT", () => {
   it("omits reasoning for a GPT model without reasoning support", async () => {
     await createResponse(buildGlobal("gpt-1", { model: "gpt-4.1-mini" }), null);
 
-    const request = create.mock.calls[0][0] as Record<string, unknown>;
+    const request = sentRequest();
     expect(request.model).toBe("gpt-4.1-mini");
     expect(request).not.toHaveProperty("reasoning");
   });
@@ -154,7 +158,7 @@ describe("createResponse request for chats with a custom GPT", () => {
 
     await createResponse(global, null);
 
-    const request = create.mock.calls[0][0] as typeof globalRequest;
+    const request = sentRequest();
     expect(request.model).toBe("gpt-5.4-mini");
     expect(request.tools).toEqual([]);
   });
@@ -176,7 +180,7 @@ describe("createResponse request for a custom GPT with knowledge", () => {
       null,
     );
 
-    const request = create.mock.calls[0][0] as typeof globalRequest;
+    const request = sentRequest();
     expect(request.tools).toEqual([{ type: "web_search_preview" }, searchTool]);
   });
 
@@ -189,7 +193,7 @@ describe("createResponse request for a custom GPT with knowledge", () => {
       null,
     );
 
-    const request = create.mock.calls[0][0] as typeof globalRequest;
+    const request = sentRequest();
     expect(request.input[0]).toEqual({
       role: "system",
       content: `Current GPT prompt\n\n${KNOWLEDGE_ONLY_INSTRUCTION}`,
@@ -205,7 +209,7 @@ describe("createResponse request for a custom GPT with knowledge", () => {
       null,
     );
 
-    const request = create.mock.calls[0][0] as typeof globalRequest;
+    const request = sentRequest();
     expect(request.tools).toEqual([{ type: "web_search_preview" }]);
     expect(request.input[0].content).toBe("Current GPT prompt");
   });
@@ -213,6 +217,6 @@ describe("createResponse request for a custom GPT with knowledge", () => {
   it("keeps the request of chats without a GPT unchanged", async () => {
     await createResponse(buildGlobal(0), null);
 
-    expect(create.mock.calls[0][0]).toEqual(globalRequest);
+    expect(sentRequest()).toEqual(globalRequest);
   });
 });
