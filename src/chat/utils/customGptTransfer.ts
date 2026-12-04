@@ -1,4 +1,6 @@
 import type { CustomGpt } from "../context/types";
+import { CUSTOM_GPT_NAME_MAX_LENGTH } from "./customGpts";
+import { reasoningEfforts } from "./options";
 
 export const CUSTOM_GPT_EXPORT_FORMAT = "kimpuls-custom-gpt";
 export const CUSTOM_GPT_EXPORT_VERSION = 1;
@@ -67,4 +69,91 @@ export function serializeCustomGpt(
     gpt,
     knowledge,
   };
+}
+
+export type CustomGptImportErrorCode =
+  "invalid_json" | "wrong_format" | "unsupported_version" | "invalid_gpt";
+
+export class CustomGptImportError extends Error {
+  constructor(public readonly code: CustomGptImportErrorCode) {
+    super(`Custom GPT import failed: ${code}`);
+    this.name = "CustomGptImportError";
+  }
+}
+
+export type CustomGptImport = {
+  gpt: CustomGpt;
+  knowledge?: CustomGptKnowledgeHint;
+};
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+const optionalString = (value: unknown) =>
+  typeof value === "string" ? value : undefined;
+
+const optionalBoolean = (value: unknown) =>
+  typeof value === "boolean" ? value : undefined;
+
+const optionalStringList = (value: unknown) =>
+  Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === "string")
+    : undefined;
+
+/** Reads an exported GPT file. Every value is checked, nothing is trusted. */
+export function parseCustomGptImport(
+  text: string,
+  newId: string,
+): CustomGptImport {
+  let data: unknown;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new CustomGptImportError("invalid_json");
+  }
+  if (!isRecord(data) || data.format !== CUSTOM_GPT_EXPORT_FORMAT) {
+    throw new CustomGptImportError("wrong_format");
+  }
+  // Files from a newer app version may contain settings we do not understand.
+  if (
+    typeof data.version !== "number" ||
+    data.version > CUSTOM_GPT_EXPORT_VERSION
+  ) {
+    throw new CustomGptImportError("unsupported_version");
+  }
+  const source = data.gpt;
+  if (
+    !isRecord(source) ||
+    typeof source.name !== "string" ||
+    typeof source.systemPrompt !== "string"
+  ) {
+    throw new CustomGptImportError("invalid_gpt");
+  }
+  // Whitelist like the export: favorite, collection IDs and knowledgeOnly
+  // belong to the sender and are never taken over.
+  const gpt: CustomGpt = {
+    id: newId,
+    name: source.name.slice(0, CUSTOM_GPT_NAME_MAX_LENGTH),
+    systemPrompt: source.systemPrompt,
+    sharePurpose: optionalString(source.sharePurpose),
+    shareTitle: optionalString(source.shareTitle),
+    botStarts: optionalBoolean(source.botStarts),
+    model: optionalString(source.model),
+    reasoningEffort: reasoningEfforts.find(
+      (effort) => effort === source.reasoningEffort,
+    ),
+    tools: optionalStringList(source.tools),
+    icon: optionalString(source.icon),
+    color: optionalString(source.color),
+  };
+
+  let knowledge: CustomGptKnowledgeHint | undefined;
+  const hint = data.knowledge;
+  if (isRecord(hint)) {
+    knowledge = {
+      collectionNames: optionalStringList(hint.collectionNames) ?? [],
+      knowledgeOnly: optionalBoolean(hint.knowledgeOnly) ?? false,
+    };
+  }
+  return { gpt, knowledge };
 }
