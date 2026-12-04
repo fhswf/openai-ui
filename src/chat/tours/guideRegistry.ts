@@ -141,8 +141,9 @@ export const featureGuides: FeatureGuide[] = [
   },
   {
     id: "custom-gpt-profiles",
-    revision: 1,
-    announceIn: "0.60.0",
+    // Revision 2: per-GPT settings, knowledge, favorites and sharing (#298).
+    revision: 2,
+    announceIn: "0.64.0",
     titleKey: "tour_custom_gpt_title",
     descriptionKey: "tour_custom_gpt_description",
     steps: [
@@ -156,6 +157,18 @@ export const featureGuides: FeatureGuide[] = [
         target: "custom-gpt-settings",
         titleKey: "tour_custom_gpt_step2_title",
         bodyKey: "tour_custom_gpt_step2_body",
+        prepare: "open-settings",
+      },
+      {
+        target: "custom-gpt-card-actions",
+        titleKey: "tour_custom_gpt_step3_title",
+        bodyKey: "tour_custom_gpt_step3_body",
+        prepare: "open-settings",
+      },
+      {
+        target: "custom-gpt-add",
+        titleKey: "tour_custom_gpt_step4_title",
+        bodyKey: "tour_custom_gpt_step4_body",
         prepare: "open-settings",
       },
     ],

@@ -698,7 +698,13 @@ function CustomGptCard({
           <CustomGptSharePurposeField {...{ customGpt, updateCustomGpt }} />
           <CustomGptShareTitleField {...{ customGpt, updateCustomGpt }} />
           <CustomGptBotStartsField {...{ customGpt, updateCustomGpt }} />
-          <HStack justify="space-between" gap="2" flexWrap="wrap">
+          <HStack
+            justify="space-between"
+            gap="2"
+            flexWrap="wrap"
+            // Only the first card is a tour target, so the tour finds one element.
+            data-tour={isFirst ? "custom-gpt-card-actions" : undefined}
+          >
             <HStack gap="2">
               <Button
                 variant={customGpt.favorite ? "subtle" : "outline"}
@@ -854,7 +860,7 @@ export function CustomGptSettings() {
         />
       ))}
 
-      <HStack gap="2" flexWrap="wrap">
+      <HStack gap="2" flexWrap="wrap" data-tour="custom-gpt-add">
         <Button variant="outline" onClick={addCustomGpt}>
           <MdAdd /> {t("custom_gpt_add")}
         </Button>

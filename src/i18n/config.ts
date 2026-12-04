@@ -716,13 +716,19 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
             "Choose a collection with processed files to enable it for this conversation. If none exist, use Manage Collections to create one and upload files. Only enabled collections are searched.",
           tour_custom_gpt_title: "Create a custom GPT profile",
           tour_custom_gpt_description:
-            "Save a personal assistant profile with its own instructions and sharing behavior.",
+            "Create assistants with their own instructions, model, tools and documents, and share them with others.",
           tour_custom_gpt_step1_title: "Open settings",
           tour_custom_gpt_step1_body:
             "Custom GPT profiles are managed in the application settings.",
           tour_custom_gpt_step2_title: "Configure custom GPTs",
           tour_custom_gpt_step2_body:
-            "Create a profile, set its instructions, and define how it responds when you share a page or document with K!mpuls.",
+            "Give each GPT a name, icon and system prompt. Optionally choose its own model, tools and document collections – it can even answer only from its documents. In a chat with the GPT, the model selector, tool menu and documents menu show and change the GPT's settings.",
+          tour_custom_gpt_step3_title: "Organize and share",
+          tour_custom_gpt_step3_body:
+            "Mark favorites to show them first under “New chat”, choose the default GPT for sharing, change the order, and share, export or duplicate a GPT.",
+          tour_custom_gpt_step4_title: "Add or import GPTs",
+          tour_custom_gpt_step4_body:
+            "Create a new GPT or import one from a file that someone exported for you.",
           tour_mcp_title: "Connect MCP services",
           tour_mcp_description:
             "Learn where services are configured and where to review tool permissions.",
@@ -1613,13 +1619,19 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "Wähle eine Sammlung mit verarbeiteten Dateien aus, um sie für diese Unterhaltung zu aktivieren. Falls noch keine vorhanden ist, kannst du unter „Sammlungen verwalten“ eine Sammlung erstellen und Dateien hochladen. Durchsucht werden nur aktivierte Sammlungen.",
           tour_custom_gpt_title: "Eigenes GPT-Profil erstellen",
           tour_custom_gpt_description:
-            "Speichere ein persönliches Assistentenprofil mit eigenen Anweisungen und Teilen-Aktionen.",
+            "Erstelle Assistenten mit eigenen Anweisungen, eigenem Modell, Tools und Dokumenten und teile sie mit anderen.",
           tour_custom_gpt_step1_title: "Einstellungen öffnen",
           tour_custom_gpt_step1_body:
             "Benutzerdefinierte GPT-Profile werden in den Anwendungseinstellungen verwaltet.",
           tour_custom_gpt_step2_title: "GPT-Profile konfigurieren",
           tour_custom_gpt_step2_body:
-            "Erstelle ein Profil, lege seine Anweisungen fest und bestimme, wie es auf geteilte Webseiten oder Dokumente reagiert.",
+            "Gib jedem GPT einen Namen, ein Icon und einen System-Prompt. Optional legst du ein eigenes Modell, eigene Tools und Dokumentsammlungen fest – auf Wunsch antwortet es nur aus seinen Dokumenten. Im Chat mit dem GPT zeigen und ändern Modellauswahl, Tools- und Dokumente-Menü die Einstellungen des GPTs.",
+          tour_custom_gpt_step3_title: "Ordnen und teilen",
+          tour_custom_gpt_step3_body:
+            "Markiere Favoriten, damit sie unter „Neuer Chat“ oben stehen, lege das Standard-GPT zum Teilen fest, ändere die Reihenfolge und teile, exportiere oder dupliziere ein GPT.",
+          tour_custom_gpt_step4_title: "GPTs hinzufügen oder importieren",
+          tour_custom_gpt_step4_body:
+            "Lege ein neues GPT an oder importiere eins aus einer Datei, die jemand für dich exportiert hat.",
           tour_mcp_title: "MCP-Dienste verbinden",
           tour_mcp_description:
             "Hier findest du die Konfiguration der Dienste und die Einstellungen für Werkzeugfreigaben.",
