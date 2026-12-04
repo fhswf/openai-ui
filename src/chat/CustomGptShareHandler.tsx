@@ -52,7 +52,7 @@ export function CustomGptShareHandler() {
     if (!params) return;
     redeemCustomGptShareLink(params.token, params.key, uuidv7())
       .then(setPreview)
-      .catch((error) => {
+      .catch((error: unknown) => {
         console.error("Could not open the shared GPT:", error);
         toaster.create({
           title: t("custom_gpt_share_preview_error"),

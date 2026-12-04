@@ -46,7 +46,10 @@ function appendKnowledgeOnlyInstruction(messages: Messages): Messages {
   const systemIndex = messages.findIndex(
     (message) => message.role === "system",
   );
-  if (systemIndex === -1) {
+  const systemContent = messages.at(systemIndex)?.content;
+  // Only plain text can be extended; otherwise the instruction gets its own
+  // system message instead of turning structured content into "[object …]".
+  if (systemIndex === -1 || typeof systemContent !== "string") {
     return [
       {
         id: "knowledge-only-instruction",
@@ -60,7 +63,7 @@ function appendKnowledgeOnlyInstruction(messages: Messages): Messages {
     index === systemIndex
       ? {
           ...message,
-          content: `${message.content}\n\n${KNOWLEDGE_ONLY_INSTRUCTION}`,
+          content: `${systemContent}\n\n${KNOWLEDGE_ONLY_INSTRUCTION}`,
         }
       : message,
   );

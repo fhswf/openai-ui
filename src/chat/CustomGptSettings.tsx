@@ -412,7 +412,7 @@ function useKnowledgeStores(enabled: boolean, gptStoreIds: string[]) {
           syncFileSearchRegistry(current, stores, gptStoreIds),
         );
       })
-      .catch((error) => {
+      .catch((error: unknown) => {
         if (cancelled) return;
         // Fall back to the collections known from the tool registry.
         console.error("Could not load vector stores: %o", error);
@@ -876,7 +876,9 @@ export function CustomGptSettings() {
           type="file"
           accept=".json,application/json"
           hidden
-          onChange={handleImportFile}
+          onChange={(event) => {
+            void handleImportFile(event);
+          }}
           data-testid="CustomGptImportInput"
         />
       </HStack>

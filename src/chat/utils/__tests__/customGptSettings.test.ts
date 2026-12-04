@@ -335,6 +335,24 @@ describe("resolveCustomGptRequest knowledge only", () => {
     expect(result.messages[1]).toBe(chat.messages[0]);
   });
 
+  it("adds its own system message when the prompt is not plain text", () => {
+    const structured = [{ type: "input_text", text: "Stored prompt" }];
+    const chat = buildChat("gpt-1");
+    chat.messages = [
+      { id: "m1", role: "system", content: structured },
+      { id: "m2", role: "user", content: "Hello" },
+    ];
+    const options = buildOptions([{ ...knowledgeGpt, systemPrompt: "" }]);
+
+    const result = resolveCustomGptRequest(options, chat);
+
+    expect(result.messages[0]).toMatchObject({
+      role: "system",
+      content: KNOWLEDGE_ONLY_INSTRUCTION,
+    });
+    expect(result.messages[1].content).toBe(structured);
+  });
+
   it("does not restrict the answer without a reachable collection", () => {
     const options = buildOptions([
       { ...knowledgeGpt, knowledgeStoreIds: ["vs_deleted"] },
