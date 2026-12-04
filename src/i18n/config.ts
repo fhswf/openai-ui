@@ -331,6 +331,19 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           custom_gpt_add: "Add custom GPT",
           custom_gpt_delete: "Delete",
           custom_gpt_duplicate: "Duplicate",
+          custom_gpt_export: "Export",
+          custom_gpt_import: "Import GPT",
+          custom_gpt_import_success: "“{{name}}” imported",
+          custom_gpt_import_failed: "Import failed",
+          custom_gpt_import_knowledge_hint_title: "Assign document collections",
+          custom_gpt_import_knowledge_hint:
+            "This GPT used the document collections {{names}}. Assign your own collections in the editor.",
+          custom_gpt_import_error_invalid_json: "The file is not valid JSON.",
+          custom_gpt_import_error_wrong_format: "The file is not a K!mpuls GPT.",
+          custom_gpt_import_error_unsupported_version:
+            "The file comes from a newer version of K!mpuls. Please update the app.",
+          custom_gpt_import_error_invalid_gpt:
+            "The GPT in the file has no name or no system prompt.",
           custom_gpt_move_up: "Move up",
           custom_gpt_move_down: "Move down",
           custom_gpt_favorite: "Favorite",
@@ -921,6 +934,21 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           custom_gpt_add: "GPT hinzufügen",
           custom_gpt_delete: "Löschen",
           custom_gpt_duplicate: "Duplizieren",
+          custom_gpt_export: "Exportieren",
+          custom_gpt_import: "GPT importieren",
+          custom_gpt_import_success: "„{{name}}“ importiert",
+          custom_gpt_import_failed: "Import fehlgeschlagen",
+          custom_gpt_import_knowledge_hint_title: "Dokumentsammlungen zuordnen",
+          custom_gpt_import_knowledge_hint:
+            "Dieses GPT nutzte die Dokumentsammlungen {{names}}. Ordne im Editor deine eigenen Sammlungen zu.",
+          custom_gpt_import_error_invalid_json:
+            "Die Datei ist kein gültiges JSON.",
+          custom_gpt_import_error_wrong_format:
+            "Die Datei ist kein K!mpuls-GPT.",
+          custom_gpt_import_error_unsupported_version:
+            "Die Datei stammt aus einer neueren K!mpuls-Version. Bitte aktualisiere die App.",
+          custom_gpt_import_error_invalid_gpt:
+            "Das GPT in der Datei hat keinen Namen oder keinen System-Prompt.",
           custom_gpt_move_up: "Nach oben",
           custom_gpt_move_down: "Nach unten",
           custom_gpt_favorite: "Favorit",

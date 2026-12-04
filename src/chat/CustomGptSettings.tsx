@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Box,
   Button,
@@ -20,9 +20,20 @@ import {
   LuArrowUp,
   LuCheck,
   LuCopy,
+  LuDownload,
   LuShare2,
   LuStar,
+  LuUpload,
 } from "react-icons/lu";
+import { v7 as uuidv7 } from "uuid";
+import { toaster } from "../components/ui/toaster";
+import {
+  CustomGptImportError,
+  customGptExportFileName,
+  parseCustomGptImport,
+  serializeCustomGpt,
+} from "./utils/customGptTransfer";
+import { downloadJsonFile } from "./utils/settings";
 import { Switch } from "../components/ui/switch";
 import { Checkbox } from "../components/ui/checkbox";
 import { useGlobal } from "./context";
@@ -645,6 +656,21 @@ function CustomGptCard({
   setDefaultCustomGpt,
 }: CustomGptCardProps) {
   const { t } = useTranslation();
+  const { registry } = useFileSearchRegistry();
+
+  const exportGpt = () => {
+    // Collections are exported by name only, as a hint for the recipient.
+    const knownStores = listFileSearchStores(registry.tools);
+    const collectionNames = (customGpt.knowledgeStoreIds ?? []).flatMap((id) =>
+      knownStores.filter((store) => store.id === id).map((store) => store.name),
+    );
+    const data = serializeCustomGpt(customGpt, collectionNames, new Date());
+    downloadJsonFile(
+      customGptExportFileName(customGpt.name),
+      JSON.stringify(data, null, 2),
+    );
+  };
+
   return (
     <Card.Root variant="outline">
       <Card.Header paddingBlockEnd="0">
@@ -714,6 +740,13 @@ function CustomGptCard({
             <HStack gap="2">
               <Button
                 variant="outline"
+                onClick={exportGpt}
+                data-testid="CustomGptExportBtn"
+              >
+                <LuDownload /> {t("custom_gpt_export")}
+              </Button>
+              <Button
+                variant="outline"
                 onClick={() => duplicateCustomGpt(customGpt.id)}
                 data-testid="CustomGptDuplicateBtn"
               >
@@ -741,11 +774,56 @@ export function CustomGptSettings() {
     updateCustomGpt,
     addCustomGpt,
     removeCustomGpt,
+    importCustomGpt,
     duplicateCustomGpt,
     moveCustomGpt,
     defaultCustomGptId,
     setDefaultCustomGpt,
   } = useCustomGpts();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleImportFile = async (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    const file = event.target.files?.[0];
+    // Allow choosing the same file again.
+    event.target.value = "";
+    if (!file) return;
+    try {
+      const { gpt, knowledge } = parseCustomGptImport(
+        await file.text(),
+        uuidv7(),
+      );
+      importCustomGpt(gpt);
+      toaster.create({
+        title: t("custom_gpt_import_success", {
+          name: gpt.name || t("custom_gpt_default_name"),
+        }),
+        type: "success",
+        duration: 4000,
+      });
+      if (knowledge && knowledge.collectionNames.length > 0) {
+        toaster.create({
+          title: t("custom_gpt_import_knowledge_hint_title"),
+          description: t("custom_gpt_import_knowledge_hint", {
+            names: knowledge.collectionNames.join(", "),
+          }),
+          type: "info",
+          duration: 10000,
+        });
+      }
+    } catch (error) {
+      console.error("Could not import custom GPT: %o", error);
+      const code =
+        error instanceof CustomGptImportError ? error.code : "invalid_json";
+      toaster.create({
+        title: t("custom_gpt_import_failed"),
+        description: t(`custom_gpt_import_error_${code}`),
+        type: "error",
+        duration: 6000,
+      });
+    }
+  };
 
   return (
     <Stack gap="3" paddingBlockStart="2em" data-tour="custom-gpt-settings">
@@ -767,9 +845,26 @@ export function CustomGptSettings() {
         />
       ))}
 
-      <Button variant="outline" alignSelf="flex-start" onClick={addCustomGpt}>
-        <MdAdd /> {t("custom_gpt_add")}
-      </Button>
+      <HStack gap="2" flexWrap="wrap">
+        <Button variant="outline" onClick={addCustomGpt}>
+          <MdAdd /> {t("custom_gpt_add")}
+        </Button>
+        <Button
+          variant="outline"
+          onClick={() => fileInputRef.current?.click()}
+          data-testid="CustomGptImportBtn"
+        >
+          <LuUpload /> {t("custom_gpt_import")}
+        </Button>
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept=".json,application/json"
+          hidden
+          onChange={handleImportFile}
+          data-testid="CustomGptImportInput"
+        />
+      </HStack>
     </Stack>
   );
 }

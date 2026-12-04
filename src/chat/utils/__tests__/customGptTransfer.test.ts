@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   CUSTOM_GPT_EXPORT_FORMAT,
+  customGptExportFileName,
   parseCustomGptImport,
   serializeCustomGpt,
 } from "../customGptTransfer";
@@ -186,5 +187,19 @@ describe("parseCustomGptImport", () => {
       icon: fullGpt.icon,
       color: fullGpt.color,
     });
+  });
+});
+
+describe("customGptExportFileName", () => {
+  it("builds a safe file name from the GPT name", () => {
+    expect(customGptExportFileName("Mathe-Tutor für Übungen!")).toBe(
+      "mathe-tutor-fur-ubungen.kimpuls-gpt.json",
+    );
+  });
+
+  it("falls back to a default name", () => {
+    expect(customGptExportFileName("  !!  ")).toBe(
+      "custom-gpt.kimpuls-gpt.json",
+    );
   });
 });

@@ -74,6 +74,11 @@ export function useCustomGpts() {
     });
   };
 
+  /** Adds an already checked GPT, e.g. from a file or a share link. */
+  const importCustomGpt = (customGpt: CustomGpt) => {
+    saveCustomGpts([...customGpts, customGpt]);
+  };
+
   const duplicateCustomGpt = (id: string) => {
     saveCustomGpts(
       insertCustomGptCopy(
@@ -97,6 +102,7 @@ export function useCustomGpts() {
     updateCustomGpt,
     addCustomGpt,
     removeCustomGpt,
+    importCustomGpt,
     duplicateCustomGpt,
     moveCustomGpt,
     defaultCustomGptId,
