@@ -3,6 +3,7 @@ import type {
   ResponseInput,
   Tool,
 } from "openai/resources/responses/responses.mjs";
+import type { VectorStoreSearchResponse } from "openai/resources/vector-stores/vector-stores.mjs";
 import { Options } from "../../context/types";
 
 vi.mock("../../service/vectorStores", () => ({
@@ -339,7 +340,7 @@ describe("syncFileSearchRegistry", () => {
 
     const key = findFileSearchToolKey(synced.tools, "vsB");
     expect(key).toBeDefined();
-    expect(synced.toolsEnabled.has(key as string)).toBe(false);
+    expect(synced.toolsEnabled.has(key!)).toBe(false);
   });
 
   it("registers nothing that is not on the server", () => {
@@ -350,8 +351,16 @@ describe("syncFileSearchRegistry", () => {
 });
 
 describe("mergeSearchResults", () => {
-  const result = (filename: string, score: number) =>
-    ({ filename, score, file_id: filename, attributes: {}, content: [] }) as any;
+  const result = (
+    filename: string,
+    score: number
+  ): VectorStoreSearchResponse => ({
+    filename,
+    score,
+    file_id: filename,
+    attributes: {},
+    content: [],
+  });
   const large = [0.47, 0.46, 0.45, 0.44, 0.43, 0.42, 0.41, 0.4].map(
     (score, index) => result(`skript-${index}.pdf`, score)
   );

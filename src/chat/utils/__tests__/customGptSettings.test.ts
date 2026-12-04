@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import type { Chat, Options } from "../../context/types";
 import {
   KNOWLEDGE_ONLY_INSTRUCTION,
   resolveCustomGptRequest,
@@ -41,7 +42,7 @@ function buildOptions(customGpts: unknown[] = [customGpt]) {
       ]),
     },
     account: {},
-  } as any;
+  } as unknown as Options;
 }
 
 function buildChat(app: number | string) {
@@ -54,7 +55,7 @@ function buildChat(app: number | string) {
       { id: "m1", role: "system", content: "Stored copy" },
       { id: "m2", role: "user", content: "Hello" },
     ],
-  } as any;
+  } as unknown as Chat;
 }
 
 describe("resolveCustomGptRequest", () => {
@@ -255,7 +256,7 @@ describe("resolveCustomGptRequest fallbacks", () => {
 });
 
 describe("resolveCustomGptRequest knowledge", () => {
-  const enabled = (options: any) =>
+  const enabled = (options: Options) =>
     resolveCustomGptRequest(options, buildChat("gpt-1")).options.openai
       .toolsEnabled;
 

@@ -4,7 +4,9 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 // created with vi.hoisted() to exist at that point.
 const { create } = vi.hoisted(() => ({
   // Never resolves: we only want the request, not the streaming response.
-  create: vi.fn((_request: unknown) => new Promise(() => {})),
+  create: vi.fn<(request: unknown) => Promise<never>>(
+    () => new Promise<never>(() => undefined),
+  ),
 }));
 
 vi.mock("openai", () => {
@@ -69,7 +71,7 @@ function buildGlobal(
     setState: vi.fn(),
     setIs: vi.fn(),
     setOptions: vi.fn(),
-  } as any;
+  } as unknown as Parameters<typeof createResponse>[0];
 }
 
 // The request every chat without a custom GPT sends today. Later changes for

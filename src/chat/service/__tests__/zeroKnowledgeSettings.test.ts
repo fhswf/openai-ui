@@ -1,7 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
 const { putSettings } = vi.hoisted(() => ({
-  putSettings: vi.fn(async (_payload: unknown) => ({ rev: 1 })),
+  putSettings: vi.fn<(payload: unknown) => Promise<{ rev: number }>>(() =>
+    Promise.resolve({ rev: 1 }),
+  ),
 }));
 
 vi.mock("../chatVault", async (importOriginal) => ({
@@ -12,7 +14,7 @@ vi.mock("../chatVault", async (importOriginal) => ({
 // Wrapping needs a real public key; the sync logic is what is tested here.
 vi.mock("../../utils/zeroKnowledgeCrypto", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../../utils/zeroKnowledgeCrypto")>()),
-  wrapChatKey: vi.fn(async () => ({ wrappedKey: "wrapped" })),
+  wrapChatKey: vi.fn(() => Promise.resolve({ wrappedKey: "wrapped" })),
 }));
 
 import { initState } from "../../context/initState";
