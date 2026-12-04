@@ -100,6 +100,47 @@ const optionalStringList = (value: unknown) =>
     ? value.filter((item): item is string => typeof item === "string")
     : undefined;
 
+/**
+ * Takes only the exported fields (like the export's whitelist): favorite,
+ * collection IDs and knowledgeOnly belong to the sender and are never taken over.
+ */
+function readGptFields(
+  source: Record<string, unknown>,
+  newId: string,
+): CustomGpt {
+  if (
+    typeof source.name !== "string" ||
+    typeof source.systemPrompt !== "string"
+  ) {
+    throw new CustomGptImportError("invalid_gpt");
+  }
+  return {
+    id: newId,
+    name: source.name.slice(0, CUSTOM_GPT_NAME_MAX_LENGTH),
+    systemPrompt: source.systemPrompt,
+    sharePurpose: optionalString(source.sharePurpose),
+    shareTitle: optionalString(source.shareTitle),
+    botStarts: optionalBoolean(source.botStarts),
+    model: optionalString(source.model),
+    reasoningEffort: reasoningEfforts.find(
+      (effort) => effort === source.reasoningEffort,
+    ),
+    tools: optionalStringList(source.tools),
+    icon: optionalString(source.icon),
+    color: optionalString(source.color),
+  };
+}
+
+function readKnowledgeHint(value: unknown): CustomGptKnowledgeHint | undefined {
+  if (!isRecord(value)) {
+    return undefined;
+  }
+  return {
+    collectionNames: optionalStringList(value.collectionNames) ?? [],
+    knowledgeOnly: optionalBoolean(value.knowledgeOnly) ?? false,
+  };
+}
+
 /** Reads an exported GPT file. Every value is checked, nothing is trusted. */
 export function parseCustomGptImport(
   text: string,
@@ -121,41 +162,13 @@ export function parseCustomGptImport(
   ) {
     throw new CustomGptImportError("unsupported_version");
   }
-  const source = data.gpt;
-  if (
-    !isRecord(source) ||
-    typeof source.name !== "string" ||
-    typeof source.systemPrompt !== "string"
-  ) {
+  if (!isRecord(data.gpt)) {
     throw new CustomGptImportError("invalid_gpt");
   }
-  // Whitelist like the export: favorite, collection IDs and knowledgeOnly
-  // belong to the sender and are never taken over.
-  const gpt: CustomGpt = {
-    id: newId,
-    name: source.name.slice(0, CUSTOM_GPT_NAME_MAX_LENGTH),
-    systemPrompt: source.systemPrompt,
-    sharePurpose: optionalString(source.sharePurpose),
-    shareTitle: optionalString(source.shareTitle),
-    botStarts: optionalBoolean(source.botStarts),
-    model: optionalString(source.model),
-    reasoningEffort: reasoningEfforts.find(
-      (effort) => effort === source.reasoningEffort,
-    ),
-    tools: optionalStringList(source.tools),
-    icon: optionalString(source.icon),
-    color: optionalString(source.color),
+  return {
+    gpt: readGptFields(data.gpt, newId),
+    knowledge: readKnowledgeHint(data.knowledge),
   };
-
-  let knowledge: CustomGptKnowledgeHint | undefined;
-  const hint = data.knowledge;
-  if (isRecord(hint)) {
-    knowledge = {
-      collectionNames: optionalStringList(hint.collectionNames) ?? [],
-      knowledgeOnly: optionalBoolean(hint.knowledgeOnly) ?? false,
-    };
-  }
-  return { gpt, knowledge };
 }
 
 /** File name for an exported GPT, e.g. "mathe-tutor.kimpuls-gpt.json". */
