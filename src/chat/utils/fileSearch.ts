@@ -243,6 +243,33 @@ export function injectFileSearchContext(
   ];
 }
 
+const byScoreDescending = (
+  a: VectorStoreSearchResponse,
+  b: VectorStoreSearchResponse
+) => b.score - a.score;
+
+/**
+ * Picks the best results of several collections. Every collection gets a fair
+ * share of the slots first, so a small collection with one relevant passage
+ * is not crowded out by many slightly better matches from a large one. Free
+ * slots are filled with the next best results of all collections.
+ */
+export function mergeSearchResults(
+  resultsPerStore: VectorStoreSearchResponse[][],
+  limit = MAX_FILE_SEARCH_RESULTS
+): VectorStoreSearchResponse[] {
+  const sorted = resultsPerStore.map((results) =>
+    [...results].sort(byScoreDescending)
+  );
+  const share = Math.max(1, Math.floor(limit / Math.max(1, sorted.length)));
+  const guaranteed = sorted.flatMap((results) => results.slice(0, share));
+  const remaining = sorted
+    .flatMap((results) => results.slice(share))
+    .sort(byScoreDescending)
+    .slice(0, Math.max(0, limit - guaranteed.length));
+  return [...guaranteed, ...remaining].sort(byScoreDescending).slice(0, limit);
+}
+
 export interface FileSearchRetrieval {
   context?: string;
   output: string;
@@ -270,19 +297,17 @@ export async function searchDocuments(
     : [];
 
   const failedStoreIds: string[] = [];
-  const results: VectorStoreSearchResponse[] = [];
+  const resultsPerStore: VectorStoreSearchResponse[][] = [];
   settled.forEach((outcome, index) => {
     if (outcome.status === "fulfilled") {
-      results.push(...outcome.value);
+      resultsPerStore.push(outcome.value);
     } else {
       console.error("Vector store search failed: %o", outcome.reason);
       failedStoreIds.push(vectorStoreIds[index]);
     }
   });
 
-  const best = results
-    .sort((a, b) => b.score - a.score)
-    .slice(0, MAX_FILE_SEARCH_RESULTS);
+  const best = mergeSearchResults(resultsPerStore);
 
   const toolCallId = `fs_local_${callId}`;
   const context =
@@ -378,15 +403,33 @@ export function setVectorStoreInChat(
   const toolsEnabled = new Set(registry.toolsEnabled);
   const existingKey = findFileSearchToolKey(tools, store.id);
 
-  if (existingKey) {
-    tools.delete(existingKey);
-    toolsEnabled.delete(existingKey);
+  if (!enabled) {
+    // Keep the entry: a disabled collection is still known, e.g. to custom
+    // GPTs that use it. Only deleted collections are removed from the registry.
+    if (existingKey) {
+      toolsEnabled.delete(existingKey);
+    }
+    return { tools, toolsEnabled };
   }
-  if (enabled) {
-    const key = existingKey ?? uniqueToolKey(tools, store.name, store.id);
-    tools.set(key, createFileSearchTool(store.id));
-    toolsEnabled.add(key);
+  const key = existingKey ?? uniqueToolKey(tools, store.name, store.id);
+  tools.set(key, createFileSearchTool(store.id));
+  toolsEnabled.add(key);
+  return { tools, toolsEnabled };
+}
+
+/** Removes the entry of a deleted collection from the registry. */
+export function removeVectorStoreFromRegistry(
+  registry: ToolRegistry,
+  vectorStoreId: string
+): ToolRegistry {
+  const existingKey = findFileSearchToolKey(registry.tools, vectorStoreId);
+  if (!existingKey) {
+    return registry;
   }
+  const tools = new Map(registry.tools);
+  const toolsEnabled = new Set(registry.toolsEnabled);
+  tools.delete(existingKey);
+  toolsEnabled.delete(existingKey);
   return { tools, toolsEnabled };
 }
 
@@ -453,8 +496,27 @@ export function pruneFileSearchTools(
   let next = registry;
   for (const store of listFileSearchStores(registry.tools)) {
     if (!existing.has(store.id)) {
-      next = setVectorStoreInChat(next, store, false);
+      next = removeVectorStoreFromRegistry(next, store.id);
     }
   }
   return next;
+}
+
+/**
+ * Aligns the registry with the collections loaded from the server: drops
+ * deleted ones and registers the listed IDs (e.g. a GPT's collections that
+ * were selected on another device) so requests can find them.
+ */
+export function syncFileSearchRegistry(
+  registry: ToolRegistry,
+  loadedStores: { id: string; name: string }[],
+  registerIds: string[]
+): ToolRegistry {
+  const pruned = pruneFileSearchTools(
+    registry,
+    loadedStores.map((store) => store.id)
+  );
+  return loadedStores
+    .filter((store) => registerIds.includes(store.id))
+    .reduce((next, store) => registerVectorStore(next, store), pruned);
 }

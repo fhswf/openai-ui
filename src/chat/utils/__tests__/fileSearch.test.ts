@@ -3,6 +3,7 @@ import type {
   ResponseInput,
   Tool,
 } from "openai/resources/responses/responses.mjs";
+import type { VectorStoreSearchResponse } from "openai/resources/vector-stores/vector-stores.mjs";
 import { Options } from "../../context/types";
 
 vi.mock("../../service/vectorStores", () => ({
@@ -19,10 +20,13 @@ import {
   findFileSearchToolKey,
   getLastUserQuery,
   injectFileSearchContext,
+  mergeSearchResults,
+  removeVectorStoreFromRegistry,
   renameVectorStoreInChat,
   retrieveFileSearchContext,
   setVectorStoreInChat,
   splitFileSearchTools,
+  syncFileSearchRegistry,
 } from "../fileSearch";
 
 const options = { openai: {} } as unknown as Options;
@@ -201,7 +205,7 @@ describe("tool registry", () => {
   const store = { id: "vs123456789", name: "Skript" };
   const empty: ToolRegistry = { tools: new Map(), toolsEnabled: new Set() };
 
-  it("adds and enables a store, and removes it again", () => {
+  it("adds and enables a store, and disables it again", () => {
     const added = setVectorStoreInChat(empty, store, true);
 
     expect(added.tools.get("File Search: Skript")).toEqual(
@@ -210,9 +214,25 @@ describe("tool registry", () => {
     expect(added.toolsEnabled.has("File Search: Skript")).toBe(true);
     expect(empty.tools.size).toBe(0);
 
-    const removed = setVectorStoreInChat(added, store, false);
+    const disabled = setVectorStoreInChat(added, store, false);
+    expect(disabled.toolsEnabled.size).toBe(0);
+    // Custom GPTs can still find the disabled collection.
+    expect(findFileSearchToolKey(disabled.tools, store.id)).toBe(
+      "File Search: Skript"
+    );
+  });
+
+  it("removes the entry of a deleted store", () => {
+    const added = setVectorStoreInChat(empty, store, true);
+
+    const removed = removeVectorStoreFromRegistry(added, store.id);
+
     expect(removed.tools.size).toBe(0);
     expect(removed.toolsEnabled.size).toBe(0);
+  });
+
+  it("keeps the registry when removing an unknown store", () => {
+    expect(removeVectorStoreFromRegistry(empty, "vsUnknown")).toBe(empty);
   });
 
   it("does not overwrite another store with the same name", () => {
@@ -286,5 +306,88 @@ describe("listFileSearchStores and pruneFileSearchTools", () => {
 
   it("returns the same registry when nothing changes", () => {
     expect(pruneFileSearchTools(registry, ["vsA", "vsB"])).toBe(registry);
+  });
+});
+
+describe("syncFileSearchRegistry", () => {
+  const registry = setVectorStoreInChat(
+    { tools: new Map(), toolsEnabled: new Set() } as ToolRegistry,
+    { id: "vsA", name: "Skript" },
+    true
+  );
+
+  it("drops deleted collections and registers the requested ones", () => {
+    const synced = syncFileSearchRegistry(
+      registry,
+      [{ id: "vsB", name: "Folien" }],
+      ["vsB"]
+    );
+
+    expect(listFileSearchStores(synced.tools)).toEqual([
+      { id: "vsB", name: "Folien" },
+    ]);
+  });
+
+  it("does not enable newly registered collections", () => {
+    const synced = syncFileSearchRegistry(
+      registry,
+      [
+        { id: "vsA", name: "Skript" },
+        { id: "vsB", name: "Folien" },
+      ],
+      ["vsB"]
+    );
+
+    const key = findFileSearchToolKey(synced.tools, "vsB");
+    expect(key).toBeDefined();
+    expect([...synced.toolsEnabled]).not.toContain(key);
+  });
+
+  it("registers nothing that is not on the server", () => {
+    const synced = syncFileSearchRegistry(registry, [], ["vsGone"]);
+
+    expect(listFileSearchStores(synced.tools)).toEqual([]);
+  });
+});
+
+describe("mergeSearchResults", () => {
+  const result = (
+    filename: string,
+    score: number
+  ): VectorStoreSearchResponse => ({
+    filename,
+    score,
+    file_id: filename,
+    attributes: {},
+    content: [],
+  });
+  const large = [0.47, 0.46, 0.45, 0.44, 0.43, 0.42, 0.41, 0.4].map(
+    (score, index) => result(`skript-${index}.pdf`, score)
+  );
+
+  it("keeps a relevant passage of a small collection", () => {
+    const merged = mergeSearchResults([large, [result("README.md", 0.34)]]);
+
+    expect(merged).toHaveLength(8);
+    expect(merged.map((item) => item.filename)).toContain("README.md");
+  });
+
+  it("orders the merged results by score", () => {
+    const merged = mergeSearchResults([large, [result("README.md", 0.34)]]);
+
+    expect(merged.at(-1)?.filename).toBe("README.md");
+    expect(merged[0].score).toBe(0.47);
+  });
+
+  it("fills free slots with the best remaining results", () => {
+    const merged = mergeSearchResults([large, []]);
+
+    expect(merged.map((item) => item.score)).toEqual(
+      large.map((item) => item.score)
+    );
+  });
+
+  it("returns nothing without results", () => {
+    expect(mergeSearchResults([])).toEqual([]);
   });
 });

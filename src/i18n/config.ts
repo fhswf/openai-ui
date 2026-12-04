@@ -295,8 +295,106 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           custom_gpt_bot_starts: "The bot starts the conversation",
           custom_gpt_bot_starts_help:
             "When enabled, the bot replies as soon as a new chat is opened, like the Python Tutor.",
+          custom_gpt_model: "Model",
+          custom_gpt_model_help: "Applies only to chats with this GPT.",
+          custom_gpt_reasoning_effort: "Reasoning effort",
+          custom_gpt_use_global: "Default (global: {{value}})",
+          custom_gpt_model_selector_label:
+            "Select model for {{name}}, currently {{model}}",
+          custom_gpt_model_saved_hint: "Saved as default for {{name}}",
+          custom_gpt_notes_available: "notes available",
+          custom_gpt_not_available: "no longer available",
+          custom_gpt_warning_model_unavailable:
+            "“{{model}}” is not available – the default model is used.",
+          custom_gpt_warning_tool_missing:
+            "Tool “{{tool}}” no longer exists and is skipped.",
+          custom_gpt_warning_mcp_login_required:
+            "“{{tool}}” requires a login and is skipped.",
+          custom_gpt_warning_knowledge_missing:
+            "A document collection of this GPT no longer exists and is skipped.",
+          custom_gpt_own_tools: "Use own tools",
+          custom_gpt_own_tools_help:
+            "Off: the tools selected in the chat are used. On: only the tools checked here. Enable web search if this GPT should read shared links.",
+          custom_gpt_own_knowledge: "Use own document collections",
+          custom_gpt_own_knowledge_help:
+            "Off: the collections activated in the chat are searched. On: this GPT only searches the collections checked here.",
+          custom_gpt_no_knowledge_stores:
+            "There are no document collections yet. Create them in the chat via Documents → Manage collections.",
+          custom_gpt_knowledge_store: "Document collection",
+          custom_gpt_knowledge_only: "Answer only from the knowledge",
+          custom_gpt_knowledge_only_help:
+            "The GPT searches the collections before every answer and says so when they do not contain the answer, instead of using general knowledge.",
+          custom_gpt_knowledge_load_failed:
+            "The document collections could not be loaded. The last known collections are shown.",
+          custom_gpt_knowledge_access_denied:
+            "No access to the document collections. Check your login or AI-Hub budget. Your selection is kept.",
           custom_gpt_add: "Add custom GPT",
           custom_gpt_delete: "Delete",
+          custom_gpt_duplicate: "Duplicate",
+          custom_gpt_export: "Export",
+          custom_gpt_import: "Import GPT",
+          custom_gpt_import_success: "“{{name}}” imported",
+          custom_gpt_import_failed: "Import failed",
+          custom_gpt_import_knowledge_hint_title: "Assign document collections",
+          custom_gpt_import_knowledge_hint:
+            "This GPT used the document collections {{names}}. Assign your own collections in the editor.",
+          custom_gpt_import_error_invalid_json: "The file is not valid JSON.",
+          custom_gpt_import_error_wrong_format: "The file is not a K!mpuls GPT.",
+          custom_gpt_import_error_unsupported_version:
+            "The file comes from a newer version of K!mpuls. Please update the app.",
+          custom_gpt_import_error_invalid_gpt:
+            "The GPT in the file has no name or no system prompt.",
+          custom_gpt_share_link: "Share GPT",
+          custom_gpt_share_link_title: "Share “{{name}}” via link",
+          custom_gpt_share_link_help:
+            "Anyone with the link can add a copy of this GPT to their own GPTs. The link is encrypted. Document collections and credentials are not shared.",
+          custom_gpt_share_link_expiry: "Valid for",
+          custom_gpt_share_link_expiry_1: "1 day",
+          custom_gpt_share_link_expiry_7: "7 days",
+          custom_gpt_share_link_expiry_30: "30 days",
+          custom_gpt_share_link_create: "Create link",
+          custom_gpt_share_link_unavailable:
+            "Sharing via link is not available yet.",
+          custom_gpt_share_link_failed: "The link could not be created.",
+          custom_gpt_share_link_copy_failed: "The link could not be copied.",
+          custom_gpt_share_link_revoke_failed: "The link could not be revoked.",
+          custom_gpt_share_preview_title: "Shared GPT",
+          custom_gpt_share_preview_tools: "Tools",
+          custom_gpt_share_preview_default: "Default",
+          custom_gpt_share_preview_no_tools: "None",
+          custom_gpt_share_preview_add: "Add to my GPTs",
+          custom_gpt_share_preview_cancel: "Cancel",
+          custom_gpt_share_preview_error: "The shared GPT could not be opened",
+          custom_gpt_share_preview_error_not_found:
+            "The link has expired, was revoked or does not exist.",
+          custom_gpt_share_preview_error_invalid_link:
+            "The link is incomplete or damaged. Ask for the link again.",
+          custom_gpt_share_preview_error_unavailable:
+            "Sharing via link is not available yet.",
+          custom_gpt_move_up: "Move up",
+          custom_gpt_move_down: "Move down",
+          custom_gpt_favorite: "Favorite",
+          custom_gpt_favorites: "Favorites",
+          custom_gpt_default_share: "Default for sharing",
+          custom_gpt_icon: "Icon",
+          custom_gpt_icon_sparkles: "Sparkles",
+          custom_gpt_icon_book: "Book",
+          custom_gpt_icon_graduation: "Graduation cap",
+          custom_gpt_icon_code: "Code",
+          custom_gpt_icon_pen: "Pen",
+          custom_gpt_icon_flask: "Flask",
+          custom_gpt_icon_globe: "Globe",
+          custom_gpt_icon_message: "Speech bubble",
+          custom_gpt_color: "Color",
+          custom_gpt_color_gray: "Gray",
+          custom_gpt_color_blue: "Blue",
+          custom_gpt_color_teal: "Teal",
+          custom_gpt_color_green: "Green",
+          custom_gpt_color_purple: "Purple",
+          custom_gpt_color_pink: "Pink",
+          custom_gpt_color_orange: "Orange",
+          custom_gpt_color_red: "Red",
+          custom_gpt_copy_suffix: "(copy)",
           share_target_title: "Use shared content",
           share_target_description:
             "Choose a custom GPT to work with the shared page or document.",
@@ -372,6 +470,7 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           vector_stores: "Document collections",
           documents_menu: "Documents",
           vector_stores_manage_short: "Manage collections",
+          vector_store_unreachable: "not reachable",
           vector_store_use_in_chat: "Use in chat",
           file_search: "Searching documents",
           file_search_call_title: "Document search",
@@ -617,13 +716,19 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
             "Choose a collection with processed files to enable it for this conversation. If none exist, use Manage Collections to create one and upload files. Only enabled collections are searched.",
           tour_custom_gpt_title: "Create a custom GPT profile",
           tour_custom_gpt_description:
-            "Save a personal assistant profile with its own instructions and sharing behavior.",
+            "Create assistants with their own instructions, model, tools and documents, and share them with others.",
           tour_custom_gpt_step1_title: "Open settings",
           tour_custom_gpt_step1_body:
             "Custom GPT profiles are managed in the application settings.",
           tour_custom_gpt_step2_title: "Configure custom GPTs",
           tour_custom_gpt_step2_body:
-            "Create a profile, set its instructions, and define how it responds when you share a page or document with K!mpuls.",
+            "Give each GPT a name, icon and system prompt. Optionally choose its own model, tools and document collections – it can even answer only from its documents. In a chat with the GPT, the model selector, tool menu and documents menu show and change the GPT's settings.",
+          tour_custom_gpt_step3_title: "Organize and share",
+          tour_custom_gpt_step3_body:
+            "Mark favorites to show them first under “New chat”, choose the default GPT for sharing, change the order, and share, export or duplicate a GPT.",
+          tour_custom_gpt_step4_title: "Add or import GPTs",
+          tour_custom_gpt_step4_body:
+            "Create a new GPT or import one from a file that someone exported for you.",
           tour_mcp_title: "Connect MCP services",
           tour_mcp_description:
             "Learn where services are configured and where to review tool permissions.",
@@ -825,8 +930,112 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           custom_gpt_bot_starts: "Der Bot startet die Konversation",
           custom_gpt_bot_starts_help:
             "Wenn diese Option aktiviert ist, antwortet der Bot direkt beim Öffnen eines neuen Chats, wie beim Python Tutor.",
+          custom_gpt_model: "Modell",
+          custom_gpt_model_help: "Gilt nur in Chats mit diesem GPT.",
+          custom_gpt_reasoning_effort: "Reasoning-Aufwand",
+          custom_gpt_use_global: "Standard (global: {{value}})",
+          custom_gpt_model_selector_label:
+            "Modell für {{name}} auswählen, aktuell {{model}}",
+          custom_gpt_model_saved_hint:
+            "Wird als Standard für {{name}} gespeichert",
+          custom_gpt_notes_available: "Hinweise vorhanden",
+          custom_gpt_not_available: "nicht mehr verfügbar",
+          custom_gpt_warning_model_unavailable:
+            "„{{model}}“ ist nicht verfügbar – es wird das Standardmodell verwendet.",
+          custom_gpt_warning_tool_missing:
+            "Das Tool „{{tool}}“ gibt es nicht mehr und wird übersprungen.",
+          custom_gpt_warning_mcp_login_required:
+            "„{{tool}}“ braucht eine Anmeldung und wird übersprungen.",
+          custom_gpt_warning_knowledge_missing:
+            "Eine Dokumentsammlung dieses GPTs gibt es nicht mehr und wird übersprungen.",
+          custom_gpt_own_tools: "Eigene Tools festlegen",
+          custom_gpt_own_tools_help:
+            "Aus: Es gelten die im Chat gewählten Tools. An: Nur die hier angehakten Tools. Aktiviere die Websuche, wenn dieses GPT geteilte Links lesen soll.",
+          custom_gpt_own_knowledge: "Eigene Dokumentsammlungen festlegen",
+          custom_gpt_own_knowledge_help:
+            "Aus: Es werden die im Chat aktivierten Sammlungen durchsucht. An: Dieses GPT durchsucht nur die hier angehakten Sammlungen.",
+          custom_gpt_no_knowledge_stores:
+            "Es gibt noch keine Dokumentsammlungen. Lege sie im Chat über Dokumente → Sammlungen verwalten an.",
+          custom_gpt_knowledge_store: "Dokumentsammlung",
+          custom_gpt_knowledge_only: "Nur aus dem Wissen antworten",
+          custom_gpt_knowledge_only_help:
+            "Das GPT durchsucht vor jeder Antwort die Sammlungen und sagt es, wenn dort nichts dazu steht, statt allgemeines Wissen zu nutzen.",
+          custom_gpt_knowledge_load_failed:
+            "Die Dokumentsammlungen konnten nicht geladen werden. Es werden die zuletzt bekannten angezeigt.",
+          custom_gpt_knowledge_access_denied:
+            "Kein Zugriff auf die Dokumentsammlungen. Prüfe deine Anmeldung bzw. das AI-Hub-Budget. Deine Auswahl bleibt gespeichert.",
           custom_gpt_add: "GPT hinzufügen",
           custom_gpt_delete: "Löschen",
+          custom_gpt_duplicate: "Duplizieren",
+          custom_gpt_export: "Exportieren",
+          custom_gpt_import: "GPT importieren",
+          custom_gpt_import_success: "„{{name}}“ importiert",
+          custom_gpt_import_failed: "Import fehlgeschlagen",
+          custom_gpt_import_knowledge_hint_title: "Dokumentsammlungen zuordnen",
+          custom_gpt_import_knowledge_hint:
+            "Dieses GPT nutzte die Dokumentsammlungen {{names}}. Ordne im Editor deine eigenen Sammlungen zu.",
+          custom_gpt_import_error_invalid_json:
+            "Die Datei ist kein gültiges JSON.",
+          custom_gpt_import_error_wrong_format:
+            "Die Datei ist kein K!mpuls-GPT.",
+          custom_gpt_import_error_unsupported_version:
+            "Die Datei stammt aus einer neueren K!mpuls-Version. Bitte aktualisiere die App.",
+          custom_gpt_import_error_invalid_gpt:
+            "Das GPT in der Datei hat keinen Namen oder keinen System-Prompt.",
+          custom_gpt_share_link: "GPT teilen",
+          custom_gpt_share_link_title: "„{{name}}“ per Link teilen",
+          custom_gpt_share_link_help:
+            "Alle mit dem Link können eine Kopie dieses GPTs zu ihren eigenen GPTs hinzufügen. Der Link ist verschlüsselt. Dokumentsammlungen und Zugangsdaten werden nicht geteilt.",
+          custom_gpt_share_link_expiry: "Gültig für",
+          custom_gpt_share_link_expiry_1: "1 Tag",
+          custom_gpt_share_link_expiry_7: "7 Tage",
+          custom_gpt_share_link_expiry_30: "30 Tage",
+          custom_gpt_share_link_create: "Link erstellen",
+          custom_gpt_share_link_unavailable:
+            "Teilen per Link ist noch nicht verfügbar.",
+          custom_gpt_share_link_failed: "Der Link konnte nicht erstellt werden.",
+          custom_gpt_share_link_copy_failed:
+            "Der Link konnte nicht kopiert werden.",
+          custom_gpt_share_link_revoke_failed:
+            "Der Link konnte nicht widerrufen werden.",
+          custom_gpt_share_preview_title: "Geteiltes GPT",
+          custom_gpt_share_preview_tools: "Tools",
+          custom_gpt_share_preview_default: "Standard",
+          custom_gpt_share_preview_no_tools: "Keine",
+          custom_gpt_share_preview_add: "Zu meinen GPTs hinzufügen",
+          custom_gpt_share_preview_cancel: "Abbrechen",
+          custom_gpt_share_preview_error:
+            "Das geteilte GPT konnte nicht geöffnet werden",
+          custom_gpt_share_preview_error_not_found:
+            "Der Link ist abgelaufen, wurde widerrufen oder existiert nicht.",
+          custom_gpt_share_preview_error_invalid_link:
+            "Der Link ist unvollständig oder beschädigt. Lass ihn dir noch einmal schicken.",
+          custom_gpt_share_preview_error_unavailable:
+            "Teilen per Link ist noch nicht verfügbar.",
+          custom_gpt_move_up: "Nach oben",
+          custom_gpt_move_down: "Nach unten",
+          custom_gpt_favorite: "Favorit",
+          custom_gpt_favorites: "Favoriten",
+          custom_gpt_default_share: "Standard zum Teilen",
+          custom_gpt_icon: "Icon",
+          custom_gpt_icon_sparkles: "Funken",
+          custom_gpt_icon_book: "Buch",
+          custom_gpt_icon_graduation: "Doktorhut",
+          custom_gpt_icon_code: "Code",
+          custom_gpt_icon_pen: "Stift",
+          custom_gpt_icon_flask: "Reagenzglas",
+          custom_gpt_icon_globe: "Globus",
+          custom_gpt_icon_message: "Sprechblase",
+          custom_gpt_color: "Farbe",
+          custom_gpt_color_gray: "Grau",
+          custom_gpt_color_blue: "Blau",
+          custom_gpt_color_teal: "Türkis",
+          custom_gpt_color_green: "Grün",
+          custom_gpt_color_purple: "Lila",
+          custom_gpt_color_pink: "Pink",
+          custom_gpt_color_orange: "Orange",
+          custom_gpt_color_red: "Rot",
+          custom_gpt_copy_suffix: "(Kopie)",
           share_target_title: "Geteilten Inhalt verwenden",
           share_target_description:
             "Wähle ein benutzerdefiniertes GPT für die geteilte Webseite oder das Dokument.",
@@ -1130,6 +1339,7 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           vector_stores: "Dokumentensammlungen",
           documents_menu: "Dokumente",
           vector_stores_manage_short: "Sammlungen verwalten",
+          vector_store_unreachable: "nicht erreichbar",
           vector_store_use_in_chat: "Im Chat nutzen",
           file_search: "Durchsuche Dokumente",
           file_search_call_title: "Dokumentensuche",
@@ -1409,13 +1619,19 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "Wähle eine Sammlung mit verarbeiteten Dateien aus, um sie für diese Unterhaltung zu aktivieren. Falls noch keine vorhanden ist, kannst du unter „Sammlungen verwalten“ eine Sammlung erstellen und Dateien hochladen. Durchsucht werden nur aktivierte Sammlungen.",
           tour_custom_gpt_title: "Eigenes GPT-Profil erstellen",
           tour_custom_gpt_description:
-            "Speichere ein persönliches Assistentenprofil mit eigenen Anweisungen und Teilen-Aktionen.",
+            "Erstelle Assistenten mit eigenen Anweisungen, eigenem Modell, Tools und Dokumenten und teile sie mit anderen.",
           tour_custom_gpt_step1_title: "Einstellungen öffnen",
           tour_custom_gpt_step1_body:
             "Benutzerdefinierte GPT-Profile werden in den Anwendungseinstellungen verwaltet.",
           tour_custom_gpt_step2_title: "GPT-Profile konfigurieren",
           tour_custom_gpt_step2_body:
-            "Erstelle ein Profil, lege seine Anweisungen fest und bestimme, wie es auf geteilte Webseiten oder Dokumente reagiert.",
+            "Gib jedem GPT einen Namen, ein Icon und einen System-Prompt. Optional legst du ein eigenes Modell, eigene Tools und Dokumentsammlungen fest – auf Wunsch antwortet es nur aus seinen Dokumenten. Im Chat mit dem GPT zeigen und ändern Modellauswahl, Tools- und Dokumente-Menü die Einstellungen des GPTs.",
+          tour_custom_gpt_step3_title: "Ordnen und teilen",
+          tour_custom_gpt_step3_body:
+            "Markiere Favoriten, damit sie unter „Neuer Chat“ oben stehen, lege das Standard-GPT zum Teilen fest, ändere die Reihenfolge und teile, exportiere oder dupliziere ein GPT.",
+          tour_custom_gpt_step4_title: "GPTs hinzufügen oder importieren",
+          tour_custom_gpt_step4_body:
+            "Lege ein neues GPT an oder importiere eins aus einer Datei, die jemand für dich exportiert hat.",
           tour_mcp_title: "MCP-Dienste verbinden",
           tour_mcp_description:
             "Hier findest du die Konfiguration der Dienste und die Einstellungen für Werkzeugfreigaben.",

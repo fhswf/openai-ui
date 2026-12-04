@@ -32,6 +32,7 @@ import {
   searchDocuments,
   splitFileSearchTools,
 } from "../utils/fileSearch";
+import { resolveCustomGptRequest } from "../utils/customGptSettings";
 import * as Sentry from "@sentry/react";
 
 export const apiBaseUrl =
@@ -90,19 +91,31 @@ export async function createResponse(
   parent,
   explicitInput?: ResponseInput
 ) {
-  const { options, chat, currentChat, setState, setIs, setOptions } = global;
+  const {
+    options: globalOptions,
+    chat,
+    currentChat,
+    setState,
+    setIs,
+    setOptions,
+  } = global;
+  const activeChat = chat.at(currentChat);
+  const { options, messages } = resolveCustomGptRequest(
+    globalOptions,
+    activeChat,
+  );
   const client = createClient(options);
 
-  console.log("messages: %o", chat[currentChat].messages);
+  console.log("messages: %o", activeChat.messages);
   console.log("parent: %o", parent);
-  const activeChatId = String(chat[currentChat].id);
+  const activeChatId = String(activeChat.id);
 
   let input: ResponseInput;
   if (explicitInput) {
     input = explicitInput;
   } else {
     input = await Promise.all(
-      chat[currentChat].messages.map(async (item) => {
+      messages.map(async (item) => {
         console.log("input item: %o", item);
         const { role, content, ...rest } = item;
 

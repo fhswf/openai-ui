@@ -22,6 +22,7 @@ import { toaster } from "../components/ui/toaster";
 import { useGlobal } from "./context";
 import { consumeSharedContent } from "./service/shareTarget";
 import type { CustomGpt, SharedTargetContent } from "./context/types";
+import { getInitialShareGptId } from "./utils/customGpts";
 
 type Translate = (key: string) => string;
 
@@ -82,13 +83,18 @@ function useSharedContent(t: Translate) {
   return { shared, setShared };
 }
 
-function useSelectedGpt(customGpts: CustomGpt[]) {
-  const [selectedGptId, setSelectedGptId] = useState("");
+function useSelectedGpt(
+  customGpts: CustomGpt[],
+  defaultGptId: string | undefined,
+  shared: SharedTargetContent | null
+) {
+  const [selectedGptId, setSelectedGptId] = useState(() =>
+    getInitialShareGptId(customGpts, defaultGptId)
+  );
+  // Every newly shared item starts with the default GPT preselected.
   useEffect(() => {
-    if (!customGpts.some((item) => item.id === selectedGptId)) {
-      setSelectedGptId(customGpts[0]?.id ?? "");
-    }
-  }, [customGpts, selectedGptId]);
+    setSelectedGptId(getInitialShareGptId(customGpts, defaultGptId));
+  }, [shared, customGpts, defaultGptId]);
   return {
     selectedGptId,
     setSelectedGptId,
@@ -341,8 +347,11 @@ export function ShareTargetHandler() {
     ? options.general.customGpts
     : [];
   const { shared, setShared } = useSharedContent(t);
-  const { selectedGptId, setSelectedGptId, selectedGpt } =
-    useSelectedGpt(customGpts);
+  const { selectedGptId, setSelectedGptId, selectedGpt } = useSelectedGpt(
+    customGpts,
+    options.general.defaultCustomGptId,
+    shared
+  );
   const [submitting, setSubmitting] = useState(false);
   const dismiss = () => {
     setShared(null);

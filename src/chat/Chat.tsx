@@ -39,6 +39,7 @@ import { logger, SeverityNumber } from "./utils/instrumentation";
 import { ErrorFallback } from "./ErrorFallback";
 import { ShareTargetHandler } from "./ShareTargetHandler";
 import { ZkChatShareHandler } from "./ZkChatShareHandler";
+import { CustomGptShareHandler } from "./CustomGptShareHandler";
 import { FeatureTourMenu } from "./tours/FeatureTourMenu";
 import { FeatureTourOverlay } from "./tours/FeatureTourOverlay";
 
@@ -133,6 +134,7 @@ export default function Chat() {
         <FeatureTourOverlay />
         <ShareTargetHandler />
         <ZkChatShareHandler />
+        <CustomGptShareHandler />
 
         <GridItem gridArea={"header"}>
           <MessageHeader

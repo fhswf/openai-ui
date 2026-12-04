@@ -1,7 +1,7 @@
 import React, { BaseSyntheticEvent, useEffect, useRef, useState } from "react";
 import { v7 as uuidv7 } from "uuid";
 import { useTranslation } from "react-i18next";
-import { useOptions, useSendKey } from "./hooks";
+import { useCustomGpts, useOptions, useSendKey } from "./hooks";
 import { useGlobal } from "./context";
 import {
   Button,
@@ -27,6 +27,7 @@ import classNames from "classnames";
 import { FilePreview, OPFSImage } from "./component";
 import { ModelSelector } from "./ModelSelector";
 import { getReplacementForRetiredModel } from "./utils/options";
+import { resolveCustomGptRequest } from "./utils/customGptSettings";
 import {
   ACCEPTED_FILE_TYPES,
   ensureFileName,
@@ -46,12 +47,23 @@ export function MessageInput() {
     setState,
     eventProcessor,
     is,
+    chat,
+    currentChat,
     options,
     typeingMessage,
     clearTypeing,
   } = useGlobal();
   const { setGeneral, setModel } = useOptions();
   const { t } = useTranslation();
+  const { updateCustomGpt } = useCustomGpts();
+  const activeChat = chat.at(currentChat);
+  const {
+    options: chatOptions,
+    customGpt,
+    warnings: customGptWarnings,
+  } = activeChat
+    ? resolveCustomGptRequest(options, activeChat)
+    : { options, customGpt: undefined, warnings: [] };
   const dropRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -443,13 +455,28 @@ export function MessageInput() {
         >
           <div className={styles["model-controls"]}>
             <ModelSelector
-              openai={options.openai}
-              effort={options.openai.reasoningEffort}
+              customGptName={
+                customGpt
+                  ? customGpt.name || t("custom_gpt_default_name")
+                  : undefined
+              }
+              customGptWarnings={customGptWarnings}
+              customGptAppearance={customGpt}
+              openai={chatOptions.openai}
+              effort={chatOptions.openai.reasoningEffort}
               onModelChange={(model) => {
-                setModel({ ...options.openai, model });
+                if (customGpt) {
+                  updateCustomGpt(customGpt.id, { model });
+                } else {
+                  setModel({ ...options.openai, model });
+                }
               }}
               onEffortChange={(reasoningEffort) => {
-                setModel({ ...options.openai, reasoningEffort });
+                if (customGpt) {
+                  updateCustomGpt(customGpt.id, { reasoningEffort });
+                } else {
+                  setModel({ ...options.openai, reasoningEffort });
+                }
               }}
             />
             <Switch

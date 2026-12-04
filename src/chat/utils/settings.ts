@@ -349,19 +349,24 @@ export async function inflateState(state: GlobalState) {
   return inflatedState;
 }
 
-export const exportSettings = () => {
-  console.log("Export settings");
-  const data = localStorage.getItem(SESSION_KEY);
-  if (!data) return;
-  const blob = new Blob([data], { type: "application/json" });
+/** Lets the browser download the given JSON text as a file. */
+export function downloadJsonFile(filename: string, json: string) {
+  const blob = new Blob([json], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "settings.json";
+  a.download = filename;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+}
+
+export const exportSettings = () => {
+  console.log("Export settings");
+  const data = localStorage.getItem(SESSION_KEY);
+  if (!data) return;
+  downloadJsonFile("settings.json", data);
 };
 
 export const importSettings = (file: File): Promise<GlobalState> => {

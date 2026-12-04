@@ -19,6 +19,7 @@ import {
   renameVectorStore,
 } from "./service/vectorStores";
 import {
+  removeVectorStoreFromRegistry,
   renameVectorStoreInChat,
   setVectorStoreInChat,
 } from "./utils/fileSearch";
@@ -68,7 +69,7 @@ export function VectorStoreRow({
     try {
       await deleteVectorStore(options, store.id);
       onRegistryChange((registry) =>
-        setVectorStoreInChat(registry, store, false)
+        removeVectorStoreFromRegistry(registry, store.id)
       );
       onChanged();
     } catch (error) {

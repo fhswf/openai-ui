@@ -1,14 +1,19 @@
 import React, { useState } from "react";
-import { Menu, Portal } from "@chakra-ui/react";
+import { HStack, Menu, Portal, Text } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
-import { LuChevronRight } from "react-icons/lu";
+import { LuChevronRight, LuInfo } from "react-icons/lu";
 import { useGlobal } from "./context";
 import { useFileSearchRegistry } from "./hooks/useFileSearchRegistry";
-import { listVectorStores } from "./service/vectorStores";
+import { useActiveCustomGpt, useCustomGpts } from "./hooks/useCustomGpts";
+import {
+  isVectorStoreAccessDenied,
+  listVectorStores,
+} from "./service/vectorStores";
 import {
   listFileSearchStores,
-  pruneFileSearchTools,
+  registerVectorStore,
   setVectorStoreInChat,
+  syncFileSearchRegistry,
 } from "./utils/fileSearch";
 
 interface StoreEntry {
@@ -23,27 +28,53 @@ interface DocumentsMenuProps {
 /**
  * Submenu of the chat options menu listing the user's document collections
  * (vector stores) as toggles, plus an entry to open the management dialog.
+ * In chats with a custom GPT that has its own collections, it shows and edits
+ * the GPT's collections instead of the global selection.
  */
 export function DocumentsMenu({ onManage }: DocumentsMenuProps) {
   const { t } = useTranslation();
   const { options } = useGlobal();
   const { registry, updateRegistry, isInChat } = useFileSearchRegistry();
+  const activeGpt = useActiveCustomGpt();
+  const { updateCustomGpt } = useCustomGpts();
+  const gptStoreIds = activeGpt?.knowledgeStoreIds;
   const [stores, setStores] = useState<StoreEntry[] | null>(null);
+  // Set when the server refused the key (e.g. no AI-Hub key): the known
+  // collections are shown but cannot be toggled.
+  const [accessDenied, setAccessDenied] = useState(false);
 
   const loadStores = async () => {
     try {
       const loaded = await listVectorStores(options);
-      setStores(loaded.map(({ id, name }) => ({ id, name })));
+      const entries = loaded.map(({ id, name }) => ({ id, name }));
+      setStores(entries);
+      setAccessDenied(false);
       updateRegistry((current) =>
-        pruneFileSearchTools(
-          current,
-          loaded.map((store) => store.id)
-        )
+        syncFileSearchRegistry(current, entries, gptStoreIds ?? [])
       );
     } catch (error) {
       // Fall back to the collections known from the tool registry.
       console.error("Could not load vector stores: %o", error);
+      setStores(null);
+      setAccessDenied(isVectorStoreAccessDenied(error));
     }
+  };
+
+  const isChecked = (storeId: string) =>
+    gptStoreIds ? gptStoreIds.includes(storeId) : isInChat(storeId);
+
+  const toggleStore = (store: StoreEntry, checked: boolean) => {
+    if (activeGpt && gptStoreIds) {
+      const otherIds = gptStoreIds.filter((id) => id !== store.id);
+      if (checked) {
+        updateRegistry((current) => registerVectorStore(current, store));
+      }
+      updateCustomGpt(activeGpt.id, {
+        knowledgeStoreIds: checked ? [...otherIds, store.id] : otherIds,
+      });
+      return;
+    }
+    updateRegistry((current) => setVectorStoreInChat(current, store, checked));
   };
 
   const entries = stores ?? listFileSearchStores(registry.tools);
@@ -79,20 +110,41 @@ export function DocumentsMenu({ onManage }: DocumentsMenuProps) {
               <Menu.CheckboxItem
                 key={store.id}
                 value={store.id}
-                checked={isInChat(store.id)}
+                checked={isChecked(store.id)}
+                disabled={accessDenied}
                 // Keep the menu open to toggle several collections at once.
                 closeOnSelect={false}
-                onCheckedChange={(checked) =>
-                  updateRegistry((current) =>
-                    setVectorStoreInChat(current, store, checked)
-                  )
-                }
+                onCheckedChange={(checked) => {
+                  toggleStore(store, checked);
+                }}
                 data-testid={`documents-menu-store-${store.id}`}
               >
                 <Menu.ItemIndicator />
                 {store.name}
+                {accessDenied && ` (${t("vector_store_unreachable")})`}
               </Menu.CheckboxItem>
             ))}
+            {activeGpt && gptStoreIds && (
+              <>
+                <Menu.Separator />
+                <HStack
+                  px="3"
+                  py="2"
+                  gap="2"
+                  maxW="20rem"
+                  color="fg.muted"
+                  fontSize="xs"
+                  data-testid="DocumentsMenuGptHint"
+                >
+                  <LuInfo aria-hidden="true" />
+                  <Text minW="0" wordBreak="break-word">
+                    {t("custom_gpt_model_saved_hint", {
+                      name: activeGpt.name || t("custom_gpt_default_name"),
+                    })}
+                  </Text>
+                </HStack>
+              </>
+            )}
           </Menu.Content>
         </Menu.Positioner>
       </Portal>

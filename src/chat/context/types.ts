@@ -32,6 +32,8 @@ export type GeneralOptions = {
   zkLazyHistory: boolean;
   /** User-defined system prompts that can be selected for shared content. */
   customGpts?: CustomGpt[];
+  /** GPT preselected when content is shared to the app. */
+  defaultCustomGptId?: string;
 };
 
 export type CustomGpt = {
@@ -43,6 +45,28 @@ export type CustomGpt = {
   /** Label shown on the share action and used in the resulting chat title. */
   shareTitle?: string;
   botStarts?: boolean;
+  /** Model for chats with this GPT. Undefined uses the global model. */
+  model?: string;
+  /** Reasoning effort for chats with this GPT. Undefined uses the global effort. */
+  reasoningEffort?: OpenAIOptions["reasoningEffort"];
+  /**
+   * Keys of `options.openai.tools` enabled in chats with this GPT.
+   * Undefined uses the global tool selection; an empty list disables all tools.
+   */
+  tools?: string[];
+  /** Shown at the top of the app list. */
+  favorite?: boolean;
+  /** Icon key from CUSTOM_GPT_ICON_KEYS. */
+  icon?: string;
+  /** Chakra color palette from CUSTOM_GPT_COLORS. */
+  color?: string;
+  /**
+   * Vector store IDs searched in chats with this GPT.
+   * Undefined uses the global collections; an empty list uses none.
+   */
+  knowledgeStoreIds?: string[];
+  /** Answer only from the searched document collections. */
+  knowledgeOnly?: boolean;
 };
 
 export type SharedTargetContent = {
@@ -267,6 +291,10 @@ export type App = {
   content: string;
   botStarts?: boolean;
   role?: string;
+  /** Set for apps built from a custom GPT. */
+  isCustomGpt?: boolean;
+  icon?: string;
+  color?: string;
 };
 
 export interface McpScopeDefinition {
