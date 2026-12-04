@@ -358,6 +358,19 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           custom_gpt_share_link_failed: "The link could not be created.",
           custom_gpt_share_link_copy_failed: "The link could not be copied.",
           custom_gpt_share_link_revoke_failed: "The link could not be revoked.",
+          custom_gpt_share_preview_title: "Shared GPT",
+          custom_gpt_share_preview_tools: "Tools",
+          custom_gpt_share_preview_default: "Default",
+          custom_gpt_share_preview_no_tools: "None",
+          custom_gpt_share_preview_add: "Add to my GPTs",
+          custom_gpt_share_preview_cancel: "Cancel",
+          custom_gpt_share_preview_error: "The shared GPT could not be opened",
+          custom_gpt_share_preview_error_not_found:
+            "The link has expired, was revoked or does not exist.",
+          custom_gpt_share_preview_error_invalid_link:
+            "The link is incomplete or damaged. Ask for the link again.",
+          custom_gpt_share_preview_error_unavailable:
+            "Sharing via link is not available yet.",
           custom_gpt_move_up: "Move up",
           custom_gpt_move_down: "Move down",
           custom_gpt_favorite: "Favorite",
@@ -979,6 +992,20 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "Der Link konnte nicht kopiert werden.",
           custom_gpt_share_link_revoke_failed:
             "Der Link konnte nicht widerrufen werden.",
+          custom_gpt_share_preview_title: "Geteiltes GPT",
+          custom_gpt_share_preview_tools: "Tools",
+          custom_gpt_share_preview_default: "Standard",
+          custom_gpt_share_preview_no_tools: "Keine",
+          custom_gpt_share_preview_add: "Zu meinen GPTs hinzufügen",
+          custom_gpt_share_preview_cancel: "Abbrechen",
+          custom_gpt_share_preview_error:
+            "Das geteilte GPT konnte nicht geöffnet werden",
+          custom_gpt_share_preview_error_not_found:
+            "Der Link ist abgelaufen, wurde widerrufen oder existiert nicht.",
+          custom_gpt_share_preview_error_invalid_link:
+            "Der Link ist unvollständig oder beschädigt. Lass ihn dir noch einmal schicken.",
+          custom_gpt_share_preview_error_unavailable:
+            "Teilen per Link ist noch nicht verfügbar.",
           custom_gpt_move_up: "Nach oben",
           custom_gpt_move_down: "Nach unten",
           custom_gpt_favorite: "Favorit",

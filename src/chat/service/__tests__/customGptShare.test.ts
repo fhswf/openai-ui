@@ -1,10 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   CustomGptShareError,
+  consumeCustomGptShareParams,
   createCustomGptShareLink,
   redeemCustomGptShareLink,
+  restorePendingCustomGptShare,
   revokeCustomGptShareLink,
 } from "../customGptShare";
+import { PENDING_GPT_SHARE_KEY } from "../../utils/loginRetry";
 import { serializeCustomGpt } from "../../utils/customGptTransfer";
 
 function jsonResponse(body: unknown, init: ResponseInit = {}) {
@@ -150,5 +153,42 @@ describe("custom GPT share links", () => {
     const [url, init] = fetchMock.mock.calls[0];
     expect(String(url)).toMatch(/\/api\/zk\/gpt-shares\/revoke$/);
     expect(JSON.parse(init.body)).toEqual({ token: "tok123" });
+  });
+});
+
+describe("GPT share link fragment", () => {
+  beforeEach(() => {
+    sessionStorage.clear();
+    window.history.replaceState(null, "", "/");
+  });
+
+  it("reads the link and removes it from the address bar", () => {
+    window.history.replaceState(null, "", "/?tab=1#gptShare=tok123&gptKey=k3y");
+
+    expect(consumeCustomGptShareParams()).toEqual({
+      token: "tok123",
+      key: "k3y",
+    });
+    expect(window.location.hash).toBe("");
+    expect(window.location.search).toBe("?tab=1");
+  });
+
+  it("ignores pages without a GPT link", () => {
+    window.history.replaceState(null, "", "/#zkShare=chat");
+
+    expect(consumeCustomGptShareParams()).toBeNull();
+    expect(window.location.hash).toBe("#zkShare=chat");
+  });
+
+  it("restores a link that was kept across the sign-in", () => {
+    sessionStorage.setItem(
+      PENDING_GPT_SHARE_KEY,
+      "#gptShare=tok123&gptKey=k3y",
+    );
+
+    restorePendingCustomGptShare();
+
+    expect(window.location.hash).toBe("#gptShare=tok123&gptKey=k3y");
+    expect(sessionStorage.getItem(PENDING_GPT_SHARE_KEY)).toBeNull();
   });
 });

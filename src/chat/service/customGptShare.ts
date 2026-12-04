@@ -16,6 +16,7 @@ import {
   type CustomGptImport,
 } from "../utils/customGptTransfer";
 import { chatVault, VaultError } from "./chatVault";
+import { PENDING_GPT_SHARE_KEY } from "../utils/loginRetry";
 
 export const CUSTOM_GPT_SHARE_EXPIRY_DAYS = [1, 7, 30] as const;
 export type CustomGptShareExpiryDays =
@@ -118,4 +119,48 @@ export async function redeemCustomGptShareLink(
 
 export async function revokeCustomGptShareLink(token: string): Promise<void> {
   await chatVault.revokeGptShare(token);
+}
+
+/**
+ * Puts a GPT share link back into the address bar after the sign-in redirect,
+ * which keeps the fragment in the session storage.
+ */
+export function restorePendingCustomGptShare(): void {
+  try {
+    const fragment = sessionStorage.getItem(PENDING_GPT_SHARE_KEY);
+    sessionStorage.removeItem(PENDING_GPT_SHARE_KEY);
+    const hasLink = (hash: string) =>
+      new URLSearchParams(hash.slice(1)).has(GPT_SHARE_TOKEN_PARAM);
+    if (!fragment || hasLink(window.location.hash) || !hasLink(fragment)) {
+      return;
+    }
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${window.location.pathname}${window.location.search}${fragment}`,
+    );
+  } catch (error) {
+    console.warn("Unable to restore the GPT share link after sign-in:", error);
+  }
+}
+
+/**
+ * Reads token and key of a GPT share link and removes them from the address
+ * bar right away, so the key does not stay in the history or in screenshots.
+ */
+export function consumeCustomGptShareParams(): {
+  token: string;
+  key: string;
+} | null {
+  const url = new URL(window.location.href);
+  const fragment = new URLSearchParams(url.hash.slice(1));
+  const token = fragment.get(GPT_SHARE_TOKEN_PARAM);
+  if (!token) return null;
+  const key = fragment.get(GPT_SHARE_KEY_PARAM) ?? "";
+  window.history.replaceState(
+    window.history.state,
+    "",
+    `${url.pathname}${url.search}`,
+  );
+  return { token, key };
 }
