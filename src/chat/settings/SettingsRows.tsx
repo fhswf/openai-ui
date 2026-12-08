@@ -1,6 +1,7 @@
 import React from "react";
 import {
   Box,
+  Button,
   Field,
   Flex,
   SegmentGroup,
@@ -8,6 +9,7 @@ import {
   StackSeparator,
   Text,
 } from "@chakra-ui/react";
+import { LuChevronRight } from "react-icons/lu";
 import { useSettingsNavigation } from "./SettingsNavigationContext";
 
 interface SettingsGroupProps {
@@ -18,8 +20,9 @@ interface SettingsGroupProps {
   /**
    * "rows" (Standard): Zeilen mit Trennlinien.
    * "fields": Eingabefelder – auf dem Desktop nur mit Abstand, ohne Linien.
+   * "card": Liste von Einträgen – auf dem Desktop mit Rahmen (mobil wie "rows").
    */
-  variant?: "rows" | "fields";
+  variant?: "rows" | "fields" | "card";
   children: React.ReactNode;
 }
 
@@ -64,6 +67,11 @@ export function SettingsGroup({
           borderRadius: "xl",
           overflow: "hidden",
         })}
+        {...(!mobile &&
+          variant === "card" && {
+            borderWidth: "1px",
+            borderRadius: "lg",
+          })}
       >
         {children}
       </Stack>
@@ -198,5 +206,62 @@ export function SettingsSegmented({
         </SegmentGroup.Item>
       ))}
     </SegmentGroup.Root>
+  );
+}
+
+interface SettingsLinkRowProps {
+  label: React.ReactNode;
+  description?: React.ReactNode;
+  /** Kurzer Wert vor dem Pfeil, z. B. eine Anzahl. */
+  value?: React.ReactNode;
+  onClick: () => void;
+  disabled?: boolean;
+  "data-testid"?: string;
+}
+
+/** Mobil: Zeile mit Pfeil, die eine Unterseite oder einen Dialog öffnet. */
+export function SettingsLinkRow({
+  label,
+  description,
+  value,
+  onClick,
+  disabled,
+  "data-testid": testId,
+}: SettingsLinkRowProps) {
+  return (
+    <Button
+      variant="ghost"
+      w="full"
+      h="auto"
+      minH="52px"
+      px="4"
+      py="2.5"
+      gap="3"
+      borderRadius="0"
+      justifyContent="flex-start"
+      fontWeight="normal"
+      textAlign="start"
+      whiteSpace="normal"
+      onClick={onClick}
+      disabled={disabled}
+      data-testid={testId}
+    >
+      <Box flex="1" minW="0">
+        <Text fontSize="md">{label}</Text>
+        {description && (
+          <Text fontSize="sm" color="fg.muted" mt="0.5">
+            {description}
+          </Text>
+        )}
+      </Box>
+      {value != null && (
+        <Text fontSize="md" color="fg.muted">
+          {value}
+        </Text>
+      )}
+      <Box color="fg.subtle" flexShrink={0}>
+        <LuChevronRight aria-hidden />
+      </Box>
+    </Button>
   );
 }

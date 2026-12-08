@@ -483,6 +483,50 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           settings_attachment_view: "View",
           settings_attachment_download: "Download",
           settings_attachment_delete: "Delete",
+          settings_privacy_status_unavailable: "Not available",
+          settings_privacy_status_unavailable_desc:
+            "Encrypted storage is only available with a university account.",
+          settings_privacy_status_off: "Encrypted storage is off",
+          settings_privacy_status_off_desc:
+            "Turn it on to sync your chats and settings encrypted across your devices. You need a passkey for this.",
+          settings_privacy_status_checking: "Checking …",
+          settings_privacy_status_checking_desc:
+            "Looking for the key on this device.",
+          settings_privacy_status_unlocked: "Encrypted storage active and unlocked",
+          settings_privacy_status_unlocked_desc:
+            "This device can open your encrypted chats.",
+          settings_privacy_unlocked_with: "Unlocked with passkey “{{name}}”",
+          settings_privacy_status_locked: "Encrypted storage locked",
+          settings_privacy_status_locked_desc:
+            "Unlock it with one of your passkeys to open your chats on this device.",
+          settings_privacy_status_setup_desc:
+            "Your account has no encrypted storage yet. Set it up with a passkey.",
+          settings_privacy_enable: "Turn on",
+          settings_privacy_disable: "Turn off",
+          settings_privacy_set_up: "Set up",
+          settings_privacy_unlock: "Unlock",
+          settings_privacy_choose_passkey: "Choose passkey",
+          settings_privacy_passkeys: "Passkeys",
+          settings_privacy_passkeys_desc: "Devices you can unlock with",
+          settings_privacy_active: "active",
+          settings_privacy_add_passkey: "Add passkey",
+          settings_privacy_link_site: "Connect with another website",
+          settings_privacy_no_passkey:
+            "No passkey is registered for this website yet. Create one to open your storage here.",
+          settings_privacy_no_passkey_short:
+            "No passkey is registered for this website yet.",
+          settings_privacy_options: "Options",
+          settings_privacy_lazy_history: "Load history on demand",
+          settings_privacy_lazy_history_desc:
+            "Chats are loaded from encrypted storage only when you open them. Saves space in the browser.",
+          settings_privacy_email_discovery: "Discoverable by email",
+          settings_privacy_email_discovery_desc:
+            "People with the same email domain can find your account by your verified email address.",
+          settings_privacy_advanced: "Advanced",
+          settings_privacy_master_key_desc:
+            "Emergency backup in case you lose all passkeys.",
+          settings_privacy_master_key_export: "Back up master key",
+          settings_privacy_master_key_import: "Restore master key",
           settings_reset_confirm:
             "Really reset everything? All chats, settings, the API key and your custom GPTs will be deleted. This cannot be undone.",
           chat_attachments: "Files in this chat",
@@ -1186,6 +1230,50 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           settings_attachment_view: "Ansehen",
           settings_attachment_download: "Herunterladen",
           settings_attachment_delete: "Löschen",
+          settings_privacy_status_unavailable: "Nicht verfügbar",
+          settings_privacy_status_unavailable_desc:
+            "Der verschlüsselte Speicher steht nur mit einem Hochschulkonto zur Verfügung.",
+          settings_privacy_status_off: "Verschlüsselter Speicher ist aus",
+          settings_privacy_status_off_desc:
+            "Schalte ihn ein, um Chats und Einstellungen verschlüsselt zwischen deinen Geräten zu synchronisieren. Dafür brauchst du einen Passkey.",
+          settings_privacy_status_checking: "Wird geprüft …",
+          settings_privacy_status_checking_desc:
+            "Der Schlüssel auf diesem Gerät wird gesucht.",
+          settings_privacy_status_unlocked: "Verschlüsselter Speicher aktiv und entsperrt",
+          settings_privacy_status_unlocked_desc:
+            "Dieses Gerät kann deine verschlüsselten Chats öffnen.",
+          settings_privacy_unlocked_with: "Entsperrt mit Passkey „{{name}}“",
+          settings_privacy_status_locked: "Verschlüsselter Speicher gesperrt",
+          settings_privacy_status_locked_desc:
+            "Entsperre ihn mit einem deiner Passkeys, um deine Chats auf diesem Gerät zu öffnen.",
+          settings_privacy_status_setup_desc:
+            "Für dein Konto gibt es noch keinen verschlüsselten Speicher. Richte ihn mit einem Passkey ein.",
+          settings_privacy_enable: "Einschalten",
+          settings_privacy_disable: "Ausschalten",
+          settings_privacy_set_up: "Einrichten",
+          settings_privacy_unlock: "Entsperren",
+          settings_privacy_choose_passkey: "Passkey wählen",
+          settings_privacy_passkeys: "Passkeys",
+          settings_privacy_passkeys_desc: "Geräte, mit denen du entsperren kannst",
+          settings_privacy_active: "aktiv",
+          settings_privacy_add_passkey: "Passkey hinzufügen",
+          settings_privacy_link_site: "Mit anderer Website verbinden",
+          settings_privacy_no_passkey:
+            "Für diese Website ist noch kein Passkey registriert. Erstelle einen, um deinen Speicher hier zu öffnen.",
+          settings_privacy_no_passkey_short:
+            "Für diese Website ist noch kein Passkey registriert.",
+          settings_privacy_options: "Optionen",
+          settings_privacy_lazy_history: "Verlauf bei Bedarf laden",
+          settings_privacy_lazy_history_desc:
+            "Chats werden erst beim Öffnen aus dem verschlüsselten Speicher geladen. Spart Platz im Browser.",
+          settings_privacy_email_discovery: "Per E-Mail auffindbar",
+          settings_privacy_email_discovery_desc:
+            "Personen mit derselben E-Mail-Domain können dein Konto über deine verifizierte E-Mail-Adresse finden.",
+          settings_privacy_advanced: "Erweitert",
+          settings_privacy_master_key_desc:
+            "Notfall-Backup, falls alle Passkeys verloren gehen.",
+          settings_privacy_master_key_export: "Master-Key sichern",
+          settings_privacy_master_key_import: "Master-Key wiederherstellen",
           settings_reset_confirm:
             "Wirklich alles zurücksetzen? Alle Chats, Einstellungen, der API-Key und eigene GPTs werden gelöscht. Das lässt sich nicht rückgängig machen.",
           chat_attachments: "Dateien in diesem Chat",

@@ -13,6 +13,7 @@ import {
 } from "./SettingsNavigationContext";
 import { SettingsDesktopLayout } from "./SettingsDesktopLayout";
 import { SettingsMobileLayout } from "./SettingsMobileLayout";
+import { ZkVaultProvider } from "./privacy/ZkVaultContext";
 
 /** Einstellungen als Dialog: Desktop mit Sidebar, mobil als Seitenstapel. */
 export function SettingsDialog() {
@@ -80,11 +81,13 @@ function SettingsContent() {
 
   return (
     <SettingsNavigationContext.Provider value={navigation}>
-      {layout === "desktop" ? (
-        <SettingsDesktopLayout />
-      ) : (
-        <SettingsMobileLayout />
-      )}
+      <ZkVaultProvider>
+        {layout === "desktop" ? (
+          <SettingsDesktopLayout />
+        ) : (
+          <SettingsMobileLayout />
+        )}
+      </ZkVaultProvider>
     </SettingsNavigationContext.Provider>
   );
 }

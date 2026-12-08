@@ -33,7 +33,7 @@ import {
  * Zustand und Aktionen des verschlüsselten Chat-Speichers (Zero Knowledge).
  * Enthält keine Oberfläche: die Datenschutz-Seite und ihre Dialoge lesen von hier.
  */
-type KeyStatus = "idle" | "checking" | "unlocked" | "locked";
+export type KeyStatus = "idle" | "checking" | "unlocked" | "locked";
 type RegistrationMode = "initial" | "additional" | null;
 type VaultLinkMode = "destination" | "source" | null;
 type MasterKeyBackupMode = "export" | "import" | null;

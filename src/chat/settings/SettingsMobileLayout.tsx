@@ -9,6 +9,7 @@ import {
   Stack,
   Text,
 } from "@chakra-ui/react";
+import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 import { currentPage, SettingsPage } from "./settingsNavigation";
@@ -19,6 +20,7 @@ import {
 import { useSettingsNavigation } from "./SettingsNavigationContext";
 import { SettingsSectionContent } from "./SettingsSectionContent";
 import { SettingsCloseButton } from "./SettingsCloseButton";
+import { PasskeyList } from "./privacy/PasskeyList";
 
 /** Mobil: Startliste und darüber gestapelte Detailseiten mit Zurück-Leiste. */
 export function SettingsMobileLayout() {
@@ -116,10 +118,8 @@ function MobileHome() {
 function MobileDetail({ page }: { page: Exclude<SettingsPage, { kind: "home" }> }) {
   const { t } = useTranslation();
   const { pop } = useSettingsNavigation();
-
-  // Weitere Seitenarten (GPT, Passkeys) kommen in späteren Schritten dazu.
-  if (page.kind !== "section") return null;
-  const meta = settingsSectionMeta[page.section];
+  const detail = describeMobilePage(page, t);
+  if (!detail) return null;
 
   return (
     <>
@@ -148,7 +148,7 @@ function MobileDetail({ page }: { page: Exclude<SettingsPage, { kind: "home" }> 
           truncate
           data-testid="SettingsHeader"
         >
-          {t(meta.labelKey)}
+          {detail.title}
         </Dialog.Title>
         <HStack justifySelf="end">
           <SettingsCloseButton />
@@ -156,10 +156,42 @@ function MobileDetail({ page }: { page: Exclude<SettingsPage, { kind: "home" }> 
       </Grid>
       <Box flex="1" overflowY="auto" px="4" py="5">
         <Text fontSize="sm" color="fg.muted" mx="1" mb="4">
-          {t(meta.descriptionKey)}
+          {detail.description}
         </Text>
-        <SettingsSectionContent section={page.section} />
+        {detail.content}
       </Box>
     </>
   );
+}
+
+interface MobilePageDetail {
+  title: string;
+  description: string;
+  content: React.ReactNode;
+}
+
+/** Titel, Beschreibung und Inhalt einer Detailseite. */
+function describeMobilePage(
+  page: Exclude<SettingsPage, { kind: "home" }>,
+  t: TFunction,
+): MobilePageDetail | null {
+  switch (page.kind) {
+    case "section": {
+      const meta = settingsSectionMeta[page.section];
+      return {
+        title: t(meta.labelKey),
+        description: t(meta.descriptionKey),
+        content: <SettingsSectionContent section={page.section} />,
+      };
+    }
+    case "passkeys":
+      return {
+        title: t("settings_privacy_passkeys"),
+        description: t("settings_privacy_passkeys_desc"),
+        content: <PasskeyList />,
+      };
+    default:
+      // GPT-Seiten kommen in Schritt 9 dazu.
+      return null;
+  }
 }
