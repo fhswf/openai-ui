@@ -424,6 +424,28 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           share_no_content:
             "No webpage, text, or supported document was included in the share.",
           chat_settings: "Chat Settings",
+          settings_title: "Settings",
+          settings_autosave: "Changes are saved automatically",
+          settings_back: "Back",
+          settings_nav_label: "Settings sections",
+          settings_section_general: "General",
+          settings_section_general_desc:
+            "Appearance and controls of the interface.",
+          settings_section_connection: "Connection",
+          settings_section_connection_desc:
+            "Only needed if you use your own API endpoint instead of the university access.",
+          settings_section_privacy: "Privacy & storage",
+          settings_section_privacy_desc:
+            "Encrypted storage of your chats, unlocked with a passkey.",
+          settings_section_gpts: "Custom GPTs",
+          settings_section_gpts_desc:
+            "Personal assistants with their own instructions, model and knowledge. Favorites appear at the top of the app list.",
+          settings_section_attachments: "Attachments",
+          settings_section_attachments_desc:
+            "Files you uploaded in the currently open chat.",
+          settings_section_backup: "Backup",
+          settings_section_backup_desc:
+            "Save your settings as a file or move them to another device.",
           chat_attachments: "Files in this chat",
           chat_attachments_help:
             "Open or download referenced files. With encrypted storage enabled, files download only when needed and stay encrypted on the server.",
@@ -1066,6 +1088,28 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "Der geteilte Inhalt enthält keine Webseite, keinen Text und kein unterstütztes Dokument.",
           about: "Infos",
           chat_settings: "Chat-Einstellungen",
+          settings_title: "Einstellungen",
+          settings_autosave: "Änderungen werden automatisch gespeichert",
+          settings_back: "Zurück",
+          settings_nav_label: "Einstellungsbereiche",
+          settings_section_general: "Allgemein",
+          settings_section_general_desc:
+            "Darstellung und Bedienung der Oberfläche.",
+          settings_section_connection: "Verbindung",
+          settings_section_connection_desc:
+            "Nur nötig, wenn du einen eigenen API-Endpunkt statt des Hochschul-Zugangs nutzt.",
+          settings_section_privacy: "Datenschutz & Speicher",
+          settings_section_privacy_desc:
+            "Verschlüsselte Speicherung deiner Chats, entsperrt mit einem Passkey.",
+          settings_section_gpts: "Eigene GPTs",
+          settings_section_gpts_desc:
+            "Persönliche Assistenten mit eigenen Anweisungen, eigenem Modell und eigenem Wissen. Favoriten stehen oben in der App-Liste.",
+          settings_section_attachments: "Anhänge",
+          settings_section_attachments_desc:
+            "Dateien, die du im aktuell geöffneten Chat hochgeladen hast.",
+          settings_section_backup: "Sicherung",
+          settings_section_backup_desc:
+            "Einstellungen als Datei sichern oder auf ein anderes Gerät übertragen.",
           chat_attachments: "Dateien in diesem Chat",
           chat_attachments_help:
             "Dateien öffnen oder herunterladen. Bei aktivierter verschlüsselter Speicherung werden sie erst bei Bedarf geladen und bleiben auf dem Server verschlüsselt.",

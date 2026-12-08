@@ -263,6 +263,7 @@ test.describe("Config Menu", () => {
     const configBtn = page.getByTestId("OpenConfigBtn");
     await expect(configBtn).toBeVisible({ timeout: 10000 });
     await configBtn.click();
+    await page.getByTestId("settings-nav-connection").click();
   });
 
   test("Set api base url input", async ({ page }) => {
