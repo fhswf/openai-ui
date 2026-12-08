@@ -5,7 +5,10 @@ import type {
   SettingsStack,
 } from "./settingsNavigation";
 
+export type SettingsLayout = "desktop" | "mobile";
+
 export interface SettingsNavigation {
+  layout: SettingsLayout;
   stack: SettingsStack;
   push: (page: SettingsPage) => void;
   pop: () => void;

@@ -7,6 +7,7 @@ import {
   pushPage,
 } from "./settingsNavigation";
 import {
+  SettingsLayout,
   SettingsNavigation,
   SettingsNavigationContext,
 } from "./SettingsNavigationContext";
@@ -62,20 +63,20 @@ function SettingsContent() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [requestedSection]);
 
+  const layout: SettingsLayout =
+    useBreakpointValue({ base: "mobile", md: "desktop" }, { ssr: false }) ??
+    "mobile";
+
   // Bewusst ohne useMemo: setIs setzt `is` aus dem aktuellen Render zusammen.
   // Eine gemerkte Funktion würde später veraltete Werte zurückschreiben.
   const navigation: SettingsNavigation = {
+    layout,
     stack,
     push: (page) => setStack((current) => pushPage(current, page)),
     pop: () => setStack(popPage),
     openSection: (section) => setStack(createSettingsStack(section)),
     close: () => setIs({ config: false }),
   };
-
-  const layout = useBreakpointValue(
-    { base: "mobile", md: "desktop" },
-    { ssr: false },
-  );
 
   return (
     <SettingsNavigationContext.Provider value={navigation}>

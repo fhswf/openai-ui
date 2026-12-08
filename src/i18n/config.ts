@@ -446,6 +446,18 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           settings_section_backup: "Backup",
           settings_section_backup_desc:
             "Save your settings as a file or move them to another device.",
+          settings_theme: "Appearance",
+          settings_theme_desc: "Light, dark or the same as your operating system.",
+          settings_theme_light: "Light",
+          settings_theme_dark: "Dark",
+          settings_theme_auto: "System",
+          settings_language_desc: "Language of the user interface.",
+          settings_send: "Send message with",
+          settings_send_desc: "Which key combination sends a message.",
+          settings_send_ctrl_enter: "Ctrl + Enter",
+          settings_gravatar: "Show Gravatar",
+          settings_gravatar_desc:
+            "Loads your profile picture from gravatar.com based on your email address. Your IP address is sent to Gravatar.",
           chat_attachments: "Files in this chat",
           chat_attachments_help:
             "Open or download referenced files. With encrypted storage enabled, files download only when needed and stay encrypted on the server.",
@@ -1110,6 +1122,18 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           settings_section_backup: "Sicherung",
           settings_section_backup_desc:
             "Einstellungen als Datei sichern oder auf ein anderes Gerät übertragen.",
+          settings_theme: "Erscheinungsbild",
+          settings_theme_desc: "Hell, dunkel oder wie im Betriebssystem eingestellt.",
+          settings_theme_light: "Hell",
+          settings_theme_dark: "Dunkel",
+          settings_theme_auto: "System",
+          settings_language_desc: "Sprache der Benutzeroberfläche.",
+          settings_send: "Nachricht senden mit",
+          settings_send_desc: "Mit welcher Tastenkombination eine Nachricht abgeschickt wird.",
+          settings_send_ctrl_enter: "Strg + Enter",
+          settings_gravatar: "Gravatar anzeigen",
+          settings_gravatar_desc:
+            "Lädt dein Profilbild über deine E-Mail-Adresse von gravatar.com. Dabei wird deine IP-Adresse an Gravatar übertragen.",
           chat_attachments: "Dateien in diesem Chat",
           chat_attachments_help:
             "Dateien öffnen oder herunterladen. Bei aktivierter verschlüsselter Speicherung werden sie erst bei Bedarf geladen und bleiben auf dem Server verschlüsselt.",

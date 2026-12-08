@@ -1,104 +1,122 @@
 import React from "react";
-import {
-  createListCollection,
-  Field,
-  Select,
-  Stack,
-} from "@chakra-ui/react";
-import { Trans, useTranslation } from "react-i18next";
-import { Radio, RadioGroup } from "../../../components/ui/radio";
+import { createListCollection, Select } from "@chakra-ui/react";
+import { useTranslation } from "react-i18next";
 import { Switch } from "../../../components/ui/switch";
 import { useGlobal } from "../../context";
 import { useOptions } from "../../hooks";
+import { languageOptions } from "../../utils/options";
+import { useSettingsNavigation } from "../SettingsNavigationContext";
 import {
-  languageOptions,
-  sendCommandOptions,
-  themeOptions,
-} from "../../utils/options";
+  SettingRow,
+  SettingsGroup,
+  SettingsSegmented,
+} from "../SettingsRows";
+
+const languages = createListCollection({ items: languageOptions });
 
 export function GeneralSection() {
   const { t } = useTranslation();
   const { options } = useGlobal();
   const { general } = options;
   const { setGeneral } = useOptions();
+  const { layout } = useSettingsNavigation();
+
+  // Reihenfolge wie im Mockup; die Werte bleiben die bisherigen ("auto" = System).
+  const themes = [
+    { value: "light", label: t("settings_theme_light") },
+    { value: "dark", label: t("settings_theme_dark") },
+    { value: "auto", label: t("settings_theme_auto") },
+  ];
+  const sendCommands = [
+    { value: "ENTER", label: "Enter" },
+    { value: "COMMAND_ENTER", label: t("settings_send_ctrl_enter") },
+    { value: "ALT_ENTER", label: "Alt + Enter" },
+  ];
 
   return (
-    <Stack gap="6">
-      <Field.Root>
-        <Field.Label>{t("theme_style")}</Field.Label>
-        <RadioGroup
-          value={general.theme}
-          onValueChange={(ev) => setGeneral({ theme: ev.value })}
-        >
-          <Stack direction="row">
-            {themeOptions.map((item) => (
-              <Radio
-                key={item.value}
-                value={item.value}
-                data-testid={"themeSelect" + item.value}
-                onClick={() => {
-                  setGeneral({ theme: item.value });
-                }}
-              >
-                {item.label}
-              </Radio>
-            ))}
-          </Stack>
-        </RadioGroup>
-        <Field.HelperText>{t("theme_help")}</Field.HelperText>
-      </Field.Root>
+    <SettingsGroup>
+      <SettingRow
+        label={t("settings_theme")}
+        description={t("settings_theme_desc")}
+        wideControl
+        control={
+          <SettingsSegmented
+            label={t("settings_theme")}
+            value={general.theme}
+            onChange={(theme) => setGeneral({ theme })}
+            items={themes}
+            testIdPrefix="themeSelect"
+          />
+        }
+      />
 
-      <Field.Root>
-        <Field.Label>{t("send")}</Field.Label>
-        <RadioGroup
-          value={general.sendCommand}
-          onValueChange={(ev) => setGeneral({ sendCommand: ev.value })}
-        >
-          <Stack direction="row">
-            {sendCommandOptions.map((item) => (
-              <Radio key={item.value} value={item.value}>
-                {item.label}
-              </Radio>
-            ))}
-          </Stack>
-        </RadioGroup>
-        <Field.HelperText>{t("send_help")}</Field.HelperText>
-      </Field.Root>
+      <SettingRow
+        label={t("language")}
+        description={t("settings_language_desc")}
+        control={
+          <Select.Root
+            collection={languages}
+            value={[general.language]}
+            onValueChange={(details) =>
+              setGeneral({ language: details.value[0] })
+            }
+            size="sm"
+            width={layout === "mobile" ? "36" : "48"}
+            positioning={{ sameWidth: true }}
+            data-testid="SetLanguageSelect"
+          >
+            <Select.HiddenSelect aria-label={t("language")} />
+            <Select.Control>
+              <Select.Trigger>
+                <Select.ValueText />
+              </Select.Trigger>
+              <Select.IndicatorGroup>
+                <Select.Indicator />
+              </Select.IndicatorGroup>
+            </Select.Control>
+            {/* Ohne Portal: im Dialog würde dessen Fokus-Falle die Liste sonst sperren. */}
+            <Select.Positioner>
+              <Select.Content>
+                {languageOptions.map((language) => (
+                  <Select.Item item={language} key={language.value}>
+                    {language.label}
+                    <Select.ItemIndicator />
+                  </Select.Item>
+                ))}
+              </Select.Content>
+            </Select.Positioner>
+          </Select.Root>
+        }
+      />
 
-      <Field.Root>
-        <Select.Root
-          collection={createListCollection({ items: languageOptions })}
-          maxWidth="30em"
-          onValueChange={(val) => setGeneral({ language: val.value })}
-          data-testid="SetLanguageSelect"
-        >
-          <Select.Label>{t("language")}</Select.Label>
-          <Select.Trigger>
-            <Select.ValueText placeholder={general.language} />
-          </Select.Trigger>
-          <Select.Content>
-            {languageOptions.map((language) => (
-              <Select.Item item={language} key={language.value}>
-                {language.label}
-              </Select.Item>
-            ))}
-          </Select.Content>
-        </Select.Root>
-        <Field.HelperText>{t("language_help")}</Field.HelperText>
-      </Field.Root>
+      <SettingRow
+        label={t("settings_send")}
+        description={t("settings_send_desc")}
+        wideControl
+        control={
+          <SettingsSegmented
+            label={t("settings_send")}
+            value={general.sendCommand}
+            onChange={(sendCommand) => setGeneral({ sendCommand })}
+            items={sendCommands}
+          />
+        }
+      />
 
-      <Field.Root>
-        <Switch
-          id="gravatar"
-          checked={general.gravatar}
-          onCheckedChange={(event) => setGeneral({ gravatar: event.checked })}
-        >
-          {t("gravatar")}
-        </Switch>
-        <Field.HelperText>
-          <Trans t={t}>help_gravatar</Trans>
-        </Field.HelperText>
-      </Field.Root>
-    </Stack>
+      <SettingRow
+        label={t("settings_gravatar")}
+        description={t("settings_gravatar_desc")}
+        control={
+          <Switch
+            colorPalette="blue"
+            checked={general.gravatar}
+            onCheckedChange={(event) =>
+              setGeneral({ gravatar: event.checked })
+            }
+            inputProps={{ "aria-label": t("settings_gravatar") }}
+          />
+        }
+      />
+    </SettingsGroup>
   );
 }
