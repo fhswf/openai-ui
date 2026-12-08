@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Dialog, Portal, useBreakpointValue } from "@chakra-ui/react";
 import { useGlobal } from "../context";
+import { useFeatureTour } from "../tours/FeatureTourContext";
 import {
   createSettingsStack,
   popPage,
@@ -18,11 +19,15 @@ import { ZkVaultProvider } from "./privacy/ZkVaultContext";
 /** Einstellungen als Dialog: Desktop mit Sidebar, mobil als Seitenstapel. */
 export function SettingsDialog() {
   const { is, setIs } = useGlobal();
+  // Die Tour-Karte liegt außerhalb des Dialogs. Ein modaler Dialog sperrt dort
+  // Klicks und Fokus – während einer Tour öffnet er sich darum nicht-modal.
+  const tourActive = Boolean(useFeatureTour().activeGuide);
 
   return (
     <Dialog.Root
       open={Boolean(is?.config)}
       onOpenChange={(event) => setIs({ config: event.open })}
+      modal={!tourActive}
       lazyMount
       unmountOnExit
       placement="center"
