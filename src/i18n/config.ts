@@ -467,6 +467,19 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
             "Only needed if your provider requires an organization.",
           settings_vector_store_base_url_help:
             "Service that stores your document collections and files.",
+          settings_export_desc: "Saves all settings as a JSON file.",
+          settings_export_button: "Download file",
+          settings_import_desc: "Replaces your current settings.",
+          settings_import_button: "Choose file",
+          settings_backup_mobile_footer:
+            "As a JSON file, e.g. for a second device. Importing replaces your current settings.",
+          settings_reset_title: "Reset everything",
+          settings_reset_desc:
+            "Deletes all chats, settings, the API key and your custom GPTs. You will be asked first.",
+          settings_reset_button: "Reset …",
+          settings_reset_all: "Reset everything …",
+          settings_reset_confirm:
+            "Really reset everything? All chats, settings, the API key and your custom GPTs will be deleted. This cannot be undone.",
           chat_attachments: "Files in this chat",
           chat_attachments_help:
             "Open or download referenced files. With encrypted storage enabled, files download only when needed and stay encrypted on the server.",
@@ -1152,6 +1165,19 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "Nur nötig, wenn dein Anbieter eine Organisation verlangt.",
           settings_vector_store_base_url_help:
             "Dienst, in dem deine Dokumentsammlungen und Dateien gespeichert werden.",
+          settings_export_desc: "Speichert alle Einstellungen als JSON-Datei.",
+          settings_export_button: "Datei herunterladen",
+          settings_import_desc: "Überschreibt die aktuellen Einstellungen.",
+          settings_import_button: "Datei auswählen",
+          settings_backup_mobile_footer:
+            "Als JSON-Datei, z. B. für ein zweites Gerät. Der Import überschreibt die aktuellen Werte.",
+          settings_reset_title: "Alles zurücksetzen",
+          settings_reset_desc:
+            "Löscht alle Chats, Einstellungen, den API-Key und eigene GPTs. Du wirst vorher gefragt.",
+          settings_reset_button: "Zurücksetzen …",
+          settings_reset_all: "Alles zurücksetzen …",
+          settings_reset_confirm:
+            "Wirklich alles zurücksetzen? Alle Chats, Einstellungen, der API-Key und eigene GPTs werden gelöscht. Das lässt sich nicht rückgängig machen.",
           chat_attachments: "Dateien in diesem Chat",
           chat_attachments_help:
             "Dateien öffnen oder herunterladen. Bei aktivierter verschlüsselter Speicherung werden sie erst bei Bedarf geladen und bleiben auf dem Server verschlüsselt.",
