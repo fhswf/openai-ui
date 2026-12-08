@@ -11,7 +11,7 @@ import {
   Text,
 } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
-import { activeSection } from "./settingsNavigation";
+import { activeSection, currentPage } from "./settingsNavigation";
 import {
   settingsSectionGroups,
   settingsSectionMeta,
@@ -27,6 +27,8 @@ export function SettingsDesktopLayout() {
   // Ohne gewählten Bereich (z. B. frisch geöffnet) startet der Desktop bei "Allgemein".
   const section = activeSection(stack) ?? "general";
   const meta = settingsSectionMeta[section];
+  // Die Bearbeiten-Ansicht eines GPTs bringt eigene Überschrift und Zurück-Knopf mit.
+  const showHeading = currentPage(stack).kind !== "gpt";
 
   return (
     <Flex direction="column" h="full">
@@ -90,12 +92,16 @@ export function SettingsDesktopLayout() {
         {/* Kein <main>: die Seite hat schon eins (Chat), und style.less färbt jedes main grau. */}
         <Box flex="1" minW="0" overflowY="auto" px="12" py="8">
           <Box maxW="720px">
-            <Heading as="h2" size="lg">
-              {t(meta.labelKey)}
-            </Heading>
-            <Text mt="1" mb="6" color="fg.muted">
-              {t(meta.descriptionKey)}
-            </Text>
+            {showHeading && (
+              <>
+                <Heading as="h2" size="lg">
+                  {t(meta.labelKey)}
+                </Heading>
+                <Text mt="1" mb="6" color="fg.muted">
+                  {t(meta.descriptionKey)}
+                </Text>
+              </>
+            )}
             <SettingsSectionContent section={section} />
           </Box>
         </Box>

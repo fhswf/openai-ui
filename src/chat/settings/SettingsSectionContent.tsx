@@ -1,10 +1,10 @@
 import React from "react";
 import { ChatAttachmentManager } from "../ChatAttachmentManager";
-import { CustomGptSettings } from "../CustomGptSettings";
 import type { SettingsSection } from "./settingsNavigation";
 import { BackupSection } from "./sections/BackupSection";
 import { ConnectionSection } from "./sections/ConnectionSection";
 import { GeneralSection } from "./sections/GeneralSection";
+import { GptsSection } from "./sections/GptsSection";
 import { PrivacySection } from "./sections/PrivacySection";
 
 /** Inhalt eines Bereichs – gleich für Desktop und mobil. */
@@ -21,7 +21,7 @@ export function SettingsSectionContent({
     case "privacy":
       return <PrivacySection />;
     case "gpts":
-      return <CustomGptSettings />;
+      return <GptsSection />;
     case "attachments":
       return <ChatAttachmentManager />;
     case "backup":

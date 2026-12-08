@@ -21,6 +21,8 @@ import { useSettingsNavigation } from "./SettingsNavigationContext";
 import { SettingsSectionContent } from "./SettingsSectionContent";
 import { SettingsCloseButton } from "./SettingsCloseButton";
 import { PasskeyList } from "./privacy/PasskeyList";
+import { GptEditor } from "./gpts/GptEditor";
+import { GptName } from "./gpts/GptName";
 
 /** Mobil: Startliste und darüber gestapelte Detailseiten mit Zurück-Leiste. */
 export function SettingsMobileLayout() {
@@ -155,9 +157,11 @@ function MobileDetail({ page }: { page: Exclude<SettingsPage, { kind: "home" }> 
         </HStack>
       </Grid>
       <Box flex="1" overflowY="auto" px="4" py="5">
-        <Text fontSize="sm" color="fg.muted" mx="1" mb="4">
-          {detail.description}
-        </Text>
+        {detail.description && (
+          <Text fontSize="sm" color="fg.muted" mx="1" mb="4">
+            {detail.description}
+          </Text>
+        )}
         {detail.content}
       </Box>
     </>
@@ -165,8 +169,8 @@ function MobileDetail({ page }: { page: Exclude<SettingsPage, { kind: "home" }> 
 }
 
 interface MobilePageDetail {
-  title: string;
-  description: string;
+  title: React.ReactNode;
+  description?: string;
   content: React.ReactNode;
 }
 
@@ -190,8 +194,13 @@ function describeMobilePage(
         description: t("settings_privacy_passkeys_desc"),
         content: <PasskeyList />,
       };
+    case "gpt":
+      return {
+        title: <GptName gptId={page.gptId} />,
+        content: <GptEditor gptId={page.gptId} />,
+      };
     default:
-      // GPT-Seiten kommen in Schritt 9 dazu.
+      // Unterseiten einzelner GPT-Felder kommen in Schritt 9 dazu.
       return null;
   }
 }
