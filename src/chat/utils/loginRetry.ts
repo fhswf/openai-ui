@@ -1,4 +1,6 @@
 export const LOGIN_RETRY_KEY = "LOGIN_RETRY_PENDING";
+/** Session key that keeps a GPT share link across the sign-in redirect. */
+export const PENDING_GPT_SHARE_KEY = "pending-gpt-share";
 let loginRedirectStarted = false;
 
 export function getLoginUrl(): string {
@@ -89,6 +91,13 @@ export function redirectToLogin(options: { retry?: boolean } = {}): void {
         "Unable to preserve the chat share link for sign-in:",
         error
       );
+    }
+  }
+  if (fragment.has("gptShare")) {
+    try {
+      sessionStorage.setItem(PENDING_GPT_SHARE_KEY, window.location.hash);
+    } catch (error) {
+      console.warn("Unable to preserve the GPT share link for sign-in:", error);
     }
   }
 

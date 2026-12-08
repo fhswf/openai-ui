@@ -36,6 +36,7 @@ import {
   createVectorStore,
   deleteFile,
   deleteVectorStore,
+  isVectorStoreAccessDenied,
   listVectorStoreFiles,
   listVectorStores,
   removeFileFromVectorStore,
@@ -234,5 +235,21 @@ describe("vectorStores service", () => {
 
     expect(files[0].filename).toBe("cached.pdf");
     expect(client.files.retrieve).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("isVectorStoreAccessDenied", () => {
+  it.each([401, 403])("treats status %i as access denied", (status) => {
+    expect(isVectorStoreAccessDenied({ status })).toBe(true);
+  });
+
+  it("does not treat server errors as access denied", () => {
+    expect(isVectorStoreAccessDenied({ status: 500 })).toBe(false);
+  });
+
+  it("does not treat network errors as access denied", () => {
+    expect(isVectorStoreAccessDenied(new TypeError("Failed to fetch"))).toBe(
+      false,
+    );
   });
 });

@@ -50,6 +50,15 @@ function filenameCacheKey(options: Options, fileId: string) {
   return `${getVectorStoreBaseUrl(options)}|${fileId}`;
 }
 
+/**
+ * True when the server refused the key (e.g. no AI-Hub key), as opposed to a
+ * network error after which the last known collections are still shown.
+ */
+export function isVectorStoreAccessDenied(error: unknown): boolean {
+  const status = (error as { status?: unknown } | null)?.status;
+  return status === 401 || status === 403;
+}
+
 export async function listVectorStores(
   options: Options
 ): Promise<VectorStore[]> {

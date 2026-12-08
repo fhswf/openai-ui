@@ -4,5 +4,6 @@ export * from "./useDebounce";
 export * from "./useWindowTheme";
 export * from "./useSendKey";
 export * from "./useOptions";
+export * from "./useCustomGpts";
 export * from "./useHistory";
 export * from "./useMcpAuth";

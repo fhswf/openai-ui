@@ -31,12 +31,14 @@ import type { Message } from "./context/types";
 import { CopyIcon, ScrollView, OPFSImage, ToolUsagePopup, FilePreview } from "./component";
 import { LazyRenderer } from "./MessageRender";
 import { useMessage } from "./hooks/useMessage";
+import { useActiveCustomGpt } from "./hooks/useCustomGpts";
 import { dateFormat } from "./utils";
 import avatar_black from "../assets/images/OpenAI-black-monoblossom.svg";
 import avatar_white from "../assets/images/OpenAI-white-monoblossom.svg";
 import styles from "./style/message.module.less";
 import { useTranslation } from "react-i18next";
 import { processLaTeX } from "./utils/latex";
+import { nonEmpty } from "./utils/text";
 import { LuChevronDown } from "react-icons/lu";
 
 type UsageProps = {
@@ -317,6 +319,8 @@ export function MessageItem(props) {
   } = props;
   const { removeMessage, editMessage, user, options } = useGlobal();
   const { t } = useTranslation();
+  const activeGpt = useActiveCustomGpt();
+  const assistantName = nonEmpty(activeGpt?.name) ?? "K!mpuls";
   const [showActivityBubbles, setShowActivityBubbles] = useState(false);
   const avatar = options.general.theme === "dark" ? avatar_white : avatar_black;
   const bubbleActivities = getBubbleActivities(toolsUsed);
@@ -373,12 +377,12 @@ export function MessageItem(props) {
         >
           <Avatar.Root size="sm">
             <Avatar.Fallback
-              name={role === "user" ? user?.name : "K!mpuls"}
+              name={role === "user" ? user?.name : assistantName}
             />
             <Avatar.Image src={role === "user" ? user?.avatar : avatar} alt="" />
           </Avatar.Root>
           <Text className={styles["message-author"]}>
-            {role === "user" ? user?.name || t("you") : "K!mpuls"}
+            {role === "user" ? user?.name || t("you") : assistantName}
           </Text>
           <Text as="time" className={styles["message-timestamp"]}>
             {dateFormat(sentTime)}

@@ -113,6 +113,13 @@ export type VaultShareLink = {
   expiresAt: string;
 };
 
+/** Encrypted custom GPT returned when a GPT share link is redeemed. */
+export interface VaultSharedGpt {
+  ciphertext: string;
+  iv: string;
+  expiresAt: string;
+}
+
 export type PutChatPayload = {
   ciphertext: string;
   iv: string;
@@ -605,6 +612,37 @@ export const chatVault = {
   ): Promise<VaultSharedChat> {
     return request(
       "/public-shares/redeem",
+      { method: "POST", body: JSON.stringify({ token }) },
+      options
+    );
+  },
+
+  /** Stores an encrypted custom GPT; see docs/custom-gpt-share-links.md. */
+  createGptShare(
+    payload: { ciphertext: string; iv: string; expiresInDays: number },
+    options?: RequestOptions
+  ): Promise<VaultShareLink> {
+    return request(
+      "/gpt-shares",
+      { method: "POST", body: JSON.stringify(payload) },
+      options
+    );
+  },
+
+  revokeGptShare(token: string, options?: RequestOptions): Promise<void> {
+    return request(
+      "/gpt-shares/revoke",
+      { method: "POST", body: JSON.stringify({ token }) },
+      options
+    );
+  },
+
+  redeemGptShare(
+    token: string,
+    options?: RequestOptions
+  ): Promise<VaultSharedGpt> {
+    return request(
+      "/public-shares/redeem-gpt",
       { method: "POST", body: JSON.stringify({ token }) },
       options
     );
