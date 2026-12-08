@@ -1,6 +1,7 @@
 import React from "react";
 import {
   Box,
+  Field,
   Flex,
   SegmentGroup,
   Stack,
@@ -14,6 +15,11 @@ interface SettingsGroupProps {
   title?: string;
   /** Erklärung unter der Gruppe. */
   footer?: React.ReactNode;
+  /**
+   * "rows" (Standard): Zeilen mit Trennlinien.
+   * "fields": Eingabefelder – auf dem Desktop nur mit Abstand, ohne Linien.
+   */
+  variant?: "rows" | "fields";
   children: React.ReactNode;
 }
 
@@ -21,9 +27,15 @@ interface SettingsGroupProps {
  * Zeilen mit Trennlinien.
  * Desktop: offene Liste. Mobil: weiße, abgerundete Kachel wie in iOS-Einstellungen.
  */
-export function SettingsGroup({ title, footer, children }: SettingsGroupProps) {
+export function SettingsGroup({
+  title,
+  footer,
+  variant = "rows",
+  children,
+}: SettingsGroupProps) {
   const { layout } = useSettingsNavigation();
   const mobile = layout === "mobile";
+  const plainFields = !mobile && variant === "fields";
 
   return (
     <Box mb={mobile ? "6" : "4"}>
@@ -43,8 +55,10 @@ export function SettingsGroup({ title, footer, children }: SettingsGroupProps) {
         </Text>
       )}
       <Stack
-        gap="0"
-        separator={<StackSeparator borderColor="border.muted" />}
+        gap={plainFields ? "5" : "0"}
+        separator={
+          plainFields ? undefined : <StackSeparator borderColor="border.muted" />
+        }
         {...(mobile && {
           bg: "bg.panel",
           borderRadius: "xl",
@@ -110,6 +124,34 @@ export function SettingRow({
       </Box>
       <Box flexShrink={0}>{control}</Box>
     </Flex>
+  );
+}
+
+interface SettingsFieldProps {
+  label: string;
+  helperText?: React.ReactNode;
+  /** Das Eingabefeld selbst (Input, Textarea …). */
+  children: React.ReactNode;
+}
+
+/** Eingabefeld mit Label darüber und Hilfetext darunter. */
+export function SettingsField({ label, helperText, children }: SettingsFieldProps) {
+  const { layout } = useSettingsNavigation();
+  const mobile = layout === "mobile";
+
+  // Field.Root verbindet Label, Eingabe und Hilfetext automatisch per id/aria.
+  return (
+    <Field.Root px={mobile ? "4" : "0"} py={mobile ? "3" : "0"} gap="1.5">
+      <Field.Label
+        fontSize="sm"
+        fontWeight={mobile ? "normal" : "semibold"}
+        color={mobile ? "fg.muted" : undefined}
+      >
+        {label}
+      </Field.Label>
+      {children}
+      {helperText && <Field.HelperText>{helperText}</Field.HelperText>}
+    </Field.Root>
   );
 }
 

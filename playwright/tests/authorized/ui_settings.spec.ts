@@ -283,6 +283,7 @@ test.describe("Config Menu", () => {
   });
 
   test("Set organisation id input", async ({ page }) => {
+    await page.getByTestId("settings-connection-advanced").click();
     const input = page.getByTestId("APIOrganisationIDInput");
     await input.clear();
     await expect(input).toHaveValue("");

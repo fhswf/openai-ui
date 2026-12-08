@@ -458,6 +458,15 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           settings_gravatar: "Show Gravatar",
           settings_gravatar_desc:
             "Loads your profile picture from gravatar.com based on your email address. Your IP address is sent to Gravatar.",
+          settings_api_base_url_help: "Address of an OpenAI-compatible service.",
+          settings_api_key_help:
+            "Stored in this browser and only synced in encrypted form.",
+          settings_advanced_show: "Show advanced options",
+          settings_advanced_hide: "Hide advanced options",
+          settings_organization_id_help:
+            "Only needed if your provider requires an organization.",
+          settings_vector_store_base_url_help:
+            "Service that stores your document collections and files.",
           chat_attachments: "Files in this chat",
           chat_attachments_help:
             "Open or download referenced files. With encrypted storage enabled, files download only when needed and stay encrypted on the server.",
@@ -1134,6 +1143,15 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           settings_gravatar: "Gravatar anzeigen",
           settings_gravatar_desc:
             "Lädt dein Profilbild über deine E-Mail-Adresse von gravatar.com. Dabei wird deine IP-Adresse an Gravatar übertragen.",
+          settings_api_base_url_help: "Adresse eines OpenAI-kompatiblen Dienstes.",
+          settings_api_key_help:
+            "Wird in diesem Browser gespeichert und nur verschlüsselt synchronisiert.",
+          settings_advanced_show: "Erweiterte Optionen anzeigen",
+          settings_advanced_hide: "Erweiterte Optionen ausblenden",
+          settings_organization_id_help:
+            "Nur nötig, wenn dein Anbieter eine Organisation verlangt.",
+          settings_vector_store_base_url_help:
+            "Dienst, in dem deine Dokumentsammlungen und Dateien gespeichert werden.",
           chat_attachments: "Dateien in diesem Chat",
           chat_attachments_help:
             "Dateien öffnen oder herunterladen. Bei aktivierter verschlüsselter Speicherung werden sie erst bei Bedarf geladen und bleiben auf dem Server verschlüsselt.",
