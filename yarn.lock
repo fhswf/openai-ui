@@ -9742,7 +9742,7 @@ __metadata:
     less-loader: "npm:^13.1.1"
     mini-css-extract-plugin: "npm:^2.7.5"
     next-themes: "npm:^0.4.4"
-    openai: "npm:^7.62.0"
+    openai: "npm:^7.71.0"
     pa11y: "npm:^10.0.0"
     postcss-flexbugs-fixes: "npm:^5.0.2"
     postcss-loader: "npm:^7.2.3"
@@ -9780,9 +9780,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"openai@npm:^7.62.0":
-  version: 7.65.0
-  resolution: "openai@npm:7.65.0"
+"openai@npm:^7.71.0":
+  version: 7.71.0
+  resolution: "openai@npm:7.71.0"
   peerDependencies:
     "@aws-sdk/credential-provider-node": ">=3.972.0 <4"
     "@smithy/hash-node": ">=4.3.0 <5"
@@ -9806,7 +9806,7 @@ __metadata:
       optional: true
     zod:
       optional: true
-  checksum: 10c0/36680d97835bf223b53eeee932a8c7f04bc5d97a4bb0e1a072feb7227d0b55409ed6c7f50ad453dd6adeed7ecc6e2dd3148060538ea99e912e67361e1c29adb7
+  checksum: 10c0/cfb87ffb9fb7bf395e1326752ab8c48d2d8047ff0fccef2348f62cffb4ce9e6800dd537512e7cf720dd311e81d5baae15439b2a21a8e10bfd5654061f6c2c841
   languageName: node
   linkType: hard
 
