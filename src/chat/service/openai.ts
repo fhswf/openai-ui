@@ -256,7 +256,7 @@ export async function createResponse(
   (client.responses.create(response_options) as unknown as Promise<
     Stream<ResponseStreamEvent>
   >)
-    .catch((error) => {
+    .catch((error: unknown) => {
       if (!rejectsWebSearchSourcesInclude(error)) {
         throw error;
       }
@@ -339,8 +339,8 @@ export async function createResponse(
 
       // Check for "Unknown parameter: 'model'" error when using incompatible endpoint
       if (apiError.status === 400 &&
-          error.message?.includes("Unknown parameter") &&
-          error.message?.includes("'model'")) {
+        error.message?.includes("Unknown parameter") &&
+        error.message?.includes("'model'")) {
         // Check if using a Chat Completions endpoint with Responses API
         const baseUrl = options?.openai.baseUrl ?? "";
         const isChatCompletionsEndpoint = baseUrl.includes("/chat/completions");
