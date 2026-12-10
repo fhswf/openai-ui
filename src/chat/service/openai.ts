@@ -40,6 +40,17 @@ export const apiBaseUrl =
   "https://api.openai.com/v1";
 
 const legacyProxyBaseUrl = "https://openai.ki.fh-swf.de/api";
+const webSearchSourcesInclude: ResponseIncludable =
+  "web_search_call.action.sources";
+
+function rejectsWebSearchSourcesInclude(error: unknown) {
+  return (
+    error instanceof APIError &&
+    error.status === 400 &&
+    error.message.includes("body.include.") &&
+    error.message.includes(webSearchSourcesInclude)
+  );
+}
 
 function decodeBase64Image(image_base64: string) {
   return Uint8Array.from(atob(image_base64), (character) =>
@@ -212,7 +223,7 @@ export async function createResponse(
     input,
     stream: true,
     include: [
-      "web_search_call.action.sources",
+      webSearchSourcesInclude,
       "code_interpreter_call.outputs",
     ] as ResponseIncludable[],
   };
@@ -242,8 +253,27 @@ export async function createResponse(
     };
   }
 
-  client.responses
-    .create(response_options)
+  (client.responses.create(response_options) as unknown as Promise<
+    Stream<ResponseStreamEvent>
+  >)
+    .catch((error) => {
+      if (!rejectsWebSearchSourcesInclude(error)) {
+        throw error;
+      }
+
+      // Some LiteLLM model groups reject this optional Responses API field
+      // during request validation. Retry without it so the rest of the model
+      // response, including tool calls, can still be used.
+      response_options.include = response_options.include.filter(
+        (item: ResponseIncludable) => item !== webSearchSourcesInclude
+      );
+      console.warn(
+        "Responses API rejected web_search_call.action.sources; retrying without it"
+      );
+      return client.responses.create(response_options) as unknown as Promise<
+        Stream<ResponseStreamEvent>
+      >;
+    })
     .then(async (stream: Stream<ResponseStreamEvent>) => {
       setIs({ thinking: true });
       console.log("stream: %o", stream);
