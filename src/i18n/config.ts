@@ -523,6 +523,22 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           settings_summary_privacy_checking: "Checking …",
           settings_summary_privacy_unlocked: "Unlocked",
           settings_summary_privacy_locked: "Locked",
+          // Ältere Keys, die bisher nur auf Deutsch existierten; ohne sie zeigte
+          // der Einstellungsdialog auf Englisch den rohen Key (z. B. "api_key").
+          api_base_url: "API base URL",
+          api_key: "API key",
+          organization_id: "Organization ID",
+          language: "Language",
+          export: "Export",
+          import: "Import",
+          export_settings: "Export settings",
+          import_settings: "Import settings",
+          import_settings_error:
+            "An error occurred while importing the settings. Please check the file and try again.",
+          import_settings_error_desc:
+            "An error occurred while importing the settings.",
+          import_settings_success: "Settings imported",
+          import_settings_success_desc: "The settings were imported successfully.",
           settings_gpt_mobile_hint: "Open a GPT to reorder, share, export or delete it.",
           settings_gpt_new: "New GPT",
           settings_gpt_import_file: "Import GPT from file",
