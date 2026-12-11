@@ -218,7 +218,8 @@ function CopyIcon({ textRef }) {
   );
 }
 
-function MarkdownCode({ node: _node, className, children, style, textRef, ...rest }) {
+function MarkdownCode({ node: _node, className, children, style, ...rest }) {
+  const textRef = useRef(null);
   const match = /language-(\w+)/.exec(className || "");
   if (!match) return <code {...rest}>{children}</code>;
 
@@ -239,7 +240,7 @@ function MarkdownCode({ node: _node, className, children, style, textRef, ...res
   );
 }
 
-function MarkdownContent({ children, toolsUsed, onOpenCitation, style, textRef }) {
+function MarkdownContent({ children, toolsUsed, onOpenCitation, style }) {
   return (
     <MarkdownHooks
       children={formatCitationLinkMarkers(children)}
@@ -275,7 +276,7 @@ function MarkdownContent({ children, toolsUsed, onOpenCitation, style, textRef }
           />
         ),
         code: (codeProps) => (
-          <MarkdownCode {...codeProps} style={style} textRef={textRef} />
+          <MarkdownCode {...codeProps} style={style} />
         ),
       }}
     />
@@ -339,7 +340,6 @@ function CitationDialog({ citation, onClose }) {
 export const MessageRender = (props) => {
   const { options } = useGlobal();
   const [citation, setCitation] = useState(null);
-  const textRef = useRef(null);
   const style = options.general.theme === "dark" ? oneDark : oneLight;
 
   return (
@@ -348,7 +348,6 @@ export const MessageRender = (props) => {
         {...props}
         onOpenCitation={setCitation}
         style={style}
-        textRef={textRef}
       />
       <CitationDialog citation={citation} onClose={() => setCitation(null)} />
     </>
