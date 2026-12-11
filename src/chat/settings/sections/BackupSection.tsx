@@ -15,7 +15,7 @@ import { initState } from "../../context/initState";
 import { GlobalState } from "../../context/types";
 import { exportSettings, importSettings } from "../../utils/settings";
 import { useSettingsNavigation } from "../SettingsNavigationContext";
-import { SettingsGroup } from "../SettingsRows";
+import { SettingsActionRow, SettingsGroup } from "../SettingsRows";
 
 export function BackupSection() {
   const { t } = useTranslation();
@@ -66,38 +66,24 @@ export function BackupSection() {
   );
 
   if (layout === "mobile") {
-    const rowButton = {
-      variant: "ghost",
-      w: "full",
-      minH: "52px",
-      px: "4",
-      justifyContent: "flex-start",
-      borderRadius: "0",
-      fontWeight: "normal",
-      fontSize: "md",
-    } as const;
-
     return (
       <>
         <SettingsGroup footer={t("settings_backup_mobile_footer")}>
-          <Button {...rowButton} color="blue.fg" onClick={exportSettings}>
+          <SettingsActionRow onClick={exportSettings}>
             {t("export_settings")}
-          </Button>
+          </SettingsActionRow>
           {importTrigger(
-            <Button {...rowButton} color="blue.fg">
-              {t("import_settings")}
-            </Button>,
+            <SettingsActionRow>{t("import_settings")}</SettingsActionRow>,
           )}
         </SettingsGroup>
         <SettingsGroup footer={t("settings_reset_desc")}>
-          <Button
-            {...rowButton}
-            color="fg.error"
+          <SettingsActionRow
+            tone="red"
             onClick={handleReset}
             data-testid="SettingsRefreshBtn"
           >
             {t("settings_reset_all")}
-          </Button>
+          </SettingsActionRow>
         </SettingsGroup>
       </>
     );

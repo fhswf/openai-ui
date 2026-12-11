@@ -12,6 +12,7 @@ import { useTranslation } from "react-i18next";
 import {
   LuArrowDown,
   LuArrowUp,
+  LuChevronRight,
   LuCopy,
   LuDownload,
   LuEllipsisVertical,
@@ -40,15 +41,14 @@ import {
   parseCustomGptImport,
 } from "../../utils/customGptTransfer";
 import { useSettingsNavigation } from "../SettingsNavigationContext";
-import { SettingsGroup } from "../SettingsRows";
+import { SettingsActionRow, SettingsGroup } from "../SettingsRows";
 import { describeCustomGpt } from "./describeCustomGpt";
 import { useGptActions, type GptActions } from "./useGptActions";
 
-/** Alle eigenen GPTs als Liste, darunter Hinzufügen und Importieren. */
-export function GptList() {
+/** Datei-Import eines GPTs: versteckter Datei-Dialog plus Fehlermeldungen. */
+function useGptImport() {
   const { t } = useTranslation();
-  const { push, layout } = useSettingsNavigation();
-  const { customGpts, addCustomGpt, importCustomGpt } = useCustomGpts();
+  const { importCustomGpt } = useCustomGpts();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleImportFile = async (
@@ -75,6 +75,67 @@ export function GptList() {
     }
   };
 
+  return {
+    openFilePicker: () => fileInputRef.current?.click(),
+    fileInput: (
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept=".json,application/json"
+        hidden
+        onChange={(event) => {
+          void handleImportFile(event);
+        }}
+        data-testid="CustomGptImportInput"
+      />
+    ),
+  };
+}
+
+/** Alle eigenen GPTs als Liste, darunter Hinzufügen und Importieren. */
+export function GptList() {
+  const { t } = useTranslation();
+  const { push, layout } = useSettingsNavigation();
+  const { customGpts, addCustomGpt } = useCustomGpts();
+  const { openFilePicker, fileInput } = useGptImport();
+  const addAndOpen = () => push({ kind: "gpt", gptId: addCustomGpt() });
+
+  if (layout === "mobile") {
+    return (
+      <Box data-tour="custom-gpt-settings">
+        {customGpts.length > 0 && (
+          <SettingsGroup>
+            {customGpts.map((customGpt, index) => (
+              <MobileGptRow
+                key={customGpt.id}
+                customGpt={customGpt}
+                tourTarget={index === 0}
+              />
+            ))}
+          </SettingsGroup>
+        )}
+        <Box data-tour="custom-gpt-add">
+          <SettingsGroup
+            footer={
+              customGpts.length > 0 ? t("settings_gpt_mobile_hint") : undefined
+            }
+          >
+            <SettingsActionRow onClick={addAndOpen} data-testid="CustomGptAddBtn">
+              {t("settings_gpt_new")}
+            </SettingsActionRow>
+            <SettingsActionRow
+              onClick={openFilePicker}
+              data-testid="CustomGptImportBtn"
+            >
+              {t("settings_gpt_import_file")}
+            </SettingsActionRow>
+          </SettingsGroup>
+        </Box>
+        {fileInput}
+      </Box>
+    );
+  }
+
   return (
     <Box data-tour="custom-gpt-settings">
       {customGpts.length === 0 ? (
@@ -82,7 +143,6 @@ export function GptList() {
           borderWidth="1px"
           borderStyle="dashed"
           borderRadius="lg"
-          bg={layout === "mobile" ? "bg.panel" : undefined}
           px="4"
           py="8"
           mb="4"
@@ -109,7 +169,7 @@ export function GptList() {
         <Button
           size="sm"
           variant="outline"
-          onClick={() => push({ kind: "gpt", gptId: addCustomGpt() })}
+          onClick={addAndOpen}
           data-testid="CustomGptAddBtn"
         >
           <LuPlus aria-hidden /> {t("custom_gpt_add")}
@@ -117,23 +177,88 @@ export function GptList() {
         <Button
           size="sm"
           variant="ghost"
-          onClick={() => fileInputRef.current?.click()}
+          onClick={openFilePicker}
           data-testid="CustomGptImportBtn"
         >
           <LuUpload aria-hidden /> {t("custom_gpt_import")}
         </Button>
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept=".json,application/json"
-          hidden
-          onChange={(event) => {
-            void handleImportFile(event);
-          }}
-          data-testid="CustomGptImportInput"
-        />
+        {fileInput}
       </HStack>
     </Box>
+  );
+}
+
+/**
+ * Gefüllter Stern für Favoriten.
+ * Hell bewusst nicht yellow.fg: Das ist die dunkle Textfarbe für Gelb auf Weiß und
+ * lässt den Stern fast braun wirken. Dunkel passt yellow.fg (ein helles Gelb).
+ */
+function FavoriteStar() {
+  const { t } = useTranslation();
+  return (
+    <Box color={{ _light: "yellow.500", _dark: "yellow.fg" }} flexShrink={0}>
+      <LuStar
+        fill="currentColor"
+        role="img"
+        aria-label={t("custom_gpt_favorite")}
+      />
+    </Box>
+  );
+}
+
+/** Meta-Zeile wie „Modell: gpt-5 · 2 Dokumentsammlungen“. */
+function useGptMeta(customGpt: CustomGpt) {
+  const { t } = useTranslation();
+  return describeCustomGpt(customGpt)
+    .map((part) => t(part.key, part.values))
+    .join(" · ");
+}
+
+/** Mobil: ganze Zeile antippen öffnet das GPT; Aktionen stehen auf dessen Seite. */
+function MobileGptRow({
+  customGpt,
+  tourTarget,
+}: {
+  customGpt: CustomGpt;
+  tourTarget: boolean;
+}) {
+  const { t } = useTranslation();
+  const { push } = useSettingsNavigation();
+  const meta = useGptMeta(customGpt);
+
+  return (
+    <Button
+      variant="ghost"
+      w="full"
+      h="auto"
+      minH="60px"
+      px="3.5"
+      py="2"
+      gap="3"
+      borderRadius="0"
+      justifyContent="flex-start"
+      fontWeight="normal"
+      textAlign="start"
+      onClick={() => push({ kind: "gpt", gptId: customGpt.id })}
+      data-testid="CustomGptRow"
+      data-tour={tourTarget ? "custom-gpt-card-actions" : undefined}
+    >
+      <CustomGptIcon customGpt={customGpt} size="md" />
+      <Box flex="1" minW="0">
+        <HStack gap="1.5" minW="0">
+          <Text fontSize="md" truncate>
+            {customGpt.name || t("custom_gpt_default_name")}
+          </Text>
+          {customGpt.favorite && <FavoriteStar />}
+        </HStack>
+        <Text fontSize="sm" color="fg.muted" truncate>
+          {meta}
+        </Text>
+      </Box>
+      <Box color="fg.subtle" flexShrink={0}>
+        <LuChevronRight aria-hidden />
+      </Box>
+    </Button>
   );
 }
 
@@ -147,9 +272,7 @@ function GptRow({
   const { t } = useTranslation();
   const { push } = useSettingsNavigation();
   const actions = useGptActions(customGpt);
-  const meta = describeCustomGpt(customGpt)
-    .map((part) => t(part.key, part.values))
-    .join(" · ");
+  const meta = useGptMeta(customGpt);
 
   return (
     <Flex align="center" gap="3" px="4" py="3" data-testid="CustomGptRow">
@@ -159,15 +282,7 @@ function GptRow({
           <Text fontSize="sm" fontWeight="semibold" truncate>
             {actions.name}
           </Text>
-          {customGpt.favorite && (
-            <Box color="yellow.fg" flexShrink={0}>
-              <LuStar
-                fill="currentColor"
-                role="img"
-                aria-label={t("custom_gpt_favorite")}
-              />
-            </Box>
-          )}
+          {customGpt.favorite && <FavoriteStar />}
           {actions.isDefault && (
             <Badge size="sm" colorPalette="blue" flexShrink={0}>
               {t("custom_gpt_default_share")}

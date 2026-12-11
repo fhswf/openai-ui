@@ -52,19 +52,18 @@ describe("currentPage", () => {
 });
 
 describe("activeSection and activeGptId", () => {
-  const fieldPage: SettingsStack = [
+  const gptPage: SettingsStack = [
     { kind: "home" },
     { kind: "section", section: "gpts" },
     { kind: "gpt", gptId: "a" },
-    { kind: "gptField", gptId: "a", field: "prompt" },
   ];
 
-  it("finds the section below a GPT sub-page", () => {
-    expect(activeSection(fieldPage)).toBe("gpts");
+  it("finds the section below a GPT page", () => {
+    expect(activeSection(gptPage)).toBe("gpts");
   });
 
-  it("finds the GPT that a field page belongs to", () => {
-    expect(activeGptId(fieldPage)).toBe("a");
+  it("finds the GPT that is being edited", () => {
+    expect(activeGptId(gptPage)).toBe("a");
   });
 
   it("returns undefined on the home page", () => {

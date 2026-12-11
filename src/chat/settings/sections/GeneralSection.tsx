@@ -21,7 +21,6 @@ export function GeneralSection() {
   const { setGeneral } = useOptions();
   const { layout } = useSettingsNavigation();
 
-  // Reihenfolge wie im Mockup; die Werte bleiben die bisherigen ("auto" = System).
   const themes = [
     { value: "light", label: t("settings_theme_light") },
     { value: "dark", label: t("settings_theme_dark") },

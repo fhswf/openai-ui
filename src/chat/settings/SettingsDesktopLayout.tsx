@@ -11,7 +11,7 @@ import {
   Text,
 } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
-import { activeSection, currentPage } from "./settingsNavigation";
+import { activeGptId, activeSection } from "./settingsNavigation";
 import {
   settingsSectionGroups,
   settingsSectionMeta,
@@ -28,7 +28,7 @@ export function SettingsDesktopLayout() {
   const section = activeSection(stack) ?? "general";
   const meta = settingsSectionMeta[section];
   // Die Bearbeiten-Ansicht eines GPTs bringt eigene Überschrift und Zurück-Knopf mit.
-  const showHeading = currentPage(stack).kind !== "gpt";
+  const showHeading = !activeGptId(stack);
 
   return (
     <Flex direction="column" h="full">

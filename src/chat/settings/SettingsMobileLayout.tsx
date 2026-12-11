@@ -21,7 +21,7 @@ import { useSettingsNavigation } from "./SettingsNavigationContext";
 import { SettingsSectionContent } from "./SettingsSectionContent";
 import { SettingsCloseButton } from "./SettingsCloseButton";
 import { PasskeyList } from "./privacy/PasskeyList";
-import { GptEditor } from "./gpts/GptEditor";
+import { MobileGptEditor } from "./gpts/MobileGptEditor";
 import { GptName } from "./gpts/GptName";
 
 /** Mobil: Startliste und darüber gestapelte Detailseiten mit Zurück-Leiste. */
@@ -197,10 +197,9 @@ function describeMobilePage(
     case "gpt":
       return {
         title: <GptName gptId={page.gptId} />,
-        content: <GptEditor gptId={page.gptId} />,
+        content: <MobileGptEditor gptId={page.gptId} />,
       };
     default:
-      // Unterseiten einzelner GPT-Felder kommen in Schritt 9 dazu.
       return null;
   }
 }

@@ -34,13 +34,14 @@ export function getCustomGptIconComponent(key: CustomGptIconKey): IconType {
 
 interface CustomGptIconProps {
   customGpt: Pick<CustomGpt, "icon" | "color">;
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "xl";
 }
 
 const tileSizes = {
   sm: { box: "5", icon: 12 },
   md: { box: "7", icon: 16 },
   lg: { box: "10", icon: 20 },
+  xl: { box: "16", icon: 32 },
 } as const;
 
 /** Small colored tile with the GPT's icon; decorative for screen readers. */
@@ -55,7 +56,7 @@ export function CustomGptIcon({ customGpt, size = "sm" }: CustomGptIconProps) {
       justifyContent="center"
       flexShrink={0}
       boxSize={tileSizes[size].box}
-      borderRadius={size === "lg" ? "lg" : "md"}
+      borderRadius={size === "xl" ? "2xl" : size === "lg" ? "lg" : "md"}
       bg={`${color}.subtle`}
       color={`${color}.fg`}
       aria-hidden="true"

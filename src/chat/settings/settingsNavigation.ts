@@ -16,22 +16,10 @@ export const settingsSections: SettingsSection[] = [
   "backup",
 ];
 
-/** Felder eines GPTs, die mobil eine eigene Unterseite bekommen. */
-export type GptField =
-  | "prompt"
-  | "model"
-  | "reasoning"
-  | "tools"
-  | "knowledge"
-  | "sharePurpose"
-  | "shareTitle"
-  | "appearance";
-
 export type SettingsPage =
   | { kind: "home" }
   | { kind: "section"; section: SettingsSection }
   | { kind: "gpt"; gptId: string }
-  | { kind: "gptField"; gptId: string; field: GptField }
   | { kind: "passkeys" };
 
 /** Unterste Seite ist immer "home", oberste ist die sichtbare. */
@@ -76,9 +64,9 @@ export function activeSection(stack: SettingsStack): SettingsSection | undefined
   );
 }
 
-/** GPT, das gerade bearbeitet wird – auch wenn mobil eine Feld-Unterseite offen ist. */
+/** GPT, das gerade bearbeitet wird. */
 export function activeGptId(stack: SettingsStack): string | undefined {
   return findFromTop(stack, (page) =>
-    page.kind === "gpt" || page.kind === "gptField" ? page.gptId : undefined,
+    page.kind === "gpt" ? page.gptId : undefined,
   );
 }

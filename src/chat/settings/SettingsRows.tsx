@@ -2,8 +2,11 @@ import React from "react";
 import {
   Box,
   Button,
+  type ButtonProps,
   Field,
   Flex,
+  Input,
+  type InputProps,
   SegmentGroup,
   Stack,
   StackSeparator,
@@ -28,7 +31,7 @@ interface SettingsGroupProps {
 
 /**
  * Zeilen mit Trennlinien.
- * Desktop: offene Liste. Mobil: weiße, abgerundete Kachel wie in iOS-Einstellungen.
+ * Desktop: offene Liste. Mobil: weiße, abgerundete Kachel.
  */
 export function SettingsGroup({
   title,
@@ -265,3 +268,53 @@ export function SettingsLinkRow({
     </Button>
   );
 }
+
+interface SettingsActionRowProps extends ButtonProps {
+  /** Blau für Aktionen, Rot für Löschen und Zurücksetzen. */
+  tone?: "blue" | "red";
+}
+
+/**
+ * Mobil: ganze Zeile als Knopf in einer Gruppe, z. B. „Exportieren“ oder „GPT löschen …“.
+ * Mit forwardRef, damit sie auch als Auslöser (asChild) etwa für einen Datei-Dialog dient.
+ */
+export const SettingsActionRow = React.forwardRef<
+  HTMLButtonElement,
+  SettingsActionRowProps
+>(function SettingsActionRow({ tone = "blue", ...props }, ref) {
+  return (
+    <Button
+      ref={ref}
+      variant="ghost"
+      w="full"
+      minH="52px"
+      px="4"
+      justifyContent="flex-start"
+      borderRadius="0"
+      fontWeight="normal"
+      fontSize="md"
+      color={tone === "red" ? "fg.error" : "blue.fg"}
+      {...props}
+    />
+  );
+});
+
+/**
+ * Eingabefeld für Einstellungen.
+ * Mobil ohne eigenen Rahmen und ohne Unterlinie: Die Trennlinie der Gruppe reicht,
+ * sonst stünden zwei Striche untereinander. Desktop: normales Feld mit Rahmen.
+ */
+export const SettingsInput = React.forwardRef<HTMLInputElement, InputProps>(
+  function SettingsInput(props, ref) {
+    const { layout } = useSettingsNavigation();
+    const mobileStyle =
+      layout === "mobile"
+        ? {
+            variant: "flushed" as const,
+            borderBottomWidth: "0",
+            _focusVisible: { boxShadow: "none" },
+          }
+        : { variant: "outline" as const };
+    return <Input ref={ref} {...mobileStyle} {...props} />;
+  },
+);

@@ -31,7 +31,7 @@ import { useSettingsNavigation } from "../SettingsNavigationContext";
 import { SettingRow, SettingsGroup } from "../SettingsRows";
 import { useGptActions } from "./useGptActions";
 
-/** Bearbeiten-Ansicht eines GPTs. Ist es gelöscht, zeigt sie nichts. */
+/** Desktop: Bearbeiten-Ansicht eines GPTs (mobil: MobileGptEditor). Ist es gelöscht, zeigt sie nichts. */
 export function GptEditor({ gptId }: { gptId: string }) {
   const { customGpts } = useCustomGpts();
   const customGpt = customGpts.find((gpt) => gpt.id === gptId);
@@ -40,30 +40,16 @@ export function GptEditor({ gptId }: { gptId: string }) {
 
 function GptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
   const { t } = useTranslation();
-  const { layout, pop } = useSettingsNavigation();
-  const mobile = layout === "mobile";
+  const { pop } = useSettingsNavigation();
   const { updateCustomGpt } = useCustomGpts();
   const actions = useGptActions(customGpt);
   const fieldProps = { customGpt, updateCustomGpt };
 
-  // Mobil sitzen die Felder in Karten und brauchen eigenen Innenabstand.
-  // (Schritt 9 ersetzt die mobile Ansicht durch Unterseiten.)
-  const field = (content: React.ReactNode) =>
-    mobile ? (
-      <Box px="4" py="3">
-        {content}
-      </Box>
-    ) : (
-      content
-    );
-
   return (
     <Box>
-      {!mobile && (
-        <Button size="sm" variant="ghost" ms="-3" mb="3" onClick={pop}>
-          <LuArrowLeft aria-hidden /> {t("settings_gpt_back")}
-        </Button>
-      )}
+      <Button size="sm" variant="ghost" ms="-3" mb="3" onClick={pop}>
+        <LuArrowLeft aria-hidden /> {t("settings_gpt_back")}
+      </Button>
 
       <HStack gap="3" wrap="wrap" mb="2">
         <CustomGptIcon customGpt={customGpt} size="lg" />
@@ -124,15 +110,15 @@ function GptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
       </HStack>
 
       <SettingsGroup title={t("settings_gpt_section_appearance")} variant="fields">
-        {field(<CustomGptNameField {...fieldProps} />)}
-        {field(<CustomGptAppearanceField {...fieldProps} />)}
+        <CustomGptNameField {...fieldProps} />
+        <CustomGptAppearanceField {...fieldProps} />
       </SettingsGroup>
 
       <SettingsGroup
         title={t("settings_gpt_section_instructions")}
         variant="fields"
       >
-        {field(<CustomGptPromptField {...fieldProps} />)}
+        <CustomGptPromptField {...fieldProps} />
         <SettingRow
           label={t("custom_gpt_bot_starts")}
           description={t("custom_gpt_bot_starts_help")}
@@ -150,13 +136,13 @@ function GptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
       </SettingsGroup>
 
       <SettingsGroup title={t("settings_gpt_section_model")} variant="fields">
-        {field(<CustomGptModelField {...fieldProps} />)}
-        {field(<CustomGptReasoningField {...fieldProps} />)}
+        <CustomGptModelField {...fieldProps} />
+        <CustomGptReasoningField {...fieldProps} />
       </SettingsGroup>
 
       <SettingsGroup title={t("settings_gpt_section_tools")} variant="fields">
-        {field(<CustomGptToolsField {...fieldProps} />)}
-        {field(<CustomGptKnowledgeField {...fieldProps} />)}
+        <CustomGptToolsField {...fieldProps} />
+        <CustomGptKnowledgeField {...fieldProps} />
       </SettingsGroup>
 
       <SettingsGroup title={t("settings_gpt_section_share")} variant="fields">
@@ -173,8 +159,8 @@ function GptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
             />
           }
         />
-        {field(<CustomGptSharePurposeField {...fieldProps} />)}
-        {field(<CustomGptShareTitleField {...fieldProps} />)}
+        <CustomGptSharePurposeField {...fieldProps} />
+        <CustomGptShareTitleField {...fieldProps} />
       </SettingsGroup>
 
       <CustomGptShareDialog

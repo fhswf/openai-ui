@@ -551,6 +551,27 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           settings_gpt_meta_knowledge_other: "{{count}} document collections",
           settings_gpt_meta_knowledge_only: "knowledge only",
           settings_gpt_meta_bot_starts: "bot starts",
+          settings_gpt_mobile_hint: "Open a GPT to reorder, share, export or delete it.",
+          settings_gpt_new: "New GPT",
+          settings_gpt_import_file: "Import GPT from file",
+          settings_gpt_section_general: "General",
+          settings_gpt_favorite_desc: "Shown at the top of the app list",
+          settings_gpt_bot_starts_short: "Replies as soon as a new chat opens",
+          settings_gpt_instructions_footer:
+            "The system prompt sets role, tone and tasks and applies to every chat with this GPT.",
+          settings_gpt_model_footer:
+            "“Default” uses the setting from the chat. Applies only to chats with this GPT.",
+          settings_gpt_tools_footer:
+            "With its own collections, the GPT searches only the documents checked there, not the ones active in the chat.",
+          settings_gpt_default_share_short: "Preselected when sharing",
+          settings_gpt_share_footer:
+            "Applies when you share a web page or document from another app with this app.",
+          settings_gpt_export_file: "Export as file",
+          settings_gpt_move_up_long: "Move up",
+          settings_gpt_move_down_long: "Move down",
+          settings_gpt_share_link_footer:
+            "A shared link is valid for 1, 7 or 30 days. Whoever opens it sees a preview and can add the GPT.",
+          settings_gpt_delete_long: "Delete GPT …",
           settings_reset_confirm:
             "Really reset everything? All chats, settings, the API key and your custom GPTs will be deleted. This cannot be undone.",
           chat_attachments: "Files in this chat",
@@ -1323,6 +1344,28 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           settings_gpt_meta_knowledge_other: "{{count}} Dokumentsammlungen",
           settings_gpt_meta_knowledge_only: "nur aus dem Wissen",
           settings_gpt_meta_bot_starts: "Bot beginnt",
+          settings_gpt_mobile_hint:
+            "Zum Sortieren, Teilen, Exportieren oder Löschen ein GPT öffnen.",
+          settings_gpt_new: "Neues GPT anlegen",
+          settings_gpt_import_file: "GPT aus Datei importieren",
+          settings_gpt_section_general: "Allgemein",
+          settings_gpt_favorite_desc: "Steht oben in der App-Liste",
+          settings_gpt_bot_starts_short: "Antwortet direkt beim Öffnen eines neuen Chats",
+          settings_gpt_instructions_footer:
+            "Der System-Prompt legt Rolle, Tonfall und Aufgaben fest und gilt in jedem Chat mit diesem GPT.",
+          settings_gpt_model_footer:
+            "„Standard“ übernimmt die Einstellung aus dem Chat. Gilt nur in Chats mit diesem GPT.",
+          settings_gpt_tools_footer:
+            "Mit eigenen Sammlungen durchsucht das GPT nur die dort angehakten Dokumente, nicht die im Chat aktivierten.",
+          settings_gpt_default_share_short: "Wird beim Teilen vorausgewählt",
+          settings_gpt_share_footer:
+            "Gilt, wenn du eine Webseite oder ein Dokument aus einer anderen App mit dieser App teilst.",
+          settings_gpt_export_file: "Als Datei exportieren",
+          settings_gpt_move_up_long: "Nach oben verschieben",
+          settings_gpt_move_down_long: "Nach unten verschieben",
+          settings_gpt_share_link_footer:
+            "Ein geteilter Link ist 1, 7 oder 30 Tage gültig. Wer ihn öffnet, sieht eine Vorschau und kann das GPT übernehmen.",
+          settings_gpt_delete_long: "GPT löschen …",
           settings_reset_confirm:
             "Wirklich alles zurücksetzen? Alle Chats, Einstellungen, der API-Key und eigene GPTs werden gelöscht. Das lässt sich nicht rückgängig machen.",
           chat_attachments: "Dateien in diesem Chat",
