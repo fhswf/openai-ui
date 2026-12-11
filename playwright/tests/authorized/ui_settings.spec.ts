@@ -283,7 +283,12 @@ test.describe("Config Menu", () => {
   });
 
   test("Set organisation id input", async ({ page }) => {
-    await page.getByTestId("settings-connection-advanced").click();
+    // Already open when an organisation id or custom vector store URL is saved;
+    // a blind click would collapse it again.
+    const advanced = page.getByTestId("settings-connection-advanced");
+    if ((await advanced.getAttribute("aria-expanded")) !== "true") {
+      await advanced.click();
+    }
     const input = page.getByTestId("APIOrganisationIDInput");
     await input.clear();
     await expect(input).toHaveValue("");
