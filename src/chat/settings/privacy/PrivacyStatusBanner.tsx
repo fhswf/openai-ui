@@ -9,12 +9,18 @@ import {
   LuLockOpen,
   LuShieldOff,
 } from "react-icons/lu";
-import { useSettingsNavigation } from "../SettingsNavigationContext";
+import type { TFunction } from "i18next";
+import {
+  useSettingsNavigation,
+  type SettingsNavigation,
+} from "../SettingsNavigationContext";
 import {
   privacyStateOf,
   type PrivacyAction,
+  type PrivacyState,
   type PrivacyStatus,
 } from "./privacyState";
+import type { ZkVault } from "./useZkVault";
 import { useZkVaultContext } from "./ZkVaultContext";
 
 interface StatusLook {
@@ -35,58 +41,14 @@ const STATUS_LOOKS = new Map<PrivacyStatus, StatusLook>([
 /** Oben auf der Datenschutz-Seite: Zustand des Speichers und die passende Aktion. */
 export function PrivacyStatusBanner() {
   const { t } = useTranslation();
-  const { layout, push } = useSettingsNavigation();
-  const mobile = layout === "mobile";
-  const vault = useZkVaultContext();
-  const { busy, loadingAccountKey, toggleStorage, unlock } = vault;
-
-  const { status, action, canDisable, activeCredential } =
-    privacyStateOf(vault);
+  const mobile = useSettingsNavigation().layout === "mobile";
+  const state = privacyStateOf(useZkVaultContext());
+  const { status, action, canDisable } = state;
   const { palette, icon: Icon } = STATUS_LOOKS.get(status) ?? UNAVAILABLE_LOOK;
-
-  const description =
-    status === "unlocked" && activeCredential
-      ? t("settings_privacy_unlocked_with", { name: activeCredential.name })
-      : status === "locked" && action?.kind === "setUp"
-        ? t("settings_privacy_status_setup_desc")
-        : t(`settings_privacy_status_${status}_desc`);
-
-  const runAction = (action: PrivacyAction) => {
-    switch (action.kind) {
-      case "enable":
-      case "setUp":
-      case "connect":
-        // toggleStorage entscheidet selbst: anlegen, entsperren oder verbinden.
-        toggleStorage(true);
-        break;
-      case "unlock":
-        void unlock(action.credential.credentialId);
-        break;
-      case "choosePasskey":
-        push({ kind: "passkeys" });
-        break;
-    }
-  };
-
-  const actionLabel = (action: PrivacyAction) => {
-    switch (action.kind) {
-      case "enable":
-        return t("settings_privacy_enable");
-      case "setUp":
-        return t("settings_privacy_set_up");
-      case "connect":
-        return t("settings_privacy_unlock");
-      case "unlock":
-        return t("zk_storage_unlock_with", { name: action.credential.name });
-      case "choosePasskey":
-        return t("settings_privacy_choose_passkey");
-    }
-  };
 
   // Auf dem Desktop steht die Passkey-Liste direkt darunter – dort wird gewählt.
   const visibleAction =
     action?.kind === "choosePasskey" && !mobile ? null : action;
-  const disabled = busy || loadingAccountKey;
 
   return (
     <Flex
@@ -116,40 +78,112 @@ export function PrivacyStatusBanner() {
         <Text fontSize={mobile ? "md" : "sm"} fontWeight="semibold">
           {t(`settings_privacy_status_${status}`)}
         </Text>
-        <Text fontSize="sm">{description}</Text>
+        <Text fontSize="sm">{describeStatus(state, t)}</Text>
       </Box>
       {(visibleAction !== null || canDisable) && (
-        <HStack gap="2" flexShrink={0} ms={mobile ? "8" : "0"}>
-          {visibleAction && (
-            <Button
-              size="sm"
-              colorPalette="blue"
-              disabled={disabled}
-              loading={busy}
-              onClick={() => {
-                runAction(visibleAction);
-              }}
-              data-testid="settings-privacy-action"
-            >
-              {actionLabel(visibleAction)}
-            </Button>
-          )}
-          {canDisable && (
-            <Button
-              size="sm"
-              variant="outline"
-              bg="bg.panel"
-              disabled={disabled}
-              onClick={() => {
-                toggleStorage(false);
-              }}
-              data-testid="settings-privacy-disable"
-            >
-              {t("settings_privacy_disable")}
-            </Button>
-          )}
-        </HStack>
+        <PrivacyStatusActions action={visibleAction} canDisable={canDisable} />
       )}
     </Flex>
   );
+}
+
+/** Knöpfe rechts im Banner: Hauptaktion und „Ausschalten“. */
+function PrivacyStatusActions({
+  action,
+  canDisable,
+}: {
+  action: PrivacyAction | null;
+  canDisable: boolean;
+}) {
+  const { t } = useTranslation();
+  const navigation = useSettingsNavigation();
+  const vault = useZkVaultContext();
+  const { busy, loadingAccountKey, toggleStorage } = vault;
+  const disabled = busy || loadingAccountKey;
+
+  return (
+    <HStack
+      gap="2"
+      flexShrink={0}
+      ms={navigation.layout === "mobile" ? "8" : "0"}
+    >
+      {action && (
+        <Button
+          size="sm"
+          colorPalette="blue"
+          disabled={disabled}
+          loading={busy}
+          onClick={() => {
+            runPrivacyAction(action, vault, navigation);
+          }}
+          data-testid="settings-privacy-action"
+        >
+          {actionLabel(action, t)}
+        </Button>
+      )}
+      {canDisable && (
+        <Button
+          size="sm"
+          variant="outline"
+          bg="bg.panel"
+          disabled={disabled}
+          onClick={() => {
+            toggleStorage(false);
+          }}
+          data-testid="settings-privacy-disable"
+        >
+          {t("settings_privacy_disable")}
+        </Button>
+      )}
+    </HStack>
+  );
+}
+
+function describeStatus(
+  { status, action, activeCredential }: PrivacyState,
+  t: TFunction,
+): string {
+  if (status === "unlocked" && activeCredential) {
+    return t("settings_privacy_unlocked_with", { name: activeCredential.name });
+  }
+  if (status === "locked" && action?.kind === "setUp") {
+    return t("settings_privacy_status_setup_desc");
+  }
+  return t(`settings_privacy_status_${status}_desc`);
+}
+
+function actionLabel(action: PrivacyAction, t: TFunction): string {
+  switch (action.kind) {
+    case "enable":
+      return t("settings_privacy_enable");
+    case "setUp":
+      return t("settings_privacy_set_up");
+    case "connect":
+      return t("settings_privacy_unlock");
+    case "unlock":
+      return t("zk_storage_unlock_with", { name: action.credential.name });
+    case "choosePasskey":
+      return t("settings_privacy_choose_passkey");
+  }
+}
+
+function runPrivacyAction(
+  action: PrivacyAction,
+  { toggleStorage, unlock }: ZkVault,
+  { push }: SettingsNavigation,
+) {
+  switch (action.kind) {
+    case "enable":
+    case "setUp":
+    case "connect":
+      // toggleStorage entscheidet selbst: anlegen, entsperren oder verbinden.
+      toggleStorage(true);
+      break;
+    case "unlock":
+      void unlock(action.credential.credentialId);
+      break;
+    case "choosePasskey":
+      push({ kind: "passkeys" });
+      break;
+  }
 }

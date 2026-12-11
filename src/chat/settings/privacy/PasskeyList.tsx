@@ -1,5 +1,13 @@
 import React from "react";
-import { Badge, Box, Button, Flex, HStack, Input, Text } from "@chakra-ui/react";
+import {
+  Badge,
+  Box,
+  Button,
+  Flex,
+  HStack,
+  Input,
+  Text,
+} from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
 import { LuPlus } from "react-icons/lu";
 import type { VaultCredential } from "../../service/chatVault";
@@ -13,16 +21,7 @@ export function PasskeyList() {
   const { t } = useTranslation();
   const mobile = useSettingsNavigation().layout === "mobile";
   const vault = useZkVaultContext();
-  const {
-    busy,
-    loadingAccountKey,
-    keyStatus,
-    vaultKey,
-    credentials,
-    openRegistration,
-    openVaultLinkDestination,
-    openVaultLinkSource,
-  } = vault;
+  const { vaultKey, credentials } = vault;
 
   if (!vaultKey) return null;
 
@@ -35,10 +34,54 @@ export function PasskeyList() {
 
   const lastCredentialLocked =
     credentials.length === 1 && !credentials[0]?.canDelete;
+
+  return (
+    <>
+      {credentials.length === 0 ? (
+        <Text fontSize="sm" color="fg.muted" mx={mobile ? "1" : "0"} mb="3">
+          {t(
+            bannerConnects
+              ? "settings_privacy_no_passkey_short"
+              : "settings_privacy_no_passkey",
+          )}
+        </Text>
+      ) : (
+        <SettingsGroup
+          title={mobile ? undefined : t("settings_privacy_passkeys")}
+          variant="card"
+          footer={
+            lastCredentialLocked
+              ? t("zk_storage_last_credential_help")
+              : undefined
+          }
+        >
+          {credentials.map((credential) => (
+            <PasskeyRow key={credential.credentialId} credential={credential} />
+          ))}
+        </SettingsGroup>
+      )}
+      <PasskeyListActions bannerConnects={bannerConnects} />
+    </>
+  );
+}
+
+/** Knöpfe unter der Liste: Website verbinden, Passkey hinzufügen, freigeben. */
+function PasskeyListActions({ bannerConnects }: { bannerConnects: boolean }) {
+  const { t } = useTranslation();
+  const mobile = useSettingsNavigation().layout === "mobile";
+  const {
+    busy,
+    loadingAccountKey,
+    keyStatus,
+    credentials,
+    openRegistration,
+    openVaultLinkDestination,
+    openVaultLinkSource,
+  } = useZkVaultContext();
   const canAdd = keyStatus === "unlocked" && credentials.length > 0;
 
-  const actions = (
-    <>
+  return (
+    <HStack gap="2" wrap="wrap" mx={mobile ? "1" : "0"} mb="2">
       {credentials.length === 0 && !bannerConnects && (
         <Button
           size="sm"
@@ -72,97 +115,18 @@ export function PasskeyList() {
       >
         {t("settings_privacy_link_site")}
       </Button>
-    </>
-  );
-
-  return (
-    <>
-      {credentials.length === 0 ? (
-        <Text fontSize="sm" color="fg.muted" mx={mobile ? "1" : "0"} mb="3">
-          {t(
-            bannerConnects
-              ? "settings_privacy_no_passkey_short"
-              : "settings_privacy_no_passkey",
-          )}
-        </Text>
-      ) : (
-        <SettingsGroup
-          title={mobile ? undefined : t("settings_privacy_passkeys")}
-          variant="card"
-          footer={
-            lastCredentialLocked ? t("zk_storage_last_credential_help") : undefined
-          }
-        >
-          {credentials.map((credential) => (
-            <PasskeyRow key={credential.credentialId} credential={credential} />
-          ))}
-        </SettingsGroup>
-      )}
-      <HStack gap="2" wrap="wrap" mx={mobile ? "1" : "0"} mb="2">
-        {actions}
-      </HStack>
-    </>
+    </HStack>
   );
 }
 
 function PasskeyRow({ credential }: { credential: VaultCredential }) {
   const { t } = useTranslation();
   const mobile = useSettingsNavigation().layout === "mobile";
-  const {
-    busy,
-    enabled,
-    keyStatus,
-    credentials,
-    activeCredentialId,
-    unlock,
-    editingCredentialId,
-    setEditingCredentialId,
-    editingCredentialName,
-    setEditingCredentialName,
-    renameCredential,
-    deleteCredential,
-  } = useZkVaultContext();
-
+  const { activeCredentialId, editingCredentialId } = useZkVaultContext();
   const isActive = credential.credentialId === activeCredentialId;
-  const isUnlockedHere = isActive && keyStatus === "unlocked";
-  const canDelete = credential.canDelete ?? credentials.length > 1;
 
   if (editingCredentialId === credential.credentialId) {
-    return (
-      <Flex direction="column" gap="2" px="4" py="3">
-        <Input
-          size="sm"
-          maxLength={80}
-          autoFocus
-          value={editingCredentialName}
-          onChange={(event) => {
-            setEditingCredentialName(event.target.value);
-          }}
-          aria-label={t("zk_storage_passkey_name_label")}
-        />
-        <HStack gap="2">
-          <Button
-            size="sm"
-            colorPalette="blue"
-            disabled={busy || !editingCredentialName.trim()}
-            loading={busy}
-            onClick={() => void renameCredential(credential)}
-          >
-            {t("zk_storage_save_name")}
-          </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            disabled={busy}
-            onClick={() => {
-              setEditingCredentialId(null);
-            }}
-          >
-            {t("zk_storage_cancel")}
-          </Button>
-        </HStack>
-      </Flex>
-    );
+    return <PasskeyRenameForm credential={credential} />;
   }
 
   return (
@@ -201,39 +165,112 @@ function PasskeyRow({ credential }: { credential: VaultCredential }) {
           </Text>
         )}
       </Box>
-      <HStack gap="1" flexShrink={0} ms={mobile ? "-2.5" : "0"}>
-        {enabled && !isUnlockedHere && (
-          <Button
-            size="sm"
-            variant="ghost"
-            colorPalette="blue"
-            color="colorPalette.fg"
-            disabled={busy}
-            onClick={() => void unlock(credential.credentialId)}
-          >
-            {t("settings_privacy_unlock")}
-          </Button>
-        )}
+      <PasskeyRowButtons credential={credential} />
+    </Flex>
+  );
+}
+
+/** Entsperren, Umbenennen und Löschen eines Passkeys. */
+function PasskeyRowButtons({ credential }: { credential: VaultCredential }) {
+  const { t } = useTranslation();
+  const mobile = useSettingsNavigation().layout === "mobile";
+  const {
+    busy,
+    enabled,
+    keyStatus,
+    credentials,
+    activeCredentialId,
+    unlock,
+    setEditingCredentialId,
+    setEditingCredentialName,
+    deleteCredential,
+  } = useZkVaultContext();
+
+  const isUnlockedHere =
+    credential.credentialId === activeCredentialId && keyStatus === "unlocked";
+  const canDelete = credential.canDelete ?? credentials.length > 1;
+
+  return (
+    <HStack gap="1" flexShrink={0} ms={mobile ? "-2.5" : "0"}>
+      {enabled && !isUnlockedHere && (
         <Button
           size="sm"
           variant="ghost"
+          colorPalette="blue"
+          color="colorPalette.fg"
           disabled={busy}
-          onClick={() => {
-            setEditingCredentialName(credential.name);
-            setEditingCredentialId(credential.credentialId);
-          }}
+          onClick={() => void unlock(credential.credentialId)}
         >
-          {t("zk_storage_rename_passkey")}
+          {t("settings_privacy_unlock")}
+        </Button>
+      )}
+      <Button
+        size="sm"
+        variant="ghost"
+        disabled={busy}
+        onClick={() => {
+          setEditingCredentialName(credential.name);
+          setEditingCredentialId(credential.credentialId);
+        }}
+      >
+        {t("zk_storage_rename_passkey")}
+      </Button>
+      <Button
+        size="sm"
+        variant="ghost"
+        colorPalette="red"
+        color="fg.error"
+        disabled={busy || !canDelete}
+        onClick={() => void deleteCredential(credential)}
+      >
+        {t("zk_storage_delete_passkey")}
+      </Button>
+    </HStack>
+  );
+}
+
+/** Eingabefeld statt Zeile, solange ein Passkey umbenannt wird. */
+function PasskeyRenameForm({ credential }: { credential: VaultCredential }) {
+  const { t } = useTranslation();
+  const {
+    busy,
+    editingCredentialName,
+    setEditingCredentialName,
+    setEditingCredentialId,
+    renameCredential,
+  } = useZkVaultContext();
+
+  return (
+    <Flex direction="column" gap="2" px="4" py="3">
+      <Input
+        size="sm"
+        maxLength={80}
+        autoFocus
+        value={editingCredentialName}
+        onChange={(event) => {
+          setEditingCredentialName(event.target.value);
+        }}
+        aria-label={t("zk_storage_passkey_name_label")}
+      />
+      <HStack gap="2">
+        <Button
+          size="sm"
+          colorPalette="blue"
+          disabled={busy || !editingCredentialName.trim()}
+          loading={busy}
+          onClick={() => void renameCredential(credential)}
+        >
+          {t("zk_storage_save_name")}
         </Button>
         <Button
           size="sm"
-          variant="ghost"
-          colorPalette="red"
-          color="fg.error"
-          disabled={busy || !canDelete}
-          onClick={() => void deleteCredential(credential)}
+          variant="outline"
+          disabled={busy}
+          onClick={() => {
+            setEditingCredentialId(null);
+          }}
         >
-          {t("zk_storage_delete_passkey")}
+          {t("zk_storage_cancel")}
         </Button>
       </HStack>
     </Flex>
