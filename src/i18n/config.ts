@@ -844,7 +844,7 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
             "Give each GPT a name, icon and system prompt. Optionally choose its own model, tools and document collections – it can even answer only from its documents. In a chat with the GPT, the model selector, tool menu and documents menu show and change the GPT's settings.",
           tour_custom_gpt_step3_title: "Organize and share",
           tour_custom_gpt_step3_body:
-            "Use “Edit” to change a GPT and to mark it as a favorite or as the default for sharing. The ⋯ menu lets you share, export, duplicate or reorder it.",
+            "Open a GPT to edit it and mark it as a favorite or as the default for sharing. There you can share, export, duplicate or reorder it – on desktop also via the ⋯ menu.",
           tour_custom_gpt_step4_title: "Add or import GPTs",
           tour_custom_gpt_step4_body:
             "Create a new GPT or import one from a file that someone exported for you.",
@@ -877,7 +877,7 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
             "Learn how to sync chats and settings across devices using a passkey.",
           tour_encrypted_storage_step1_title: "Open settings",
           tour_encrypted_storage_step1_body:
-            "Encrypted cross-device storage is configured in the general settings.",
+            "Encrypted cross-device storage is set up in the settings under “Privacy & storage”.",
           tour_encrypted_storage_step2_title: "Encrypted storage setting",
           tour_encrypted_storage_step2_body:
             "This optional feature encrypts chats in the browser before syncing. A passkey with WebAuthn PRF support is required; this guide does not enable it.",
@@ -1864,7 +1864,7 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "Gib jedem GPT einen Namen, ein Icon und einen System-Prompt. Optional legst du ein eigenes Modell, eigene Tools und Dokumentsammlungen fest – auf Wunsch antwortet es nur aus seinen Dokumenten. Im Chat mit dem GPT zeigen und ändern Modellauswahl, Tools- und Dokumente-Menü die Einstellungen des GPTs.",
           tour_custom_gpt_step3_title: "Ordnen und teilen",
           tour_custom_gpt_step3_body:
-            "Über „Bearbeiten“ änderst du ein GPT und markierst es als Favorit oder als Standard zum Teilen. Im Menü ⋯ teilst, exportierst, duplizierst oder verschiebst du es.",
+            "Öffne ein GPT, um es zu bearbeiten und als Favorit oder Standard zum Teilen zu markieren. Dort teilst, exportierst, duplizierst oder verschiebst du es – am Desktop auch direkt über das Menü ⋯.",
           tour_custom_gpt_step4_title: "GPTs hinzufügen oder importieren",
           tour_custom_gpt_step4_body:
             "Lege ein neues GPT an oder importiere eins aus einer Datei, die jemand für dich exportiert hat.",
@@ -1897,7 +1897,7 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "So synchronisierst du Chats und Einstellungen per Passkey zwischen Geräten.",
           tour_encrypted_storage_step1_title: "Einstellungen öffnen",
           tour_encrypted_storage_step1_body:
-            "Die verschlüsselte Speicherung auf mehreren Geräten wird in den allgemeinen Einstellungen eingerichtet.",
+            "Die verschlüsselte Speicherung auf mehreren Geräten richtest du in den Einstellungen unter „Datenschutz & Speicher“ ein.",
           tour_encrypted_storage_step2_title: "Einstellung für verschlüsselte Speicherung",
           tour_encrypted_storage_step2_body:
             "Diese optionale Funktion verschlüsselt Chats im Browser, bevor sie synchronisiert werden. Erforderlich ist ein Passkey mit WebAuthn-PRF-Unterstützung. Diese Anleitung aktiviert die Funktion nicht.",
