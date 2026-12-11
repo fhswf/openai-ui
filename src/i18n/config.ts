@@ -51,18 +51,9 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           system_welcome:
             "Hello, I'm K!mpuls, your university chatbot. How can I help you?",
           new_conversation: "This is a New Conversation",
-          top_p_help:
-            "Top_p is a parameter that controls the randomness in the model's output by limiting the token pool, specifying that only those tokens with a cumulative probability that adds up to the top_p value can be considered for selection.",
-          temperature_help:
-            "Temperature is a parameter that controls the randomness in the model's output by scaling the logits before applying softmax.",
-          theme_help: "Select a color scheme for the user interface.",
           theme_switch_to_dark: "Switch to dark color scheme",
           theme_switch_to_light: "Switch to light color scheme",
           theme_toggle: "Toggle color scheme",
-          language_help: "Select a language for the user interface.",
-          zk_storage_label: "Encrypted cross-device storage",
-          zk_storage_help:
-            "Your chat history and settings, including API credentials, are encrypted in this browser before they sync. Referenced files download only when opened or needed for a request. A passkey with WebAuthn PRF support is required.",
           zk_storage_enabled: "Encrypted chat storage enabled",
           zk_storage_enabled_help:
             "Your chats, settings, and referenced files will now sync in encrypted form. The server cannot read their contents.",
@@ -71,12 +62,6 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
             "This site's local key cache was cleared. The shared vault and passkeys remain available, including on other sites.",
           zk_storage_disable_confirm:
             "Turn off encrypted chat storage on this site? This clears this site's local key cache and setting. The shared vault and passkeys remain available.",
-          zk_storage_checking: "Checking this device's recovery key…",
-          zk_storage_unlocked: "This device can open your encrypted chats and settings.",
-          zk_storage_choose_other_passkey_help:
-            "You are still signed in to the same account. Choose a passkey below to unlock your synced chats and settings.",
-          zk_storage_locked_help:
-            "Choose a registered passkey or device to unlock chats and settings stored on your account.",
           zk_storage_locked:
             "Unlock with your passkey to access your encrypted chats and settings on this device.",
           zk_storage_sync_prompt_title: "Encrypted chats and settings are available",
@@ -87,9 +72,6 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           zk_storage_choose_passkey: "Choose a passkey or device to unlock your chats and settings:",
           zk_storage_unlock_with: "Unlock with {{name}}",
           zk_storage_discoverable_passkey: "Any passkey available on this device",
-          zk_master_key_backup_title: "Master key backup",
-          zk_master_key_backup_help:
-            "Create an encrypted backup of the private key that opens your synced chats and settings. Exporting requires a fresh passkey confirmation.",
           zk_master_key_backup_export: "Export backup",
           zk_master_key_backup_import: "Restore backup",
           zk_master_key_backup_export_title: "Export encrypted master key",
@@ -121,11 +103,9 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
             "It was removed from this account. If you also want to remove it from your device or password manager, delete it there separately.",
           zk_storage_last_credential_help:
             "This is the last passkey for the shared vault, so it cannot be removed here.",
-          zk_storage_your_passkeys: "Your passkeys",
           zk_storage_active_passkey: "Currently unlocked with this passkey",
           zk_storage_default_passkey_name: "Passkey",
           zk_storage_passkey_created: "Added {{date}}",
-          zk_storage_add_passkey: "Add a passkey or device",
           zk_storage_add_passkey_title: "Add a passkey or device",
           zk_storage_register_passkey_title: "Name your passkey or device",
           zk_storage_passkey_name_label: "Name",
@@ -145,7 +125,6 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           zk_storage_no_passkey_for_site:
             "The shared chat vault exists, but this site does not have a passkey yet. Open encrypted chat storage settings and choose “Create a passkey for this site” to link it.",
           zk_storage_link_vault: "Create a passkey for this site",
-          zk_storage_link_another_site: "Link this vault to another site",
           zk_storage_link_target_title: "Create a passkey for this site",
           zk_storage_link_target_help:
             "Copy this one-time request to a site where you already have a vault passkey. There, open encrypted chat settings, choose “Link this vault to another site,” paste the request, and copy the response back here. The backend never receives the codes or the private key. Keep this dialog open until linking is complete.",
@@ -188,15 +167,8 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           zk_storage_unlock: "Unlock this device",
           zk_storage_unlocking: "Unlocking…",
           zk_storage_error: "Encrypted chat storage could not be changed",
-          zk_lazy_history_label: "Load chat history on demand",
-          zk_lazy_history_help:
-            "Keep only the chat list in this browser and download a transcript from the encrypted vault when you open or search it. This avoids hitting the browser storage limit.",
           zk_storage_search_loading:
             "Loading the complete history from the encrypted vault…",
-          zk_storage_email_discovery_label:
-            "Let users find me by my verified email",
-          zk_storage_email_discovery_help:
-            "Your verified email is disclosed to signed-in users in your email domain. Only accounts that enable this setting can be found.",
           zk_storage_email_discovery_enabled: "Email discovery enabled",
           zk_storage_email_discovery_disabled: "Email discovery disabled",
           share_chat: "Share chat",
@@ -262,8 +234,6 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           zk_group_member_removed: "Member removed; group key rotated",
           zk_group_pending_event_error: "Group update could not be delivered",
           unknown_error: "An unexpected error occurred.",
-          send_help: "Select a button for sending messages.",
-          fontsize_help: "Select the font size of the user interface.",
           openai_model_help: "Select a model for AI support.",
           newer_model_available: "A newer model is available.",
           reasoning_effort: "Reasoning",
@@ -276,11 +246,7 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           reasoning_effort_xhigh: "Extra high",
           reasoning_effort_max: "Maximum",
 
-          custom_endpoint_desc:
-            "If you don't want to use our proxy server, you can configure a different endpoint, e.g. api.openai.com",
           custom_gpts: "Custom GPTs",
-          custom_gpts_help:
-            "Create personal assistants with their own system prompts. They are stored in this browser and can be selected when sharing content with K!mpuls.",
           custom_gpt_name: "Name",
           custom_gpt_default_name: "New custom GPT",
           custom_gpt_share_purpose: "Purpose for shared content",
@@ -329,7 +295,6 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           custom_gpt_knowledge_access_denied:
             "No access to the document collections. Check your login or AI-Hub budget. Your selection is kept.",
           custom_gpt_add: "Add custom GPT",
-          custom_gpt_delete: "Delete",
           custom_gpt_duplicate: "Duplicate",
           custom_gpt_export: "Export",
           custom_gpt_import: "Import GPT",
@@ -581,7 +546,6 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           settings_gpt_delete_long: "Delete GPT …",
           settings_reset_confirm:
             "Really reset everything? All chats, settings, the API key and your custom GPTs will be deleted. This cannot be undone.",
-          chat_attachments: "Files in this chat",
           chat_attachments_help:
             "Open or download referenced files. With encrypted storage enabled, files download only when needed and stay encrypted on the server.",
           view_attachment: "View file",
@@ -677,8 +641,6 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           vector_store_file_processing_failed: "Processing of {{name}} failed",
           vector_store_file_delete_error: "Could not delete file",
           vector_store_base_url: "Document collections API URL",
-          vector_store_base_url_help:
-            "Endpoint of the vector store service (litellm-pgvector) that stores your document collections and files.",
           vector_store_chunking_title: "Splitting of new files",
           vector_store_chunking_granularity: "Granularity",
           vector_store_chunking_granularity_help:
@@ -1046,15 +1008,7 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           "New Conversation": "Neues Gespräch",
           "Start a new conversation to begin storing them locally.":
             "Beginnen Sie ein neues Gespräch. Die Nachrichten werden lokal gespeichert.",
-          theme_help:
-            "Wählen Sie ein Farbschema für die Benutzeroberfläche aus.",
-          language_help:
-            "Wählen Sie eine Sprache für die Benutzeroberfläche aus.",
-          send_help:
-            "Wählen Sie eine Taste für das Senden von Nachrichten aus.",
           fontsize: "Schriftgröße",
-          fontsize_help:
-            "Wählen Sie die Schriftgröße der Benutzeroberfläche aus.",
           openai_model_help:
             "Wählen Sie ein Modell für die KI-Unterstützung aus.",
           newer_model_available: "Ein neueres Modell ist verfügbar.",
@@ -1068,11 +1022,7 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           reasoning_effort_xhigh: "Extra hoch",
           reasoning_effort_max: "Maximum",
 
-          custom_endpoint_desc:
-            "Wenn Sie unseren Proxy-Server nicht verwenden möchten, können Sie einen anderen Endpunkt konfigurieren, z.B. api.openai.com",
           custom_gpts: "Benutzerdefinierte GPTs",
-          custom_gpts_help:
-            "Erstelle persönliche Assistenten mit eigenen System-Prompts. Sie werden in diesem Browser gespeichert und können beim Teilen von Inhalten mit K!mpuls ausgewählt werden.",
           custom_gpt_name: "Name",
           custom_gpt_default_name: "Neues benutzerdefiniertes GPT",
           custom_gpt_share_purpose: "Zweck für geteilte Inhalte",
@@ -1122,7 +1072,6 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           custom_gpt_knowledge_access_denied:
             "Kein Zugriff auf die Dokumentsammlungen. Prüfe deine Anmeldung bzw. das AI-Hub-Budget. Deine Auswahl bleibt gespeichert.",
           custom_gpt_add: "GPT hinzufügen",
-          custom_gpt_delete: "Löschen",
           custom_gpt_duplicate: "Duplizieren",
           custom_gpt_export: "Exportieren",
           custom_gpt_import: "GPT importieren",
@@ -1382,7 +1331,6 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           settings_gpt_delete_long: "GPT löschen …",
           settings_reset_confirm:
             "Wirklich alles zurücksetzen? Alle Chats, Einstellungen, der API-Key und eigene GPTs werden gelöscht. Das lässt sich nicht rückgängig machen.",
-          chat_attachments: "Dateien in diesem Chat",
           chat_attachments_help:
             "Dateien öffnen oder herunterladen. Bei aktivierter verschlüsselter Speicherung werden sie erst bei Bedarf geladen und bleiben auf dem Server verschlüsselt.",
           view_attachment: "Datei anzeigen",
@@ -1428,9 +1376,6 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           help_gravatar:
             "Falls Sie bei Gravatar registriert sind, aktivieren Sie diese Option, um Ihr Profilbild anzuzeigen. Gravatar ist ein Dienst, der Ihr Profilbild anhand Ihrer E-Mail-Adresse erkennt. <strong>Achtung</strong>: Ihre IP-Adresse wird an Gravatar übertragen.",
           gravatar: "Gravatar",
-          zk_storage_label: "Verschlüsselter geräteübergreifender Speicher",
-          zk_storage_help:
-            "Ihr Chat-Verlauf und Ihre Einstellungen einschließlich API-Zugangsdaten werden in diesem Browser verschlüsselt, bevor sie synchronisiert werden. Referenzierte Dateien werden erst beim Anzeigen oder für eine Anfrage geladen. Erforderlich ist ein Passkey mit WebAuthn-PRF-Unterstützung.",
           zk_storage_enabled: "Verschlüsselte Chatspeicherung aktiviert",
           zk_storage_enabled_help:
             "Ihre Chats, Einstellungen und referenzierten Dateien werden jetzt verschlüsselt synchronisiert. Der Server kann ihre Inhalte nicht lesen.",
@@ -1439,12 +1384,6 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "Der lokale Schlüssel-Cache dieser Website wurde gelöscht. Der gemeinsame Speicher und die Passkeys bleiben verfügbar, auch auf anderen Websites.",
           zk_storage_disable_confirm:
             "Verschlüsselte Chatspeicherung auf dieser Website ausschalten? Der lokale Schlüssel-Cache und die Einstellung dieser Website werden gelöscht. Der gemeinsame Speicher und die Passkeys bleiben verfügbar.",
-          zk_storage_checking: "Wiederherstellungsschlüssel auf diesem Gerät wird geprüft …",
-          zk_storage_unlocked: "Dieses Gerät kann Ihre verschlüsselten Chats und Einstellungen öffnen.",
-          zk_storage_choose_other_passkey_help:
-            "Sie sind weiterhin bei demselben Konto angemeldet. Wählen Sie unten einen Passkey, um Ihre synchronisierten Chats und Einstellungen zu entsperren.",
-          zk_storage_locked_help:
-            "Wählen Sie einen registrierten Passkey oder ein Gerät, um die Chats und Einstellungen Ihres Kontos zu entsperren.",
           zk_storage_locked:
             "Entsperren Sie Ihre verschlüsselten Chats und Einstellungen auf diesem Gerät mit Ihrem Passkey.",
           zk_storage_sync_prompt_title: "Verschlüsselte Chats und Einstellungen sind verfügbar",
@@ -1455,9 +1394,6 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           zk_storage_choose_passkey: "Wählen Sie einen Passkey oder ein Gerät zum Entsperren Ihrer Chats und Einstellungen:",
           zk_storage_unlock_with: "Mit {{name}} entsperren",
           zk_storage_discoverable_passkey: "Einen verfügbaren Passkey auf diesem Gerät verwenden",
-          zk_master_key_backup_title: "Sicherung des Hauptschlüssels",
-          zk_master_key_backup_help:
-            "Erstellen Sie eine verschlüsselte Sicherung des privaten Schlüssels, der Ihre synchronisierten Chats und Einstellungen öffnet. Für den Export ist eine erneute Bestätigung mit einem Passkey erforderlich.",
           zk_master_key_backup_export: "Sicherung exportieren",
           zk_master_key_backup_import: "Sicherung wiederherstellen",
           zk_master_key_backup_export_title: "Verschlüsselten Hauptschlüssel exportieren",
@@ -1489,12 +1425,10 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "Der Passkey wurde aus diesem Konto entfernt. Wenn Sie ihn auch von Ihrem Gerät oder aus dem Passwort-Manager löschen möchten, entfernen Sie ihn dort separat.",
           zk_storage_last_credential_help:
             "Dies ist der letzte Passkey für den gemeinsamen Speicher und kann hier nicht entfernt werden.",
-          zk_storage_your_passkeys: "Ihre Passkeys",
           zk_storage_active_passkey:
             "Auf diesem Gerät aktuell mit diesem Passkey entsperrt",
           zk_storage_default_passkey_name: "Passkey",
           zk_storage_passkey_created: "Hinzugefügt am {{date}}",
-          zk_storage_add_passkey: "Passkey oder Gerät hinzufügen",
           zk_storage_add_passkey_title: "Passkey oder Gerät hinzufügen",
           zk_storage_register_passkey_title: "Passkey oder Gerät benennen",
           zk_storage_passkey_name_label: "Name",
@@ -1514,7 +1448,6 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           zk_storage_no_passkey_for_site:
             "Der gemeinsame Chatspeicher ist vorhanden, aber für diese Website ist noch kein Passkey registriert. Öffnen Sie die Einstellungen der verschlüsselten Chatspeicherung und wählen Sie „Passkey für diese Website erstellen“, um sie zu verbinden.",
           zk_storage_link_vault: "Passkey für diese Website erstellen",
-          zk_storage_link_another_site: "Diesen Speicher mit einer anderen Website verbinden",
           zk_storage_link_target_title: "Passkey für diese Website erstellen",
           zk_storage_link_target_help:
             "Kopieren Sie diese einmalige Anfrage zu einer Website, auf der bereits ein Passkey für den Chatspeicher existiert. Öffnen Sie dort die Einstellungen der verschlüsselten Chats, wählen Sie „Diesen Speicher mit einer anderen Website verbinden“, fügen Sie die Anfrage ein und kopieren Sie die Antwort hierher zurück. Das Backend erhält weder die Codes noch den privaten Schlüssel. Lassen Sie diesen Dialog geöffnet, bis die Verbindung abgeschlossen ist.",
@@ -1557,15 +1490,8 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           zk_storage_unlock: "Dieses Gerät entsperren",
           zk_storage_unlocking: "Wird entsperrt …",
           zk_storage_error: "Die verschlüsselte Chatspeicherung konnte nicht geändert werden",
-          zk_lazy_history_label: "Chat-Verlauf bei Bedarf laden",
-          zk_lazy_history_help:
-            "In diesem Browser wird nur die Chat-Liste gespeichert. Ein Verlauf wird aus dem verschlüsselten Speicher geladen, sobald Sie ihn öffnen oder darin suchen. So wird das Speicherlimit des Browsers nicht überschritten.",
           zk_storage_search_loading:
             "Der vollständige Verlauf wird aus dem verschlüsselten Speicher geladen …",
-          zk_storage_email_discovery_label:
-            "Mein Konto über meine verifizierte E-Mail-Adresse auffindbar machen",
-          zk_storage_email_discovery_help:
-            "Ihre verifizierte E-Mail-Adresse wird angemeldeten Nutzenden derselben E-Mail-Domain angezeigt. Auffindbar sind nur Konten, die diese Option aktivieren.",
           zk_storage_email_discovery_enabled: "E-Mail-Suche aktiviert",
           zk_storage_email_discovery_disabled: "E-Mail-Suche deaktiviert",
           share_chat: "Chat teilen",
@@ -1642,11 +1568,7 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           max_tokens: "Maximale Tokens",
           max_tokens_help: "Wählen Sie die maximale Anzahl von Tokens aus.",
           top_p: "Top_p",
-          top_p_help:
-            "Top_p ist ein Parameter, der die Zufälligkeit in der Ausgabe des Modells steuert, indem der Token-Pool begrenzt wird und festgelegt wird, dass nur diejenigen Token mit einer kumulativen Wahrscheinlichkeit, die sich auf den top_p-Wert addiert, für die Auswahl in Betracht gezogen werden können.",
           temperature: "Temperatur",
-          temperature_help:
-            "Die Temperatur ist ein Parameter, der die Zufälligkeit in der Ausgabe des Modells steuert, indem die Logits skaliert werden, bevor die Softmax-Funktion angewendet wird. Eine höhere Temperatur führt zu zufälligeren Ausgaben.",
           api_base_url: "API-Basis-URL",
           api_base_url_help:
             "Hier können Sie eine eigene API-Basis-URL eingeben.",
@@ -1705,8 +1627,6 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           vector_store_file_processing_failed: "Verarbeitung von {{name}} fehlgeschlagen",
           vector_store_file_delete_error: "Datei konnte nicht gelöscht werden",
           vector_store_base_url: "API-URL für Dokumentensammlungen",
-          vector_store_base_url_help:
-            "Endpunkt des Vector-Store-Dienstes (litellm-pgvector), in dem Ihre Dokumentensammlungen und Dateien gespeichert werden.",
           vector_store_chunking_title: "Aufteilung neuer Dateien",
           vector_store_chunking_granularity: "Granularität",
           vector_store_chunking_granularity_help:
