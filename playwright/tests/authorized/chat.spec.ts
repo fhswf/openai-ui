@@ -62,6 +62,14 @@ test('Chat Message Send', async ({ page }) => {
     await expect(page.getByTestId('ChatTextArea')).toBeEnabled();
     await expect(page.getByTestId('ChatMessage-1')).toBeVisible();
     await expect(page.getByTestId('ChatMessage-2')).toBeVisible();
+
+    const secondMessage = 'A second message';
+    await page.getByTestId('ChatTextArea').fill(secondMessage);
+    await page.getByTestId('SendMessageBtn').click();
+
+    await expect(page.getByTestId('ChatTextArea')).toHaveValue('');
+    await expect(page.getByTestId('ChatMessage-1')).toContainText('Test');
+    await expect(page.getByTestId('ChatMessage-3')).toContainText(secondMessage);
 });
 
 test('XSS and HTML Injection Sanitization', async ({ page }) => {

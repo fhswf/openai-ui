@@ -103,7 +103,6 @@
     "@vitest/ui": "^5.1.0",
     "axe-core": "~4.8.4",
     "css-loader": "^7.1.5",
-    "cypress": "^14.2.1",
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-prettier": "^5.5.4",
