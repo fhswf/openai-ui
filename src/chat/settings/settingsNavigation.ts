@@ -6,16 +6,6 @@ export type SettingsSection =
   | "attachments"
   | "backup";
 
-/** Reihenfolge in der Sidebar und auf der mobilen Startseite. */
-export const settingsSections: SettingsSection[] = [
-  "general",
-  "connection",
-  "privacy",
-  "gpts",
-  "attachments",
-  "backup",
-];
-
 export type SettingsPage =
   | { kind: "home" }
   | { kind: "section"; section: SettingsSection }
