@@ -19,9 +19,26 @@ import { useSettingsNavigation } from "../SettingsNavigationContext";
 import { SettingsActionRow, SettingsGroup } from "../SettingsRows";
 
 export function BackupSection() {
+  const { layout } = useSettingsNavigation();
+  return layout === "mobile" ? <MobileBackup /> : <DesktopBackup />;
+}
+
+/** Fragt nach und setzt dann alles zurück. */
+function useResetSettings() {
+  const { t } = useTranslation();
+  const { setState } = useGlobal();
+
+  return () => {
+    // Bisher wurde ohne Rückfrage alles gelöscht, auch alle Chats.
+    if (!window.confirm(t("settings_reset_confirm"))) return;
+    setState(initState);
+  };
+}
+
+/** Öffnet beim Klick den Dateidialog des Browsers und spielt die Sicherung ein. */
+function ImportSettingsTrigger({ children }: { children: React.ReactElement }) {
   const { t } = useTranslation();
   const { setState, setIs } = useGlobal();
-  const { layout } = useSettingsNavigation();
 
   const handleImport = (details: FileUploadFileAcceptDetails) => {
     const file = details.files.at(0);
@@ -50,47 +67,48 @@ export function BackupSection() {
       });
   };
 
-  const handleReset = () => {
-    // Bisher wurde ohne Rückfrage alles gelöscht, auch alle Chats.
-    if (!window.confirm(t("settings_reset_confirm"))) return;
-    setState(initState);
-  };
-
-  // FileUpload öffnet beim Klick auf den Trigger den Dateidialog des Browsers.
-  const importTrigger = (button: React.ReactElement) => (
+  return (
     <FileUpload.Root
       accept={["application/json"]}
       onFileAccept={handleImport}
       w="auto"
     >
       <FileUpload.HiddenInput />
-      <FileUpload.Trigger asChild>{button}</FileUpload.Trigger>
+      <FileUpload.Trigger asChild>{children}</FileUpload.Trigger>
     </FileUpload.Root>
   );
+}
 
-  if (layout === "mobile") {
-    return (
-      <>
-        <SettingsGroup footer={t("settings_backup_mobile_footer")}>
-          <SettingsActionRow onClick={exportSettings}>
-            {t("export_settings")}
-          </SettingsActionRow>
-          {importTrigger(
-            <SettingsActionRow>{t("import_settings")}</SettingsActionRow>,
-          )}
-        </SettingsGroup>
-        <SettingsGroup footer={t("settings_reset_desc")}>
-          <SettingsActionRow
-            tone="red"
-            onClick={handleReset}
-            data-testid="SettingsRefreshBtn"
-          >
-            {t("settings_reset_all")}
-          </SettingsActionRow>
-        </SettingsGroup>
-      </>
-    );
-  }
+function MobileBackup() {
+  const { t } = useTranslation();
+  const resetSettings = useResetSettings();
+
+  return (
+    <>
+      <SettingsGroup footer={t("settings_backup_mobile_footer")}>
+        <SettingsActionRow onClick={exportSettings}>
+          {t("export_settings")}
+        </SettingsActionRow>
+        <ImportSettingsTrigger>
+          <SettingsActionRow>{t("import_settings")}</SettingsActionRow>
+        </ImportSettingsTrigger>
+      </SettingsGroup>
+      <SettingsGroup footer={t("settings_reset_desc")}>
+        <SettingsActionRow
+          tone="red"
+          onClick={resetSettings}
+          data-testid="SettingsRefreshBtn"
+        >
+          {t("settings_reset_all")}
+        </SettingsActionRow>
+      </SettingsGroup>
+    </>
+  );
+}
+
+function DesktopBackup() {
+  const { t } = useTranslation();
+  const resetSettings = useResetSettings();
 
   return (
     <>
@@ -107,11 +125,13 @@ export function BackupSection() {
         <BackupCard
           title={t("import")}
           description={t("settings_import_desc")}
-          action={importTrigger(
-            <Button variant="outline" size="sm">
-              {t("settings_import_button")}
-            </Button>,
-          )}
+          action={
+            <ImportSettingsTrigger>
+              <Button variant="outline" size="sm">
+                {t("settings_import_button")}
+              </Button>
+            </ImportSettingsTrigger>
+          }
         />
       </SimpleGrid>
 
@@ -138,7 +158,7 @@ export function BackupSection() {
           colorPalette="red"
           size="sm"
           flexShrink={0}
-          onClick={handleReset}
+          onClick={resetSettings}
           data-testid="SettingsRefreshBtn"
         >
           {t("settings_reset_button")}

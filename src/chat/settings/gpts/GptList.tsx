@@ -343,45 +343,7 @@ function GptMenu({ actions }: { actions: GptActions }) {
         </IconButton>
       </MenuTrigger>
       <MenuContent portalled={false} minW="12rem">
-        <MenuItem
-          value="share"
-          onClick={() => {
-            actions.setShareOpen(true);
-          }}
-          data-testid="CustomGptShareLinkBtn"
-        >
-          <LuLink aria-hidden /> {t("custom_gpt_share_link")}
-        </MenuItem>
-        <MenuItem
-          value="export"
-          onClick={actions.exportGpt}
-          data-testid="CustomGptExportBtn"
-        >
-          <LuDownload aria-hidden /> {t("custom_gpt_export")}
-        </MenuItem>
-        <MenuItem
-          value="duplicate"
-          onClick={actions.duplicate}
-          data-testid="CustomGptDuplicateBtn"
-        >
-          <LuCopy aria-hidden /> {t("custom_gpt_duplicate")}
-        </MenuItem>
-        <MenuItem
-          value="up"
-          disabled={actions.isFirst}
-          onClick={actions.moveUp}
-          data-testid="CustomGptMoveUpBtn"
-        >
-          <LuArrowUp aria-hidden /> {t("custom_gpt_move_up")}
-        </MenuItem>
-        <MenuItem
-          value="down"
-          disabled={actions.isLast}
-          onClick={actions.moveDown}
-          data-testid="CustomGptMoveDownBtn"
-        >
-          <LuArrowDown aria-hidden /> {t("custom_gpt_move_down")}
-        </MenuItem>
+        <GptMenuItems actions={actions} />
         <MenuSeparator />
         <MenuItem
           value="delete"
@@ -394,5 +356,54 @@ function GptMenu({ actions }: { actions: GptActions }) {
         </MenuItem>
       </MenuContent>
     </MenuRoot>
+  );
+}
+
+/** Die gewöhnlichen Menüeinträge; „Löschen“ steht abgesetzt darunter. */
+function GptMenuItems({ actions }: { actions: GptActions }) {
+  const { t } = useTranslation();
+
+  return (
+    <>
+    <MenuItem
+      value="share"
+      onClick={() => {
+        actions.setShareOpen(true);
+      }}
+      data-testid="CustomGptShareLinkBtn"
+    >
+      <LuLink aria-hidden /> {t("custom_gpt_share_link")}
+    </MenuItem>
+    <MenuItem
+      value="export"
+      onClick={actions.exportGpt}
+      data-testid="CustomGptExportBtn"
+    >
+      <LuDownload aria-hidden /> {t("custom_gpt_export")}
+    </MenuItem>
+    <MenuItem
+      value="duplicate"
+      onClick={actions.duplicate}
+      data-testid="CustomGptDuplicateBtn"
+    >
+      <LuCopy aria-hidden /> {t("custom_gpt_duplicate")}
+    </MenuItem>
+    <MenuItem
+      value="up"
+      disabled={actions.isFirst}
+      onClick={actions.moveUp}
+      data-testid="CustomGptMoveUpBtn"
+    >
+      <LuArrowUp aria-hidden /> {t("custom_gpt_move_up")}
+    </MenuItem>
+    <MenuItem
+      value="down"
+      disabled={actions.isLast}
+      onClick={actions.moveDown}
+      data-testid="CustomGptMoveDownBtn"
+    >
+      <LuArrowDown aria-hidden /> {t("custom_gpt_move_down")}
+    </MenuItem>
+    </>
   );
 }

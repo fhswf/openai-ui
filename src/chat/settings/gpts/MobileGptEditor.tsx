@@ -29,7 +29,7 @@ import {
   SettingsGroup,
   SettingsInput,
 } from "../SettingsRows";
-import { useGptActions } from "./useGptActions";
+import { type GptActions, useGptActions } from "./useGptActions";
 
 /** Mobile GPT-Seite: alle Felder direkt in iOS-artigen Gruppen, ohne Unterseiten. */
 export function MobileGptEditor({ gptId }: { gptId: string }) {
@@ -49,7 +49,6 @@ function FieldCell({ children }: { children: React.ReactNode }) {
 
 function MobileGptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
   const { t } = useTranslation();
-  const { pop } = useSettingsNavigation();
   const { updateCustomGpt } = useCustomGpts();
   const actions = useGptActions(customGpt);
   const fieldProps = { customGpt, updateCustomGpt };
@@ -57,59 +56,13 @@ function MobileGptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
     updateCustomGpt(customGpt.id, change);
   };
 
-  const toggle = (
-    label: string,
-    description: string,
-    checked: boolean,
-    onChange: React.Dispatch<boolean>,
-    testId?: string,
-  ) => (
-    <SettingRow
-      label={label}
-      description={description}
-      control={
-        <Switch
-          colorPalette="blue"
-          checked={checked}
-          onCheckedChange={(event) => {
-            onChange(event.checked);
-          }}
-          inputProps={{ "aria-label": label }}
-          data-testid={testId}
-        />
-      }
-    />
-  );
-
   return (
     <>
       <Flex justify="center" mb="6">
         <CustomGptIcon customGpt={customGpt} size="xl" />
       </Flex>
 
-      <SettingsGroup title={t("settings_gpt_section_general")}>
-        <SettingsField label={t("custom_gpt_name")}>
-          <SettingsInput
-            maxLength={CUSTOM_GPT_NAME_MAX_LENGTH}
-            value={customGpt.name}
-            onChange={(event) => {
-              update({ name: event.target.value });
-            }}
-          />
-        </SettingsField>
-        <FieldCell>
-          <CustomGptAppearanceField {...fieldProps} />
-        </FieldCell>
-        {toggle(
-          t("custom_gpt_favorite"),
-          t("settings_gpt_favorite_desc"),
-          customGpt.favorite ?? false,
-          (checked) => {
-            update({ favorite: checked || undefined });
-          },
-          "CustomGptFavoriteBtn",
-        )}
-      </SettingsGroup>
+      <MobileGptGeneralGroup customGpt={customGpt} />
 
       <SettingsGroup
         title={t("settings_gpt_section_instructions")}
@@ -118,14 +71,14 @@ function MobileGptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
         <FieldCell>
           <CustomGptPromptField {...fieldProps} />
         </FieldCell>
-        {toggle(
-          t("custom_gpt_bot_starts"),
-          t("settings_gpt_bot_starts_short"),
-          customGpt.botStarts ?? false,
-          (checked) => {
+        <GptSwitchRow
+          label={t("custom_gpt_bot_starts")}
+          description={t("settings_gpt_bot_starts_short")}
+          checked={customGpt.botStarts ?? false}
+          onChange={(checked) => {
             update({ botStarts: checked });
-          },
-        )}
+          }}
+        />
       </SettingsGroup>
 
       <SettingsGroup
@@ -151,73 +104,10 @@ function MobileGptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
         </FieldCell>
       </SettingsGroup>
 
-      <SettingsGroup
-        title={t("settings_gpt_section_share")}
-        footer={t("settings_gpt_share_footer")}
-      >
-        {toggle(
-          t("custom_gpt_default_share"),
-          t("settings_gpt_default_share_short"),
-          actions.isDefault,
-          actions.setDefault,
-          "CustomGptDefaultShareBtn",
-        )}
-        <FieldCell>
-          <CustomGptSharePurposeField {...fieldProps} />
-        </FieldCell>
-        <FieldCell>
-          <CustomGptShareTitleField {...fieldProps} />
-        </FieldCell>
-      </SettingsGroup>
+      <MobileGptShareGroup customGpt={customGpt} actions={actions} />
+      <MobileGptActionRows actions={actions} />
 
-      <SettingsGroup footer={t("settings_gpt_share_link_footer")}>
-        <SettingsActionRow
-          onClick={() => {
-            actions.setShareOpen(true);
-          }}
-          data-testid="CustomGptShareLinkBtn"
-        >
-          {t("custom_gpt_share_link")}
-        </SettingsActionRow>
-        <SettingsActionRow
-          onClick={actions.exportGpt}
-          data-testid="CustomGptExportBtn"
-        >
-          {t("settings_gpt_export_file")}
-        </SettingsActionRow>
-        <SettingsActionRow
-          onClick={actions.duplicate}
-          data-testid="CustomGptDuplicateBtn"
-        >
-          {t("custom_gpt_duplicate")}
-        </SettingsActionRow>
-        <SettingsActionRow
-          disabled={actions.isFirst}
-          onClick={actions.moveUp}
-          data-testid="CustomGptMoveUpBtn"
-        >
-          {t("settings_gpt_move_up_long")}
-        </SettingsActionRow>
-        <SettingsActionRow
-          disabled={actions.isLast}
-          onClick={actions.moveDown}
-          data-testid="CustomGptMoveDownBtn"
-        >
-          {t("settings_gpt_move_down_long")}
-        </SettingsActionRow>
-      </SettingsGroup>
-
-      <SettingsGroup>
-        <SettingsActionRow
-          tone="red"
-          onClick={() => {
-            if (actions.remove()) pop();
-          }}
-          data-testid="CustomGptDeleteBtn"
-        >
-          {t("settings_gpt_delete_long")}
-        </SettingsActionRow>
-      </SettingsGroup>
+      <MobileGptDeleteGroup actions={actions} />
 
       <CustomGptShareDialog
         customGpt={customGpt}
@@ -226,6 +116,173 @@ function MobileGptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
         onOpenChange={actions.setShareOpen}
       />
     </>
+  );
+}
+
+interface GptSwitchRowProps {
+  label: string;
+  description: string;
+  checked: boolean;
+  onChange: React.Dispatch<boolean>;
+  testId?: string;
+}
+
+/** Zeile mit Schalter rechts, z. B. „Favorit“. */
+function GptSwitchRow({
+  label,
+  description,
+  checked,
+  onChange,
+  testId,
+}: GptSwitchRowProps) {
+  return (
+    <SettingRow
+      label={label}
+      description={description}
+      control={
+        <Switch
+          colorPalette="blue"
+          checked={checked}
+          onCheckedChange={(event) => {
+            onChange(event.checked);
+          }}
+          inputProps={{ "aria-label": label }}
+          data-testid={testId}
+        />
+      }
+    />
+  );
+}
+
+/** Name, Aussehen und Favorit. */
+function MobileGptGeneralGroup({ customGpt }: { customGpt: CustomGpt }) {
+  const { t } = useTranslation();
+  const { updateCustomGpt } = useCustomGpts();
+  const fieldProps = { customGpt, updateCustomGpt };
+  const update = (change: Partial<CustomGpt>) => {
+    updateCustomGpt(customGpt.id, change);
+  };
+
+  return (
+    <SettingsGroup title={t("settings_gpt_section_general")}>
+      <SettingsField label={t("custom_gpt_name")}>
+        <SettingsInput
+          maxLength={CUSTOM_GPT_NAME_MAX_LENGTH}
+          value={customGpt.name}
+          onChange={(event) => {
+            update({ name: event.target.value });
+          }}
+        />
+      </SettingsField>
+      <FieldCell>
+        <CustomGptAppearanceField {...fieldProps} />
+      </FieldCell>
+      <GptSwitchRow
+        label={t("custom_gpt_favorite")}
+        description={t("settings_gpt_favorite_desc")}
+        checked={customGpt.favorite ?? false}
+        onChange={(checked) => {
+          update({ favorite: checked || undefined });
+        }}
+        testId="CustomGptFavoriteBtn"
+      />
+    </SettingsGroup>
+  );
+}
+
+interface MobileGptPartProps {
+  customGpt: CustomGpt;
+  actions: GptActions;
+}
+
+function MobileGptShareGroup({ customGpt, actions }: MobileGptPartProps) {
+  const { t } = useTranslation();
+  const { updateCustomGpt } = useCustomGpts();
+  const fieldProps = { customGpt, updateCustomGpt };
+
+  return (
+    <SettingsGroup
+      title={t("settings_gpt_section_share")}
+      footer={t("settings_gpt_share_footer")}
+    >
+      <GptSwitchRow
+        label={t("custom_gpt_default_share")}
+        description={t("settings_gpt_default_share_short")}
+        checked={actions.isDefault}
+        onChange={actions.setDefault}
+        testId="CustomGptDefaultShareBtn"
+      />
+      <FieldCell>
+        <CustomGptSharePurposeField {...fieldProps} />
+      </FieldCell>
+      <FieldCell>
+        <CustomGptShareTitleField {...fieldProps} />
+      </FieldCell>
+    </SettingsGroup>
+  );
+}
+
+/** Teilen-Link, Export, Duplizieren und Verschieben als Zeilen. */
+function MobileGptActionRows({ actions }: { actions: GptActions }) {
+  const { t } = useTranslation();
+
+  return (
+    <SettingsGroup footer={t("settings_gpt_share_link_footer")}>
+      <SettingsActionRow
+        onClick={() => {
+          actions.setShareOpen(true);
+        }}
+        data-testid="CustomGptShareLinkBtn"
+      >
+        {t("custom_gpt_share_link")}
+      </SettingsActionRow>
+      <SettingsActionRow
+        onClick={actions.exportGpt}
+        data-testid="CustomGptExportBtn"
+      >
+        {t("settings_gpt_export_file")}
+      </SettingsActionRow>
+      <SettingsActionRow
+        onClick={actions.duplicate}
+        data-testid="CustomGptDuplicateBtn"
+      >
+        {t("custom_gpt_duplicate")}
+      </SettingsActionRow>
+      <SettingsActionRow
+        disabled={actions.isFirst}
+        onClick={actions.moveUp}
+        data-testid="CustomGptMoveUpBtn"
+      >
+        {t("settings_gpt_move_up_long")}
+      </SettingsActionRow>
+      <SettingsActionRow
+        disabled={actions.isLast}
+        onClick={actions.moveDown}
+        data-testid="CustomGptMoveDownBtn"
+      >
+        {t("settings_gpt_move_down_long")}
+      </SettingsActionRow>
+    </SettingsGroup>
+  );
+}
+
+/** Löschen steht als einzelne rote Zeile ganz unten. */
+function MobileGptDeleteGroup({ actions }: { actions: GptActions }) {
+  const { t } = useTranslation();
+  const { pop } = useSettingsNavigation();
+
+  return (
+    <SettingsGroup>
+      <SettingsActionRow
+        tone="red"
+        onClick={() => {
+          if (actions.remove()) pop();
+        }}
+        data-testid="CustomGptDeleteBtn"
+      >
+        {t("settings_gpt_delete_long")}
+      </SettingsActionRow>
+    </SettingsGroup>
   );
 }
 
