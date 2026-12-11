@@ -41,19 +41,25 @@ export function PrivacySection() {
               label={t("settings_privacy_passkeys")}
               description={t("settings_privacy_passkeys_desc")}
               value={credentials.length}
-              onClick={() => push({ kind: "passkeys" })}
+              onClick={() => {
+                push({ kind: "passkeys" });
+              }}
               data-testid="settings-privacy-passkeys"
             />
             <SettingsLinkRow
               label={t("settings_privacy_master_key_export")}
               description={t("settings_privacy_master_key_desc")}
               disabled={backupDisabled}
-              onClick={() => openMasterKeyBackup("export")}
+              onClick={() => {
+                openMasterKeyBackup("export");
+              }}
             />
             <SettingsLinkRow
               label={t("settings_privacy_master_key_import")}
               disabled={backupDisabled}
-              onClick={() => openMasterKeyBackup("import")}
+              onClick={() => {
+                openMasterKeyBackup("import");
+              }}
             />
           </SettingsGroup>
         ) : (
@@ -71,8 +77,12 @@ export function PrivacySection() {
                   colorPalette="blue"
                   checked={lazyHistory}
                   disabled={busy}
-                  onCheckedChange={(event) => setLazyHistory(event.checked)}
-                  inputProps={{ "aria-label": t("settings_privacy_lazy_history") }}
+                  onCheckedChange={(event) => {
+                    setLazyHistory(event.checked);
+                  }}
+                  inputProps={{
+                    "aria-label": t("settings_privacy_lazy_history"),
+                  }}
                 />
               }
             />
@@ -121,7 +131,9 @@ export function PrivacySection() {
               size="sm"
               variant="outline"
               disabled={backupDisabled}
-              onClick={() => openMasterKeyBackup("export")}
+              onClick={() => {
+                openMasterKeyBackup("export");
+              }}
             >
               {t("settings_privacy_master_key_export")}
             </Button>
@@ -129,7 +141,9 @@ export function PrivacySection() {
               size="sm"
               variant="outline"
               disabled={backupDisabled}
-              onClick={() => openMasterKeyBackup("import")}
+              onClick={() => {
+                openMasterKeyBackup("import");
+              }}
             >
               {t("settings_privacy_master_key_import")}
             </Button>

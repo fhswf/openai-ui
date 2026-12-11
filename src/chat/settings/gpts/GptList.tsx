@@ -98,7 +98,9 @@ export function GptList() {
   const { push, layout } = useSettingsNavigation();
   const { customGpts, addCustomGpt } = useCustomGpts();
   const { openFilePicker, fileInput } = useGptImport();
-  const addAndOpen = () => push({ kind: "gpt", gptId: addCustomGpt() });
+  const addAndOpen = () => {
+    push({ kind: "gpt", gptId: addCustomGpt() });
+  };
 
   if (layout === "mobile") {
     return (
@@ -239,7 +241,9 @@ function MobileGptRow({
       justifyContent="flex-start"
       fontWeight="normal"
       textAlign="start"
-      onClick={() => push({ kind: "gpt", gptId: customGpt.id })}
+      onClick={() => {
+        push({ kind: "gpt", gptId: customGpt.id });
+      }}
       data-testid="CustomGptRow"
       data-tour={tourTarget ? "custom-gpt-card-actions" : undefined}
     >
@@ -301,7 +305,9 @@ function GptRow({
         <Button
           size="sm"
           variant="outline"
-          onClick={() => push({ kind: "gpt", gptId: customGpt.id })}
+          onClick={() => {
+            push({ kind: "gpt", gptId: customGpt.id });
+          }}
           data-testid="CustomGptEditBtn"
         >
           {t("settings_gpt_edit")}
@@ -339,7 +345,9 @@ function GptMenu({ actions }: { actions: GptActions }) {
       <MenuContent portalled={false} minW="12rem">
         <MenuItem
           value="share"
-          onClick={() => actions.setShareOpen(true)}
+          onClick={() => {
+            actions.setShareOpen(true);
+          }}
           data-testid="CustomGptShareLinkBtn"
         >
           <LuLink aria-hidden /> {t("custom_gpt_share_link")}

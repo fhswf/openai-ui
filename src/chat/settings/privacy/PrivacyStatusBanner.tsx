@@ -118,7 +118,9 @@ export function PrivacyStatusBanner() {
               colorPalette="blue"
               disabled={disabled}
               loading={busy}
-              onClick={() => runAction(action)}
+              onClick={() => {
+                runAction(action);
+              }}
               data-testid="settings-privacy-action"
             >
               {actionLabel(action)}
@@ -130,7 +132,9 @@ export function PrivacyStatusBanner() {
               variant="outline"
               bg="bg.panel"
               disabled={disabled}
-              onClick={() => toggleStorage(false)}
+              onClick={() => {
+                toggleStorage(false);
+              }}
               data-testid="settings-privacy-disable"
             >
               {t("settings_privacy_disable")}

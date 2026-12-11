@@ -33,7 +33,9 @@ export function ConnectionSection() {
           <SettingsInput
             value={openai.baseUrl}
             placeholder="https://api.openai.com/v1"
-            onChange={(ev) => setModel({ baseUrl: ev.target.value })}
+            onChange={(ev) => {
+              setModel({ baseUrl: ev.target.value });
+            }}
             data-testid="ApiBaseURLInput"
           />
         </SettingsField>
@@ -45,7 +47,9 @@ export function ConnectionSection() {
             type="password"
             autoComplete="off"
             value={openai.apiKey}
-            onChange={(ev) => setModel({ apiKey: ev.target.value })}
+            onChange={(ev) => {
+              setModel({ apiKey: ev.target.value });
+            }}
             data-testid="APIKeyInput"
           />
         </SettingsField>
@@ -53,7 +57,9 @@ export function ConnectionSection() {
 
       <Collapsible.Root
         open={advancedOpen}
-        onOpenChange={(details) => setAdvancedOpen(details.open)}
+        onOpenChange={(details) => {
+          setAdvancedOpen(details.open);
+        }}
       >
         <Collapsible.Trigger asChild>
           <Button
@@ -93,9 +99,9 @@ export function ConnectionSection() {
                 <SettingsInput
                   value={openai.organizationId}
                   placeholder="org-…"
-                  onChange={(ev) =>
-                    setModel({ organizationId: ev.target.value })
-                  }
+                  onChange={(ev) => {
+                    setModel({ organizationId: ev.target.value });
+                  }}
                   data-testid="APIOrganisationIDInput"
                 />
               </SettingsField>
@@ -106,9 +112,9 @@ export function ConnectionSection() {
                 <SettingsInput
                   value={openai.vectorStoreBaseUrl ?? defaultVectorStoreBaseUrl}
                   placeholder={defaultVectorStoreBaseUrl}
-                  onChange={(ev) =>
-                    setModel({ vectorStoreBaseUrl: ev.target.value })
-                  }
+                  onChange={(ev) => {
+                    setModel({ vectorStoreBaseUrl: ev.target.value });
+                  }}
                   data-testid="VectorStoreBaseURLInput"
                 />
               </SettingsField>

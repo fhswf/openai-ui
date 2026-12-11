@@ -74,7 +74,9 @@ function GptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
           <Button
             size="sm"
             variant="outline"
-            onClick={() => actions.setShareOpen(true)}
+            onClick={() => {
+              actions.setShareOpen(true);
+            }}
             data-testid="CustomGptShareLinkBtn"
           >
             <LuLink aria-hidden /> {t("custom_gpt_share_link")}
@@ -109,7 +111,10 @@ function GptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
         </HStack>
       </HStack>
 
-      <SettingsGroup title={t("settings_gpt_section_appearance")} variant="fields">
+      <SettingsGroup
+        title={t("settings_gpt_section_appearance")}
+        variant="fields"
+      >
         <CustomGptNameField {...fieldProps} />
         <CustomGptAppearanceField {...fieldProps} />
       </SettingsGroup>
@@ -126,9 +131,9 @@ function GptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
             <Switch
               colorPalette="blue"
               checked={customGpt.botStarts ?? false}
-              onCheckedChange={(event) =>
-                updateCustomGpt(customGpt.id, { botStarts: event.checked })
-              }
+              onCheckedChange={(event) => {
+                updateCustomGpt(customGpt.id, { botStarts: event.checked });
+              }}
               inputProps={{ "aria-label": t("custom_gpt_bot_starts") }}
             />
           }
@@ -153,7 +158,9 @@ function GptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
             <Switch
               colorPalette="blue"
               checked={actions.isDefault}
-              onCheckedChange={(event) => actions.setDefault(event.checked)}
+              onCheckedChange={(event) => {
+                actions.setDefault(event.checked);
+              }}
               inputProps={{ "aria-label": t("custom_gpt_default_share") }}
               data-testid="CustomGptDefaultShareBtn"
             />

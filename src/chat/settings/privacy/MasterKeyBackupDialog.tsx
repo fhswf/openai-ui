@@ -51,7 +51,7 @@ export function MasterKeyBackupDialog({ vault }: { vault: ZkVault }) {
                 {t(
                   masterKeyBackupMode === "export"
                     ? "zk_master_key_backup_export_title"
-                    : "zk_master_key_backup_import_title"
+                    : "zk_master_key_backup_import_title",
                 )}
               </Dialog.Title>
             </Dialog.Header>
@@ -65,9 +65,9 @@ export function MasterKeyBackupDialog({ vault }: { vault: ZkVault }) {
                     </Field.Label>
                     <RadioGroup
                       value={masterKeyBackupCredentialId}
-                      onValueChange={(event) =>
-                        setMasterKeyBackupCredentialId(event.value)
-                      }
+                      onValueChange={(event) => {
+                        setMasterKeyBackupCredentialId(event.value);
+                      }}
                     >
                       <Stack gap="2">
                         {credentials.map((credential) => (
@@ -93,9 +93,9 @@ export function MasterKeyBackupDialog({ vault }: { vault: ZkVault }) {
                       autoComplete="new-password"
                       maxLength={1024}
                       value={masterKeyBackupPassword}
-                      onChange={(event) =>
-                        setMasterKeyBackupPassword(event.target.value)
-                      }
+                      onChange={(event) => {
+                        setMasterKeyBackupPassword(event.target.value);
+                      }}
                     />
                     <Field.HelperText>
                       {t("zk_master_key_backup_password_help")}
@@ -110,9 +110,9 @@ export function MasterKeyBackupDialog({ vault }: { vault: ZkVault }) {
                       autoComplete="new-password"
                       maxLength={1024}
                       value={masterKeyBackupConfirmation}
-                      onChange={(event) =>
-                        setMasterKeyBackupConfirmation(event.target.value)
-                      }
+                      onChange={(event) => {
+                        setMasterKeyBackupConfirmation(event.target.value);
+                      }}
                     />
                   </Field.Root>
                 </Stack>
@@ -124,11 +124,9 @@ export function MasterKeyBackupDialog({ vault }: { vault: ZkVault }) {
                     <Input
                       type="file"
                       accept=".json,application/json"
-                      onChange={(event) =>
-                        setMasterKeyBackupFile(
-                          event.target.files?.[0] ?? null
-                        )
-                      }
+                      onChange={(event) => {
+                        setMasterKeyBackupFile(event.target.files?.[0] ?? null);
+                      }}
                     />
                   </Field.Root>
                   <Field.Root>
@@ -140,9 +138,9 @@ export function MasterKeyBackupDialog({ vault }: { vault: ZkVault }) {
                       autoComplete="current-password"
                       maxLength={1024}
                       value={masterKeyBackupPassword}
-                      onChange={(event) =>
-                        setMasterKeyBackupPassword(event.target.value)
-                      }
+                      onChange={(event) => {
+                        setMasterKeyBackupPassword(event.target.value);
+                      }}
                     />
                   </Field.Root>
                 </Stack>

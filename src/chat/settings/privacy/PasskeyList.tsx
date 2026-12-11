@@ -55,7 +55,9 @@ export function PasskeyList() {
           size="sm"
           variant="outline"
           disabled={busy}
-          onClick={() => openRegistration("additional")}
+          onClick={() => {
+            openRegistration("additional");
+          }}
           data-testid="settings-privacy-add-passkey"
         >
           <LuPlus aria-hidden />
@@ -133,7 +135,9 @@ function PasskeyRow({ credential }: { credential: VaultCredential }) {
           maxLength={80}
           autoFocus
           value={editingCredentialName}
-          onChange={(event) => setEditingCredentialName(event.target.value)}
+          onChange={(event) => {
+            setEditingCredentialName(event.target.value);
+          }}
           aria-label={t("zk_storage_passkey_name_label")}
         />
         <HStack gap="2">
@@ -150,7 +154,9 @@ function PasskeyRow({ credential }: { credential: VaultCredential }) {
             size="sm"
             variant="outline"
             disabled={busy}
-            onClick={() => setEditingCredentialId(null)}
+            onClick={() => {
+              setEditingCredentialId(null);
+            }}
           >
             {t("zk_storage_cancel")}
           </Button>

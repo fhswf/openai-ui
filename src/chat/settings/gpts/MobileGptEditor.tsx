@@ -53,8 +53,9 @@ function MobileGptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
   const { updateCustomGpt } = useCustomGpts();
   const actions = useGptActions(customGpt);
   const fieldProps = { customGpt, updateCustomGpt };
-  const update = (change: Partial<CustomGpt>) =>
+  const update = (change: Partial<CustomGpt>) => {
     updateCustomGpt(customGpt.id, change);
+  };
 
   const toggle = (
     label: string,
@@ -70,7 +71,9 @@ function MobileGptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
         <Switch
           colorPalette="blue"
           checked={checked}
-          onCheckedChange={(event) => onChange(event.checked)}
+          onCheckedChange={(event) => {
+            onChange(event.checked);
+          }}
           inputProps={{ "aria-label": label }}
           data-testid={testId}
         />
@@ -89,7 +92,9 @@ function MobileGptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
           <SettingsInput
             maxLength={CUSTOM_GPT_NAME_MAX_LENGTH}
             value={customGpt.name}
-            onChange={(event) => update({ name: event.target.value })}
+            onChange={(event) => {
+              update({ name: event.target.value });
+            }}
           />
         </SettingsField>
         <FieldCell>
@@ -99,7 +104,9 @@ function MobileGptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
           t("custom_gpt_favorite"),
           t("settings_gpt_favorite_desc"),
           customGpt.favorite ?? false,
-          (checked) => update({ favorite: checked || undefined }),
+          (checked) => {
+            update({ favorite: checked || undefined });
+          },
           "CustomGptFavoriteBtn",
         )}
       </SettingsGroup>
@@ -115,7 +122,9 @@ function MobileGptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
           t("custom_gpt_bot_starts"),
           t("settings_gpt_bot_starts_short"),
           customGpt.botStarts ?? false,
-          (checked) => update({ botStarts: checked }),
+          (checked) => {
+            update({ botStarts: checked });
+          },
         )}
       </SettingsGroup>
 
@@ -163,7 +172,9 @@ function MobileGptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
 
       <SettingsGroup footer={t("settings_gpt_share_link_footer")}>
         <SettingsActionRow
-          onClick={() => actions.setShareOpen(true)}
+          onClick={() => {
+            actions.setShareOpen(true);
+          }}
           data-testid="CustomGptShareLinkBtn"
         >
           {t("custom_gpt_share_link")}

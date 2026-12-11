@@ -77,7 +77,9 @@ export function SettingsDesktopLayout() {
                     justifyContent="flex-start"
                     fontWeight={selected ? "semibold" : "medium"}
                     aria-current={selected ? "page" : undefined}
-                    onClick={() => openSection(id)}
+                    onClick={() => {
+                      openSection(id);
+                    }}
                     data-testid={`settings-nav-${id}`}
                   >
                     <Icon aria-hidden />

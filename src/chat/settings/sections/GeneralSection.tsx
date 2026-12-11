@@ -42,7 +42,9 @@ export function GeneralSection() {
           <SettingsSegmented
             label={t("settings_theme")}
             value={general.theme}
-            onChange={(theme) => setGeneral({ theme })}
+            onChange={(theme) => {
+              setGeneral({ theme });
+            }}
             items={themes}
             testIdPrefix="themeSelect"
           />
@@ -56,9 +58,9 @@ export function GeneralSection() {
           <Select.Root
             collection={languages}
             value={[general.language]}
-            onValueChange={(details) =>
-              setGeneral({ language: details.value[0] })
-            }
+            onValueChange={(details) => {
+              setGeneral({ language: details.value[0] });
+            }}
             size="sm"
             width={layout === "mobile" ? "36" : "48"}
             positioning={{ sameWidth: true }}
@@ -96,7 +98,9 @@ export function GeneralSection() {
           <SettingsSegmented
             label={t("settings_send")}
             value={general.sendCommand}
-            onChange={(sendCommand) => setGeneral({ sendCommand })}
+            onChange={(sendCommand) => {
+              setGeneral({ sendCommand });
+            }}
             items={sendCommands}
           />
         }
@@ -109,9 +113,9 @@ export function GeneralSection() {
           <Switch
             colorPalette="blue"
             checked={general.gravatar}
-            onCheckedChange={(event) =>
-              setGeneral({ gravatar: event.checked })
-            }
+            onCheckedChange={(event) => {
+              setGeneral({ gravatar: event.checked });
+            }}
             inputProps={{ "aria-label": t("settings_gravatar") }}
           />
         }

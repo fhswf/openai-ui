@@ -55,15 +55,23 @@ export function useGptActions(customGpt: CustomGpt) {
         JSON.stringify(getExportData(), null, 2),
       );
     },
-    duplicate: () => duplicateCustomGpt(customGpt.id),
-    moveUp: () => moveCustomGpt(customGpt.id, "up"),
-    moveDown: () => moveCustomGpt(customGpt.id, "down"),
-    toggleFavorite: () =>
+    duplicate: () => {
+      duplicateCustomGpt(customGpt.id);
+    },
+    moveUp: () => {
+      moveCustomGpt(customGpt.id, "up");
+    },
+    moveDown: () => {
+      moveCustomGpt(customGpt.id, "down");
+    },
+    toggleFavorite: () => {
       updateCustomGpt(customGpt.id, {
         favorite: customGpt.favorite ? undefined : true,
-      }),
-    setDefault: (enabled: boolean) =>
-      setDefaultCustomGpt(enabled ? customGpt.id : undefined),
+      });
+    },
+    setDefault: (enabled: boolean) => {
+      setDefaultCustomGpt(enabled ? customGpt.id : undefined);
+    },
     /** Fragt nach; gibt true zurück, wenn wirklich gelöscht wurde. */
     remove: () => {
       if (!window.confirm(t("settings_gpt_delete_confirm", { name }))) {

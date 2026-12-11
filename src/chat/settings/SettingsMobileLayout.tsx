@@ -122,7 +122,9 @@ function MobileHome() {
                     borderBottomWidth={index < group.length - 1 ? "1px" : 0}
                     fontWeight="normal"
                     fontSize="md"
-                    onClick={() => openSection(id)}
+                    onClick={() => {
+                      openSection(id);
+                    }}
                     data-testid={`settings-nav-${id}`}
                   >
                     <Flex

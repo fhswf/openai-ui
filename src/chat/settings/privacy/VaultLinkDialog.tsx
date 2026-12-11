@@ -55,7 +55,7 @@ export function VaultLinkDialog({ vault }: { vault: ZkVault }) {
                 {t(
                   vaultLinkMode === "source"
                     ? "zk_storage_link_source_title"
-                    : "zk_storage_link_target_title"
+                    : "zk_storage_link_target_title",
                 )}
               </Dialog.Title>
             </Dialog.Header>
@@ -64,7 +64,9 @@ export function VaultLinkDialog({ vault }: { vault: ZkVault }) {
                 <Stack gap="4" align="stretch">
                   <Text>{t("zk_storage_link_target_help")}</Text>
                   <Field.Root>
-                    <Field.Label>{t("zk_storage_link_request_code")}</Field.Label>
+                    <Field.Label>
+                      {t("zk_storage_link_request_code")}
+                    </Field.Label>
                     <Input
                       readOnly
                       value={vaultLinkTarget?.requestCode ?? ""}
@@ -83,21 +85,27 @@ export function VaultLinkDialog({ vault }: { vault: ZkVault }) {
                     </Button>
                   </Field.Root>
                   <Field.Root>
-                    <Field.Label>{t("zk_storage_link_response_code")}</Field.Label>
+                    <Field.Label>
+                      {t("zk_storage_link_response_code")}
+                    </Field.Label>
                     <Input
                       value={vaultLinkResponseCode}
-                      onChange={(event) =>
-                        setVaultLinkResponseCode(event.target.value)
-                      }
+                      onChange={(event) => {
+                        setVaultLinkResponseCode(event.target.value);
+                      }}
                       aria-label={t("zk_storage_link_response_code")}
                     />
                   </Field.Root>
                   <Field.Root>
-                    <Field.Label>{t("zk_storage_passkey_name_label")}</Field.Label>
+                    <Field.Label>
+                      {t("zk_storage_passkey_name_label")}
+                    </Field.Label>
                     <Input
                       maxLength={80}
                       value={credentialName}
-                      onChange={(event) => setCredentialName(event.target.value)}
+                      onChange={(event) => {
+                        setCredentialName(event.target.value);
+                      }}
                       placeholder={t("zk_storage_passkey_name_placeholder")}
                     />
                   </Field.Root>
@@ -106,12 +114,14 @@ export function VaultLinkDialog({ vault }: { vault: ZkVault }) {
                 <Stack gap="4" align="stretch">
                   <Text>{t("zk_storage_link_source_help")}</Text>
                   <Field.Root>
-                    <Field.Label>{t("zk_storage_link_request_code")}</Field.Label>
+                    <Field.Label>
+                      {t("zk_storage_link_request_code")}
+                    </Field.Label>
                     <Input
                       value={vaultLinkRequestCode}
-                      onChange={(event) =>
-                        updateVaultLinkRequestCode(event.target.value)
-                      }
+                      onChange={(event) => {
+                        updateVaultLinkRequestCode(event.target.value);
+                      }}
                       aria-label={t("zk_storage_link_request_code")}
                     />
                     {vaultLinkRequestedOrigin && (
@@ -128,29 +138,29 @@ export function VaultLinkDialog({ vault }: { vault: ZkVault }) {
                     </Field.Label>
                     <RadioGroup
                       value={vaultLinkSourceCredentialId}
-                      onValueChange={(event) =>
-                        setVaultLinkSourceCredentialId(event.value)
-                      }
+                      onValueChange={(event) => {
+                        setVaultLinkSourceCredentialId(event.value);
+                      }}
                     >
                       <Stack gap="2">
-                        {credentials.length > 0
-                          ? credentials.map((credential) => (
-                              <Radio
-                                key={credential.credentialId}
-                                value={credential.credentialId}
-                              >
-                                {credential.name}
-                              </Radio>
-                            ))
-                          : activeCredentialId ? (
-                              <Radio value={activeCredentialId}>
-                                {t("zk_storage_passkey_on_this_site")}
-                              </Radio>
-                            ) : (
-                              <Radio value={DISCOVERABLE_PASSKEY}>
-                                {t("zk_storage_choose_passkey")}
-                              </Radio>
-                            )}
+                        {credentials.length > 0 ? (
+                          credentials.map((credential) => (
+                            <Radio
+                              key={credential.credentialId}
+                              value={credential.credentialId}
+                            >
+                              {credential.name}
+                            </Radio>
+                          ))
+                        ) : activeCredentialId ? (
+                          <Radio value={activeCredentialId}>
+                            {t("zk_storage_passkey_on_this_site")}
+                          </Radio>
+                        ) : (
+                          <Radio value={DISCOVERABLE_PASSKEY}>
+                            {t("zk_storage_choose_passkey")}
+                          </Radio>
+                        )}
                       </Stack>
                     </RadioGroup>
                   </Field.Root>
@@ -163,7 +173,9 @@ export function VaultLinkDialog({ vault }: { vault: ZkVault }) {
                       <Button
                         variant="outline"
                         size="sm"
-                        onClick={() => void copyVaultLinkCode(vaultLinkOutputCode)}
+                        onClick={() =>
+                          void copyVaultLinkCode(vaultLinkOutputCode)
+                        }
                       >
                         {t("zk_storage_link_copy_code")}
                       </Button>

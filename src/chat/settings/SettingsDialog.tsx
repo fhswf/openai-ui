@@ -26,7 +26,9 @@ export function SettingsDialog() {
   return (
     <Dialog.Root
       open={Boolean(is?.config)}
-      onOpenChange={(event) => setIs({ config: event.open })}
+      onOpenChange={(event) => {
+        setIs({ config: event.open });
+      }}
       modal={!tourActive}
       lazyMount
       unmountOnExit
@@ -84,10 +86,18 @@ function SettingsContent() {
   const navigation: SettingsNavigation = {
     layout,
     stack,
-    push: (page) => setStack((current) => pushPage(current, page)),
-    pop: () => setStack(popPage),
-    openSection: (section) => setStack(createSettingsStack(section)),
-    close: () => setIs({ config: false }),
+    push: (page) => {
+      setStack((current) => pushPage(current, page));
+    },
+    pop: () => {
+      setStack(popPage);
+    },
+    openSection: (section) => {
+      setStack(createSettingsStack(section));
+    },
+    close: () => {
+      setIs({ config: false });
+    },
   };
 
   return (

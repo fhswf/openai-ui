@@ -53,14 +53,16 @@ export function PasskeyRegistrationDialog({ vault }: { vault: ZkVault }) {
                   autoFocus
                   maxLength={80}
                   value={credentialName}
-                  onChange={(event) => setCredentialName(event.target.value)}
+                  onChange={(event) => {
+                    setCredentialName(event.target.value);
+                  }}
                   placeholder={t("zk_storage_passkey_name_placeholder")}
                 />
                 <Field.HelperText>
                   {t(
                     registrationMode === "additional"
                       ? "zk_storage_add_passkey_confirmation_help"
-                      : "zk_storage_passkey_name_help"
+                      : "zk_storage_passkey_name_help",
                   )}
                 </Field.HelperText>
               </Field.Root>
@@ -71,9 +73,9 @@ export function PasskeyRegistrationDialog({ vault }: { vault: ZkVault }) {
                   </Field.Label>
                   <RadioGroup
                     value={authorizationCredentialId}
-                    onValueChange={(event) =>
-                      setAuthorizationCredentialId(event.value)
-                    }
+                    onValueChange={(event) => {
+                      setAuthorizationCredentialId(event.value);
+                    }}
                   >
                     <Stack gap="2">
                       {credentials.map((credential) => (
