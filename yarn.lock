@@ -2626,7 +2626,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@storybook/react@npm:10.6.9, @storybook/react@npm:^10.6.8":
+"@storybook/react@npm:10.6.9":
   version: 10.6.9
   resolution: "@storybook/react@npm:10.6.9"
   dependencies:
@@ -2649,6 +2649,31 @@ __metadata:
     typescript:
       optional: true
   checksum: 10c0/fcc507a4fadfcff2f16abe4ec410d54139a176587385934d0b0f2cc79128bcc1710370d90e70307d1a4f77b5f54ac1c2ac010cc53c304177bb2124d354ed4c1a
+  languageName: node
+  linkType: hard
+
+"@storybook/react@npm:^11.0.3":
+  version: 11.0.3
+  resolution: "@storybook/react@npm:11.0.3"
+  peerDependencies:
+    "@types/react": ^18.0.0 || ^19.0.0
+    "@types/react-dom": ^18.0.0 || ^19.0.0
+    react: ^18.0.0 || ^19.0.0
+    react-docgen: ^8.0.2
+    react-docgen-typescript: ^2.2.2
+    react-dom: ^18.0.0 || ^19.0.0
+    storybook: ^11.0.3
+    typescript: ^5.9.0 || ^6.0.0 || ^7.0.0
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+    react-docgen:
+      optional: true
+    react-docgen-typescript:
+      optional: true
+  checksum: 10c0/ecd60b1551e9bfe5e0c4498e785e7f6908858359910abda73994707f524f1d95f229b855f9e5d339dcc86c9b5be3cd7b556715b948f4ecb1768018750ca65b98
   languageName: node
   linkType: hard
 
@@ -9709,7 +9734,7 @@ __metadata:
     "@opentelemetry/semantic-conventions": "npm:^1.30.0"
     "@playwright/test": "npm:^1.65.1"
     "@sentry/react": "npm:^11.12.0"
-    "@storybook/react": "npm:^10.6.8"
+    "@storybook/react": "npm:^11.0.3"
     "@storybook/react-vite": "npm:^10.6.2"
     "@types/node": "npm:^26.6.6"
     "@types/react": "npm:^19.3.0"
