@@ -17,13 +17,20 @@ import {
 } from "./privacyState";
 import { useZkVaultContext } from "./ZkVaultContext";
 
-const statusLook: Record<PrivacyStatus, { palette: string; icon: IconType }> = {
-  unavailable: { palette: "gray", icon: LuInfo },
-  off: { palette: "gray", icon: LuShieldOff },
-  checking: { palette: "gray", icon: LuLoaderCircle },
-  unlocked: { palette: "green", icon: LuLockOpen },
-  locked: { palette: "orange", icon: LuLock },
-};
+interface StatusLook {
+  palette: string;
+  icon: IconType;
+}
+
+const UNAVAILABLE_LOOK: StatusLook = { palette: "gray", icon: LuInfo };
+
+const STATUS_LOOKS = new Map<PrivacyStatus, StatusLook>([
+  ["unavailable", UNAVAILABLE_LOOK],
+  ["off", { palette: "gray", icon: LuShieldOff }],
+  ["checking", { palette: "gray", icon: LuLoaderCircle }],
+  ["unlocked", { palette: "green", icon: LuLockOpen }],
+  ["locked", { palette: "orange", icon: LuLock }],
+]);
 
 /** Oben auf der Datenschutz-Seite: Zustand des Speichers und die passende Aktion. */
 export function PrivacyStatusBanner() {
@@ -35,7 +42,7 @@ export function PrivacyStatusBanner() {
 
   const { status, action, canDisable, activeCredential } =
     privacyStateOf(vault);
-  const { palette, icon: Icon } = statusLook[status];
+  const { palette, icon: Icon } = STATUS_LOOKS.get(status) ?? UNAVAILABLE_LOOK;
 
   const description =
     status === "unlocked" && activeCredential

@@ -26,8 +26,8 @@ import {
 } from "./settingsNavigation";
 import { settingsSummaries } from "./settingsSummaries";
 import {
+  getSettingsSectionMeta,
   settingsSectionGroups,
-  settingsSectionMeta,
 } from "./settingsSectionMeta";
 import { useSettingsNavigation } from "./SettingsNavigationContext";
 import { SettingsSectionContent } from "./SettingsSectionContent";
@@ -66,11 +66,11 @@ function useMobileSummaries() {
     defaultBaseUrl: defaultOpenAIBaseUrl,
     privacyStatus: privacyStateOf(vault).status,
     gptCount: customGpts.length,
-    attachmentCount: getChatAttachmentReferences(chat?.[currentChat]).length,
+    attachmentCount: getChatAttachmentReferences(chat.at(currentChat)).length,
   });
 
   return (section: SettingsSection) =>
-    (summaries[section] ?? [])
+    (summaries.get(section) ?? [])
       .map((part) => ("text" in part ? part.text : t(part.key, part.values)))
       .join(" · ");
 }
@@ -106,8 +106,11 @@ function MobileHome() {
               overflow="hidden"
             >
               {group.map((id, index) => {
-                const { icon: Icon, labelKey, tileColor } =
-                  settingsSectionMeta[id];
+                const {
+                  icon: Icon,
+                  labelKey,
+                  tileColor,
+                } = getSettingsSectionMeta(id);
                 return (
                   <Button
                     key={id}
@@ -229,7 +232,7 @@ function describeMobilePage(
 ): MobilePageDetail | null {
   switch (page.kind) {
     case "section": {
-      const meta = settingsSectionMeta[page.section];
+      const meta = getSettingsSectionMeta(page.section);
       return {
         title: t(meta.labelKey),
         description: t(meta.descriptionKey),

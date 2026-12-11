@@ -25,7 +25,7 @@ const themes = new Set(["light", "dark", "auto"]);
  */
 export function settingsSummaries(
   input: SettingsSummaryInput,
-): Partial<Record<SettingsSection, SummaryPart[]>> {
+): Map<SettingsSection, SummaryPart[]> {
   const general: SummaryPart[] = [];
   if (themes.has(input.theme)) {
     general.push({ key: `settings_theme_${input.theme}` });
@@ -39,17 +39,20 @@ export function settingsSummaries(
   const count = (n: number): SummaryPart[] =>
     n > 0 ? [{ text: String(n) }] : [];
 
-  return {
-    general,
-    connection: [
-      {
-        key: customEndpoint
-          ? "settings_summary_custom_endpoint"
-          : "settings_summary_default_endpoint",
-      },
+  return new Map<SettingsSection, SummaryPart[]>([
+    ["general", general],
+    [
+      "connection",
+      [
+        {
+          key: customEndpoint
+            ? "settings_summary_custom_endpoint"
+            : "settings_summary_default_endpoint",
+        },
+      ],
     ],
-    privacy: [{ key: `settings_summary_privacy_${input.privacyStatus}` }],
-    gpts: count(input.gptCount),
-    attachments: count(input.attachmentCount),
-  };
+    ["privacy", [{ key: `settings_summary_privacy_${input.privacyStatus}` }]],
+    ["gpts", count(input.gptCount)],
+    ["attachments", count(input.attachmentCount)],
+  ]);
 }

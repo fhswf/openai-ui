@@ -21,7 +21,7 @@ function summarize(overrides: Partial<SettingsSummaryInput> = {}) {
 
 describe("settingsSummaries", () => {
   it("combines theme and language", () => {
-    expect(summarize().general).toEqual([
+    expect(summarize().get("general")).toEqual([
       { key: "settings_theme_light" },
       { text: "Deutsch" },
     ]);
@@ -29,35 +29,35 @@ describe("settingsSummaries", () => {
 
   it("skips an unknown theme and a missing language", () => {
     expect(
-      summarize({ theme: "neon", languageLabel: undefined }).general,
+      summarize({ theme: "neon", languageLabel: undefined }).get("general"),
     ).toEqual([]);
   });
 
   it("tells the default endpoint from a custom one", () => {
-    expect(summarize().connection).toEqual([
+    expect(summarize().get("connection")).toEqual([
       { key: "settings_summary_default_endpoint" },
     ]);
-    expect(summarize({ baseUrl: "  " }).connection).toEqual([
+    expect(summarize({ baseUrl: "  " }).get("connection")).toEqual([
       { key: "settings_summary_default_endpoint" },
     ]);
-    expect(summarize({ baseUrl: "https://my.proxy/v1" }).connection).toEqual([
-      { key: "settings_summary_custom_endpoint" },
-    ]);
+    expect(
+      summarize({ baseUrl: "https://my.proxy/v1" }).get("connection"),
+    ).toEqual([{ key: "settings_summary_custom_endpoint" }]);
   });
 
   it("shows the privacy status", () => {
-    expect(summarize({ privacyStatus: "locked" }).privacy).toEqual([
+    expect(summarize({ privacyStatus: "locked" }).get("privacy")).toEqual([
       { key: "settings_summary_privacy_locked" },
     ]);
   });
 
   it("counts GPTs and attachments, but stays empty at zero", () => {
     const summaries = summarize({ gptCount: 3, attachmentCount: 0 });
-    expect(summaries.gpts).toEqual([{ text: "3" }]);
-    expect(summaries.attachments).toEqual([]);
+    expect(summaries.get("gpts")).toEqual([{ text: "3" }]);
+    expect(summaries.get("attachments")).toEqual([]);
   });
 
   it("has no summary for the backup section", () => {
-    expect(summarize().backup).toBeUndefined();
+    expect(summarize().get("backup")).toBeUndefined();
   });
 });

@@ -13,8 +13,8 @@ import {
 import { useTranslation } from "react-i18next";
 import { activeGptId, activeSection } from "./settingsNavigation";
 import {
+  getSettingsSectionMeta,
   settingsSectionGroups,
-  settingsSectionMeta,
 } from "./settingsSectionMeta";
 import { useSettingsNavigation } from "./SettingsNavigationContext";
 import { SettingsSectionContent } from "./SettingsSectionContent";
@@ -26,7 +26,7 @@ export function SettingsDesktopLayout() {
   const { stack, openSection } = useSettingsNavigation();
   // Ohne gewählten Bereich (z. B. frisch geöffnet) startet der Desktop bei "Allgemein".
   const section = activeSection(stack) ?? "general";
-  const meta = settingsSectionMeta[section];
+  const meta = getSettingsSectionMeta(section);
   // Die Bearbeiten-Ansicht eines GPTs bringt eigene Überschrift und Zurück-Knopf mit.
   const showHeading = !activeGptId(stack);
 
@@ -67,7 +67,7 @@ export function SettingsDesktopLayout() {
             <React.Fragment key={group.join("-")}>
               {groupIndex > 0 && <Separator my="2.5" mx="2" />}
               {group.map((id) => {
-                const { icon: Icon, labelKey } = settingsSectionMeta[id];
+                const { icon: Icon, labelKey } = getSettingsSectionMeta(id);
                 const selected = id === section;
                 return (
                   <Button

@@ -32,31 +32,18 @@ export function popPage(stack: SettingsStack): SettingsStack {
 }
 
 export function currentPage(stack: SettingsStack): SettingsPage {
-  return stack[stack.length - 1] ?? HOME;
-}
-
-/** Sucht von oben nach unten die erste Seite, für die `pick` einen Wert liefert. */
-function findFromTop<T>(
-  stack: SettingsStack,
-  pick: (page: SettingsPage) => T | undefined,
-): T | undefined {
-  for (let index = stack.length - 1; index >= 0; index--) {
-    const value = pick(stack[index]);
-    if (value !== undefined) return value;
-  }
-  return undefined;
+  return stack.at(-1) ?? HOME;
 }
 
 /** Bereich, zu dem die sichtbare Seite gehört (für die Markierung in der Sidebar). */
-export function activeSection(stack: SettingsStack): SettingsSection | undefined {
-  return findFromTop(stack, (page) =>
-    page.kind === "section" ? page.section : undefined,
-  );
+export function activeSection(
+  stack: SettingsStack,
+): SettingsSection | undefined {
+  // findLast sucht von oben (Ende des Stapels) nach unten.
+  return stack.findLast((page) => page.kind === "section")?.section;
 }
 
 /** GPT, das gerade bearbeitet wird. */
 export function activeGptId(stack: SettingsStack): string | undefined {
-  return findFromTop(stack, (page) =>
-    page.kind === "gpt" ? page.gptId : undefined,
-  );
+  return stack.findLast((page) => page.kind === "gpt")?.gptId;
 }
