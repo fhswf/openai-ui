@@ -1,7 +1,7 @@
 import React, { act } from "react";
 import { ChakraProvider, defaultSystem } from "@chakra-ui/react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MessageRender } from "../MessageRender";
 
 vi.mock("../context", () => ({
@@ -30,20 +30,18 @@ const markdown = [
   "```",
 ].join("\n");
 
+// jsdom does not implement `innerText`, which the copy button reads from the
+// rendered code block.
+function stubInnerText(root: HTMLElement) {
+  for (const element of root.querySelectorAll<HTMLElement>("*")) {
+    element.innerText = element.textContent ?? "";
+  }
+}
+
 describe("MessageRender code snippet copy buttons", () => {
   let container: HTMLDivElement;
   let root: Root;
   let writeText: ReturnType<typeof vi.fn>;
-
-  beforeAll(() => {
-    // jsdom does not implement `innerText`, which the copy button reads.
-    Reflect.defineProperty(HTMLElement.prototype, "innerText", {
-      configurable: true,
-      get() {
-        return this.textContent ?? "";
-      },
-    });
-  });
 
   beforeEach(() => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
@@ -59,9 +57,10 @@ describe("MessageRender code snippet copy buttons", () => {
       root.render(
         <ChakraProvider value={defaultSystem}>
           <MessageRender>{markdown}</MessageRender>
-        </ChakraProvider>
+        </ChakraProvider>,
       );
     });
+    stubInnerText(container);
   });
 
   afterEach(() => {
@@ -76,20 +75,21 @@ describe("MessageRender code snippet copy buttons", () => {
     return Array.from(container.querySelectorAll<HTMLElement>(".copy"));
   }
 
-  async function clickCopyButton(button: HTMLElement | undefined) {
-    expect(button).toBeDefined();
+  async function clickCopyButton(index: number) {
+    const buttons = copyButtons();
+    expect(buttons).toHaveLength(2);
+    const button = buttons.at(index);
+    if (!button) {
+      throw new Error(`Copy button ${index} not found`);
+    }
     await act(async () => {
-      button?.click();
+      button.dispatchEvent(new MouseEvent("click", { bubbles: true }));
       await Promise.resolve();
     });
   }
 
   it("copies the snippet that owns the clicked button", async () => {
-    const [firstButton, secondButton] = copyButtons();
-    expect(firstButton).toBeDefined();
-    expect(secondButton).toBeDefined();
-
-    await clickCopyButton(firstButton);
+    await clickCopyButton(0);
 
     expect(writeText).toHaveBeenCalledTimes(1);
     expect(writeText.mock.calls[0][0]).toContain("const first = 1;");
@@ -97,11 +97,7 @@ describe("MessageRender code snippet copy buttons", () => {
   });
 
   it("copies the last snippet when its own button is clicked", async () => {
-    const [firstButton, secondButton] = copyButtons();
-    expect(firstButton).toBeDefined();
-    expect(secondButton).toBeDefined();
-
-    await clickCopyButton(secondButton);
+    await clickCopyButton(1);
 
     expect(writeText).toHaveBeenCalledTimes(1);
     expect(writeText.mock.calls[0][0]).toContain("const second = 2;");
