@@ -61,7 +61,7 @@ function MobileGptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
     label: string,
     description: string,
     checked: boolean,
-    onChange: (checked: boolean) => void,
+    onChange: React.Dispatch<boolean>,
     testId?: string,
   ) => (
     <SettingRow

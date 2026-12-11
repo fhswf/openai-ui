@@ -1,17 +1,9 @@
-import React, { useEffect, useState } from "react";
-import { Dialog, Portal, useBreakpointValue } from "@chakra-ui/react";
+import React from "react";
+import { Dialog, Portal } from "@chakra-ui/react";
 import { useGlobal } from "../context";
 import { useFeatureTour } from "../tours/FeatureTourContext";
-import {
-  createSettingsStack,
-  popPage,
-  pushPage,
-} from "./settingsNavigation";
-import {
-  SettingsLayout,
-  SettingsNavigation,
-  SettingsNavigationContext,
-} from "./SettingsNavigationContext";
+import { SettingsNavigationContext } from "./SettingsNavigationContext";
+import { useSettingsNavigationState } from "./useSettingsNavigationState";
 import { SettingsDesktopLayout } from "./SettingsDesktopLayout";
 import { SettingsMobileLayout } from "./SettingsMobileLayout";
 import { ZkVaultProvider } from "./privacy/ZkVaultContext";
@@ -61,49 +53,12 @@ export function SettingsDialog() {
 }
 
 function SettingsContent() {
-  const { is, setIs } = useGlobal();
-  const requestedSection = is.settingsSection;
-  const [stack, setStack] = useState(() =>
-    createSettingsStack(requestedSection),
-  );
-
-  // Ein angefragter Bereich (Tour, Teilen-Dialog) ist ein einmaliger Auftrag:
-  // Stapel neu aufbauen und den Auftrag wieder löschen.
-  useEffect(() => {
-    if (!requestedSection) return;
-    setStack(createSettingsStack(requestedSection));
-    setIs({ settingsSection: undefined });
-    // setIs ist bei jedem Render neu; nur auf neue Aufträge reagieren.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [requestedSection]);
-
-  const layout: SettingsLayout =
-    useBreakpointValue({ base: "mobile", md: "desktop" }, { ssr: false }) ??
-    "mobile";
-
-  // Bewusst ohne useMemo: setIs setzt `is` aus dem aktuellen Render zusammen.
-  // Eine gemerkte Funktion würde später veraltete Werte zurückschreiben.
-  const navigation: SettingsNavigation = {
-    layout,
-    stack,
-    push: (page) => {
-      setStack((current) => pushPage(current, page));
-    },
-    pop: () => {
-      setStack(popPage);
-    },
-    openSection: (section) => {
-      setStack(createSettingsStack(section));
-    },
-    close: () => {
-      setIs({ config: false });
-    },
-  };
+  const navigation = useSettingsNavigationState();
 
   return (
     <SettingsNavigationContext.Provider value={navigation}>
       <ZkVaultProvider>
-        {layout === "desktop" ? (
+        {navigation.layout === "desktop" ? (
           <SettingsDesktopLayout />
         ) : (
           <SettingsMobileLayout />

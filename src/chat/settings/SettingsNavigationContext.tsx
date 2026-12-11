@@ -1,20 +1,8 @@
 import { createContext, useContext } from "react";
-import type {
-  SettingsPage,
-  SettingsSection,
-  SettingsStack,
-} from "./settingsNavigation";
+import type { useSettingsNavigationState } from "./useSettingsNavigationState";
 
-export type SettingsLayout = "desktop" | "mobile";
-
-export interface SettingsNavigation {
-  layout: SettingsLayout;
-  stack: SettingsStack;
-  push: (page: SettingsPage) => void;
-  pop: () => void;
-  openSection: (section: SettingsSection) => void;
-  close: () => void;
-}
+/** Der Typ folgt der Implementierung im Hook, statt sie nachzuschreiben. */
+export type SettingsNavigation = ReturnType<typeof useSettingsNavigationState>;
 
 export const SettingsNavigationContext =
   createContext<SettingsNavigation | null>(null);

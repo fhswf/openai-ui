@@ -168,7 +168,7 @@ export function SettingsField({ label, helperText, children }: SettingsFieldProp
 
 interface SettingsSegmentedProps {
   value: string;
-  onChange: (value: string) => void;
+  onChange: React.Dispatch<string>;
   items: { value: string; label: string }[];
   /** Ergibt data-testid = Präfix + value, z. B. "themeSelectlight". */
   testIdPrefix?: string;

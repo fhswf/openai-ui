@@ -30,7 +30,7 @@ interface CustomGptShareDialogProps {
   getExportData: () => CustomGptExport;
   /** Opened from outside, e.g. from a menu or the editor header. */
   open: boolean;
-  onOpenChange: (open: boolean) => void;
+  onOpenChange: React.Dispatch<boolean>;
 }
 
 function showError(title: string, description?: string) {
