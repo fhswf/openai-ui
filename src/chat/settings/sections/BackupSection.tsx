@@ -14,6 +14,7 @@ import { useGlobal } from "../../context";
 import { initState } from "../../context/initState";
 import { GlobalState } from "../../context/types";
 import { exportSettings, importSettings } from "../../utils/settings";
+import { nonEmpty } from "../../utils/text";
 import { useSettingsNavigation } from "../SettingsNavigationContext";
 import { SettingsActionRow, SettingsGroup } from "../SettingsRows";
 
@@ -23,7 +24,7 @@ export function BackupSection() {
   const { layout } = useSettingsNavigation();
 
   const handleImport = (details: FileUploadFileAcceptDetails) => {
-    const file = details.files[0];
+    const file = details.files.at(0);
     if (!file) return;
     importSettings(file)
       .then((settings: GlobalState) => {
@@ -36,11 +37,13 @@ export function BackupSection() {
           type: "success",
         });
       })
-      .catch((error) => {
+      .catch((error: unknown) => {
         console.error("Error importing settings:", error);
+        const message =
+          error instanceof Error ? nonEmpty(error.message) : undefined;
         toaster.create({
           title: t("import_settings_error"),
-          description: error.message || t("import_settings_error_desc"),
+          description: message ?? t("import_settings_error_desc"),
           duration: 5000,
           type: "error",
         });

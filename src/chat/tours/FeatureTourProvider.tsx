@@ -194,7 +194,10 @@ const tourPreparationActions: Record<
     openMenuTrigger("chat-options-trigger"),
   "open-mcp-services-dialog": (step, context) =>
     prepareMcpServicesDialog(step, context),
-  "open-settings": async (step, context) => prepareSettings(step, context),
+  "open-settings": (step, context) => {
+    prepareSettings(step, context);
+    return Promise.resolve();
+  },
 };
 
 async function prepareTourStep(

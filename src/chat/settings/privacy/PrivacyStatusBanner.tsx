@@ -84,7 +84,8 @@ export function PrivacyStatusBanner() {
   };
 
   // Auf dem Desktop steht die Passkey-Liste direkt darunter – dort wird gewählt.
-  const showAction = action && !(action.kind === "choosePasskey" && !mobile);
+  const visibleAction =
+    action?.kind === "choosePasskey" && !mobile ? null : action;
   const disabled = busy || loadingAccountKey;
 
   return (
@@ -117,20 +118,20 @@ export function PrivacyStatusBanner() {
         </Text>
         <Text fontSize="sm">{description}</Text>
       </Box>
-      {(showAction || canDisable) && (
+      {(visibleAction !== null || canDisable) && (
         <HStack gap="2" flexShrink={0} ms={mobile ? "8" : "0"}>
-          {showAction && action && (
+          {visibleAction && (
             <Button
               size="sm"
               colorPalette="blue"
               disabled={disabled}
               loading={busy}
               onClick={() => {
-                runAction(action);
+                runAction(visibleAction);
               }}
               data-testid="settings-privacy-action"
             >
-              {actionLabel(action)}
+              {actionLabel(visibleAction)}
             </Button>
           )}
           {canDisable && (

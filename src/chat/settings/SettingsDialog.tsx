@@ -25,7 +25,7 @@ export function SettingsDialog() {
 
   return (
     <Dialog.Root
-      open={Boolean(is?.config)}
+      open={Boolean(is.config)}
       onOpenChange={(event) => {
         setIs({ config: event.open });
       }}
@@ -62,7 +62,7 @@ export function SettingsDialog() {
 
 function SettingsContent() {
   const { is, setIs } = useGlobal();
-  const requestedSection = is?.settingsSection;
+  const requestedSection = is.settingsSection;
   const [stack, setStack] = useState(() =>
     createSettingsStack(requestedSection),
   );

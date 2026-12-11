@@ -5,9 +5,11 @@ import { useGlobal } from "../../context";
 import { useOptions } from "../../hooks";
 import {
   chatVault,
+  VaultError,
   type VaultCredential,
   type VaultUserKey,
 } from "../../service/chatVault";
+import { nonEmpty } from "../../utils/text";
 import {
   clearActiveCredentialId,
   clearPrivateKey,
@@ -46,7 +48,8 @@ function getCredentials(key: VaultUserKey | null): VaultCredential[] {
   return [
     {
       credentialId: key.credentialId,
-      name: key.credentialName || t("zk_storage_default_passkey_name"),
+      name:
+        nonEmpty(key.credentialName) ?? t("zk_storage_default_passkey_name"),
       createdAt: "",
     },
   ];
@@ -55,8 +58,9 @@ function getCredentials(key: VaultUserKey | null): VaultCredential[] {
 export function useZkVault() {
   const { options, user } = useGlobal();
   const { setGeneral } = useOptions();
-  const enabled = options.general.zkStorage ?? false;
-  const lazyHistory = options.general.zkLazyHistory ?? false;
+  // Ältere gespeicherte Einstellungen kennen diese Felder evtl. noch nicht.
+  const enabled = Boolean(options.general.zkStorage);
+  const lazyHistory = Boolean(options.general.zkLazyHistory);
   const userIdentity = user?.affiliations?.["fh-swf.de"]
     ? user?.sub ?? user?.id ?? user?.email ?? null
     : null;
@@ -100,7 +104,7 @@ export function useZkVault() {
 
   const markActiveCredential = (credentialId: string) => {
     setActiveCredentialId(credentialId);
-    void saveActiveCredentialId(credentialId).catch((error) => {
+    void saveActiveCredentialId(credentialId).catch((error: unknown) => {
       console.warn("Could not save the active passkey indicator:", error);
     });
   };
@@ -143,8 +147,8 @@ export function useZkVault() {
           setLoadingAccountKey(false);
         }
       })
-      .catch((error) => {
-        if (error?.status !== 404) {
+      .catch((error: unknown) => {
+        if (!(error instanceof VaultError && error.status === 404)) {
           console.error("Could not inspect the encrypted chat key:", error);
         }
         if (!cancelled) {
@@ -163,7 +167,7 @@ export function useZkVault() {
     setCredentialName("");
     setAuthorizationCredentialId(
       mode === "additional"
-        ? vaultKey?.credentialId ?? credentials[0]?.credentialId ?? ""
+        ? vaultKey?.credentialId ?? credentials.at(0)?.credentialId ?? ""
         : ""
     );
     setRegistrationMode(mode);
@@ -197,7 +201,7 @@ export function useZkVault() {
     setCredentialName("");
     setVaultLinkSourceCredentialId(
       activeCredentialId ??
-        credentials[0]?.credentialId ??
+        credentials.at(0)?.credentialId ??
         DISCOVERABLE_PASSKEY
     );
     setVaultLinkMode("source");
@@ -291,7 +295,7 @@ export function useZkVault() {
     setMasterKeyBackupFile(null);
     setMasterKeyBackupCredentialId(
       activeCredentialId ??
-        credentials[0]?.credentialId ??
+        credentials.at(0)?.credentialId ??
         DISCOVERABLE_PASSKEY
     );
     setMasterKeyBackupMode(mode);
@@ -367,7 +371,7 @@ export function useZkVault() {
         await masterKeyBackupFile.text(),
         masterKeyBackupPassword
       );
-      await clearActiveCredentialId().catch((error) => {
+      await clearActiveCredentialId().catch((error: unknown) => {
         console.warn("Could not clear the active passkey indicator:", error);
       });
       setVaultKey(updatedKey);
@@ -575,7 +579,7 @@ export function useZkVault() {
         const primaryCredential =
           remainingCredentials.find(
             (item) => item.credentialId === current.credentialId
-          ) ?? remainingCredentials[0];
+          ) ?? remainingCredentials.at(0);
         return {
           ...current,
           credentialId: primaryCredential?.credentialId ?? current.credentialId,
@@ -587,7 +591,7 @@ export function useZkVault() {
         setEditingCredentialId(null);
       }
       if (activeCredentialId === credential.credentialId) {
-        void clearActiveCredentialId().catch((error) => {
+        void clearActiveCredentialId().catch((error: unknown) => {
           console.warn("Could not clear the active passkey indicator:", error);
         });
         setActiveCredentialId(null);

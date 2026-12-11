@@ -62,7 +62,7 @@ function useMobileSummaries() {
     languageLabel: languageOptions.find(
       (option) => option.value === options.general.language,
     )?.label,
-    baseUrl: options.openai.baseUrl ?? "",
+    baseUrl: options.openai.baseUrl,
     defaultBaseUrl: defaultOpenAIBaseUrl,
     privacyStatus: privacyStateOf(vault).status,
     gptCount: customGpts.length,
