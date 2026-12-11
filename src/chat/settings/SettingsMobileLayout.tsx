@@ -176,8 +176,10 @@ function MobileDetail({ page }: { page: Exclude<SettingsPage, { kind: "home" }> 
 
   return (
     <>
+      {/* Seiten mindestens so breit wie ihre Knöpfe; ein langer Titel wird gekürzt. */}
       <Grid
-        templateColumns="1fr auto 1fr"
+        templateColumns="minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr)"
+        columnGap="2"
         alignItems="center"
         px="1"
         py="2"
