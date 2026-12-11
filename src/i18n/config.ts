@@ -123,11 +123,11 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           zk_storage_passkey_added_help:
             "This passkey can now unlock your encrypted chats.",
           zk_storage_no_passkey_for_site:
-            "The shared chat vault exists, but this site does not have a passkey yet. Open encrypted chat storage settings and choose “Create a passkey for this site” to link it.",
+            "The shared chat vault exists, but this site does not have a passkey yet. Open “Privacy & storage” in the settings to connect this site.",
           zk_storage_link_vault: "Create a passkey for this site",
           zk_storage_link_target_title: "Create a passkey for this site",
           zk_storage_link_target_help:
-            "Copy this one-time request to a site where you already have a vault passkey. There, open encrypted chat settings, choose “Link this vault to another site,” paste the request, and copy the response back here. The backend never receives the codes or the private key. Keep this dialog open until linking is complete.",
+            "Copy this one-time request to a site where you already have a vault passkey. There, open “Privacy & storage” in the settings, choose “Connect with another website” under passkeys, paste the request, and copy the response back here. The backend never receives the codes or the private key. Keep this dialog open until linking is complete.",
           zk_storage_link_source_title: "Link another site to this vault",
           zk_storage_link_source_help:
             "Paste a one-time request created on another allowed site. Check the destination address. After you confirm with a passkey, copy the response back to that site.",
@@ -1338,7 +1338,7 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           delete_attachment: "Datei und ihre Chatverweise löschen",
           attachment_unavailable: "Datei konnte nicht geladen werden",
           attachment_no_preview:
-            "Dieser Dateityp kann hier nicht angezeigt werden. Laden Sie die Datei herunter, um sie zu öffnen.",
+            "Dieser Dateityp kann hier nicht angezeigt werden. Lade die Datei herunter, um sie zu öffnen.",
           clear_thread: "Chat löschen",
           reload_thread: "Unterhaltung neu laden",
           new_chat: "Neuer Chat",
@@ -1378,7 +1378,7 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           gravatar: "Gravatar",
           zk_storage_enabled: "Verschlüsselte Chatspeicherung aktiviert",
           zk_storage_enabled_help:
-            "Ihre Chats, Einstellungen und referenzierten Dateien werden jetzt verschlüsselt synchronisiert. Der Server kann ihre Inhalte nicht lesen.",
+            "Deine Chats, Einstellungen und referenzierten Dateien werden jetzt verschlüsselt synchronisiert. Der Server kann ihre Inhalte nicht lesen.",
           zk_storage_disabled: "Verschlüsselte Chatspeicherung auf dieser Website ausgeschaltet",
           zk_storage_disabled_help:
             "Der lokale Schlüssel-Cache dieser Website wurde gelöscht. Der gemeinsame Speicher und die Passkeys bleiben verfügbar, auch auf anderen Websites.",
@@ -1388,10 +1388,10 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "Entsperren Sie Ihre verschlüsselten Chats und Einstellungen auf diesem Gerät mit Ihrem Passkey.",
           zk_storage_sync_prompt_title: "Verschlüsselte Chats und Einstellungen sind verfügbar",
           zk_storage_sync_prompt_description:
-            "Sie haben den verschlüsselten Speicher bereits aktiviert. Wählen Sie einen Ihrer registrierten Passkeys oder Geräte, um Ihre Chats und Einstellungen auf diesem Gerät zu synchronisieren.",
+            "Du hast den verschlüsselten Speicher bereits aktiviert. Wähle einen deiner registrierten Passkeys oder Geräte, um deine Chats und Einstellungen auf diesem Gerät zu synchronisieren.",
           zk_storage_sync_prompt_action: "Entsperren und synchronisieren",
           zk_storage_sync_prompt_later: "Später",
-          zk_storage_choose_passkey: "Wählen Sie einen Passkey oder ein Gerät zum Entsperren Ihrer Chats und Einstellungen:",
+          zk_storage_choose_passkey: "Wähle einen Passkey oder ein Gerät zum Entsperren deiner Chats und Einstellungen:",
           zk_storage_unlock_with: "Mit {{name}} entsperren",
           zk_storage_discoverable_passkey: "Einen verfügbaren Passkey auf diesem Gerät verwenden",
           zk_master_key_backup_export: "Sicherung exportieren",
@@ -1399,30 +1399,30 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           zk_master_key_backup_export_title: "Verschlüsselten Hauptschlüssel exportieren",
           zk_master_key_backup_import_title: "Hauptschlüssel wiederherstellen",
           zk_master_key_backup_export_help:
-            "Die heruntergeladene Datei enthält nur einen verschlüsselten Schlüssel. Wer sowohl die Datei als auch das Kennwort besitzt, kann Ihre verschlüsselten Chats und Einstellungen öffnen. Bewahren Sie beides getrennt und sicher auf.",
+            "Die heruntergeladene Datei enthält nur einen verschlüsselten Schlüssel. Wer sowohl die Datei als auch das Kennwort besitzt, kann deine verschlüsselten Chats und Einstellungen öffnen. Bewahre beides getrennt und sicher auf.",
           zk_master_key_backup_import_help:
-            "Stellen Sie die Sicherung für dieses angemeldete Konto wieder her. Der Schlüssel wird mit dem öffentlichen Speicherschlüssel des Kontos abgeglichen und im geschützten Schlüssel-Cache dieses Browsers gespeichert.",
+            "Stelle die Sicherung für dieses angemeldete Konto wieder her. Der Schlüssel wird mit dem öffentlichen Speicherschlüssel des Kontos abgeglichen und im geschützten Schlüssel-Cache dieses Browsers gespeichert.",
           zk_master_key_backup_passkey: "Mit einem Passkey bestätigen",
           zk_master_key_backup_password: "Kennwort der Sicherung",
           zk_master_key_backup_password_confirm: "Kennwort bestätigen",
           zk_master_key_backup_password_help:
-            "Verwenden Sie mindestens 16 Zeichen. Dieses Kennwort verschlüsselt die Sicherung und kann bei Verlust nicht wiederhergestellt werden.",
+            "Verwende mindestens 16 Zeichen. Dieses Kennwort verschlüsselt die Sicherung und kann bei Verlust nicht wiederhergestellt werden.",
           zk_master_key_backup_file: "Verschlüsselte Sicherungsdatei",
           zk_master_key_backup_exported: "Verschlüsselte Hauptschlüssel-Sicherung heruntergeladen",
           zk_master_key_backup_restored: "Hauptschlüssel wiederhergestellt",
           zk_master_key_backup_restored_help:
-            "Dieser Browser kann Ihre verschlüsselten Chats und Einstellungen jetzt öffnen.",
+            "Dieser Browser kann deine verschlüsselten Chats und Einstellungen jetzt öffnen.",
           zk_master_key_backup_restore_error:
             "Die Hauptschlüssel-Sicherung konnte nicht wiederhergestellt werden",
           zk_storage_rename_passkey: "Umbenennen",
           zk_storage_save_name: "Namen speichern",
           zk_storage_delete_passkey: "Löschen",
           zk_storage_delete_passkey_confirm:
-            "„{{name}}“ aus Ihrem Konto für verschlüsselte Chats entfernen? Dieser Passkey kann die Chats dann hier nicht mehr entsperren. Auf Ihrem Gerät oder im Passwort-Manager kann er weiterhin gespeichert sein und muss dort separat gelöscht werden. Mindestens ein funktionierender Passkey muss verbleiben.",
+            "„{{name}}“ aus deinem Konto für verschlüsselte Chats entfernen? Dieser Passkey kann die Chats dann hier nicht mehr entsperren. Auf deinem Gerät oder im Passwort-Manager kann er weiterhin gespeichert sein und muss dort separat gelöscht werden. Mindestens ein funktionierender Passkey muss verbleiben.",
           zk_storage_passkey_renamed: "Passkey umbenannt",
           zk_storage_passkey_deleted: "Passkey entfernt",
           zk_storage_passkey_deleted_help:
-            "Der Passkey wurde aus diesem Konto entfernt. Wenn Sie ihn auch von Ihrem Gerät oder aus dem Passwort-Manager löschen möchten, entfernen Sie ihn dort separat.",
+            "Der Passkey wurde aus diesem Konto entfernt. Wenn du ihn auch von deinem Gerät oder aus dem Passwort-Manager löschen möchtest, entferne ihn dort separat.",
           zk_storage_last_credential_help:
             "Dies ist der letzte Passkey für den gemeinsamen Speicher und kann hier nicht entfernt werden.",
           zk_storage_active_passkey:
@@ -1434,9 +1434,9 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           zk_storage_passkey_name_label: "Name",
           zk_storage_passkey_name_placeholder: "Zum Beispiel Laptop oder Telefon",
           zk_storage_passkey_name_help:
-            "Wählen Sie einen Namen, den Sie beim Entsperren Ihrer Chats auf einem anderen Gerät wiedererkennen.",
+            "Wähle einen Namen, den du beim Entsperren deiner Chats auf einem anderen Gerät wiedererkennst.",
           zk_storage_add_passkey_confirmation_help:
-            "Damit wählen Sie den registrierten Passkey anhand seines Namens aus, nicht den Passwort-Manager. Wählen Sie im Windows-Sicherheitsdialog „iPhone, iPad oder Android-Gerät“, um den Passkey auf Ihrem Telefon zu verwenden. Danach können Sie einen neuen Passkey für denselben Chatspeicher anlegen.",
+            "Damit wählst du den registrierten Passkey anhand seines Namens aus, nicht den Passwort-Manager. Wähle im Windows-Sicherheitsdialog „iPhone, iPad oder Android-Gerät“, um den Passkey auf deinem Telefon zu verwenden. Danach kannst du einen neuen Passkey für denselben Chatspeicher anlegen.",
           zk_storage_confirm_with_passkey_label:
             "Mit diesem bestehenden Passkey bestätigen",
           zk_storage_register_passkey: "Weiter",
@@ -1444,34 +1444,34 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           zk_storage_cancel: "Abbrechen",
           zk_storage_passkey_added: "Passkey registriert",
           zk_storage_passkey_added_help:
-            "Mit diesem Passkey können Sie jetzt Ihre verschlüsselten Chats entsperren.",
+            "Mit diesem Passkey kannst du jetzt deine verschlüsselten Chats entsperren.",
           zk_storage_no_passkey_for_site:
-            "Der gemeinsame Chatspeicher ist vorhanden, aber für diese Website ist noch kein Passkey registriert. Öffnen Sie die Einstellungen der verschlüsselten Chatspeicherung und wählen Sie „Passkey für diese Website erstellen“, um sie zu verbinden.",
+            "Der gemeinsame Chatspeicher ist vorhanden, aber für diese Website ist noch kein Passkey registriert. Öffne in den Einstellungen „Datenschutz & Speicher“, um diese Website zu verbinden.",
           zk_storage_link_vault: "Passkey für diese Website erstellen",
           zk_storage_link_target_title: "Passkey für diese Website erstellen",
           zk_storage_link_target_help:
-            "Kopieren Sie diese einmalige Anfrage zu einer Website, auf der bereits ein Passkey für den Chatspeicher existiert. Öffnen Sie dort die Einstellungen der verschlüsselten Chats, wählen Sie „Diesen Speicher mit einer anderen Website verbinden“, fügen Sie die Anfrage ein und kopieren Sie die Antwort hierher zurück. Das Backend erhält weder die Codes noch den privaten Schlüssel. Lassen Sie diesen Dialog geöffnet, bis die Verbindung abgeschlossen ist.",
+            "Kopiere diese einmalige Anfrage zu einer Website, auf der bereits ein Passkey für den Chatspeicher existiert. Öffne dort in den Einstellungen „Datenschutz & Speicher“, wähle bei den Passkeys „Mit anderer Website verbinden“, füge die Anfrage ein und kopiere die Antwort hierher zurück. Das Backend erhält weder die Codes noch den privaten Schlüssel. Lass diesen Dialog geöffnet, bis die Verbindung abgeschlossen ist.",
           zk_storage_link_source_title: "Andere Website mit diesem Speicher verbinden",
           zk_storage_link_source_help:
-            "Fügen Sie eine einmalige Anfrage von einer anderen erlaubten Website ein. Prüfen Sie die Zieladresse. Bestätigen Sie anschließend mit einem Passkey und kopieren Sie die Antwort zurück zu dieser Website.",
+            "Füge eine einmalige Anfrage von einer anderen erlaubten Website ein. Prüfe die Zieladresse. Bestätige anschließend mit einem Passkey und kopiere die Antwort zurück zu dieser Website.",
           zk_storage_link_request_code: "Einmaliger Anfragecode",
           zk_storage_link_response_code: "Einmaliger Antwortcode",
           zk_storage_link_target_origin: "Zielwebsite: {{origin}}",
           zk_storage_link_confirm:
-            "Eine verschlüsselte Verbindung für {{origin}} erstellen? Fahren Sie nur fort, wenn Sie die Anfrage auf dieser Website erstellt haben.",
+            "Eine verschlüsselte Verbindung für {{origin}} erstellen? Fahre nur fort, wenn du die Anfrage auf dieser Website erstellt hast.",
           zk_storage_link_prepare_response: "Bestätigen und Antwort erstellen",
           zk_storage_link_response_ready: "Verschlüsselte Antwort erstellt",
           zk_storage_link_copy_code: "Code kopieren",
           zk_storage_link_code_copied: "Code kopiert",
           zk_storage_passkey_on_this_site: "Auf dieser Website gespeicherter Passkey",
           zk_storage_prf_unsupported:
-            "Dieser Passkey hat nicht das PRF-Ergebnis geliefert, das zum Entschlüsseln Ihrer Chats und Einstellungen benötigt wird. Verwenden Sie ein Gerät und einen Passkey-Anbieter, die PRF für diesen Passkey unterstützen. Eine normale Passkey-Anmeldung kann die verschlüsselten Daten nicht entsperren.",
+            "Dieser Passkey hat nicht das PRF-Ergebnis geliefert, das zum Entschlüsseln deiner Chats und Einstellungen benötigt wird. Verwende ein Gerät und einen Passkey-Anbieter, die PRF für diesen Passkey unterstützen. Eine normale Passkey-Anmeldung kann die verschlüsselten Daten nicht entsperren.",
           zk_storage_passkey_mismatch:
-            "Der ausgewählte Passkey ist nicht der für die verschlüsselte Chatspeicherung registrierte. Verwenden Sie den Passkey, den Sie bei der Aktivierung dieser Funktion erstellt haben.",
+            "Der ausgewählte Passkey ist nicht der für die verschlüsselte Chatspeicherung registrierte. Verwende den Passkey, den du bei der Aktivierung dieser Funktion erstellt hast.",
           zk_storage_passkey_unavailable:
-            "Der ausgewählte Passkey war auf diesem Gerät nicht verfügbar oder die Abfrage wurde abgebrochen. Wählen Sie einen hier verfügbaren, bereits registrierten Passkey.",
+            "Der ausgewählte Passkey war auf diesem Gerät nicht verfügbar oder die Abfrage wurde abgebrochen. Wähle einen hier verfügbaren, bereits registrierten Passkey.",
           zk_storage_rp_id_mismatch:
-            "Der Chatdienst und diese Seite verwenden unterschiedliche Hostnamen für den Passkey. Konfigurieren Sie für die lokale Entwicklung das Backend mit WEBAUTHN_RP_ID=localhost. Vite leitet Anfragen standardmäßig an die gehostete API weiter.",
+            "Der Chatdienst und diese Seite verwenden unterschiedliche Hostnamen für den Passkey. Konfiguriere für die lokale Entwicklung das Backend mit WEBAUTHN_RP_ID=localhost. Vite leitet Anfragen standardmäßig an die gehostete API weiter.",
           zk_storage_sync_error: "Synchronisierung der verschlüsselten Chats fehlgeschlagen",
           zk_chat_decryption_failed_title: "Verschlüsselter Chat konnte nicht geöffnet werden",
           zk_chat_decryption_failed:
@@ -1945,7 +1945,7 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           import_settings_help:
             "Hier können Sie Ihre Konfiguration importieren. Bitte beachten Sie, dass alle bestehenden Einstellungen überschrieben werden.",
           import_settings_error:
-            "Beim Importieren der Einstellungen ist ein Fehler aufgetreten. Bitte überprüfen Sie die Datei und versuchen Sie es erneut.",
+            "Beim Importieren der Einstellungen ist ein Fehler aufgetreten. Bitte überprüfe die Datei und versuche es erneut.",
           import_settings_error_desc:
             "Beim Importieren der Einstellungen ist ein Fehler aufgetreten.",
           import_settings_success: "Einstellungen importiert",
