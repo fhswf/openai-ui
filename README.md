@@ -21,7 +21,7 @@ This project is based on
 
 ## Zero-knowledge chat persistence
 
-Encrypted cross-device chat storage is opt-in from **Settings → General**. The
+Encrypted cross-device chat storage is opt-in from **Settings → Privacy & storage**. The
 browser encrypts chats before syncing them through the `/api/zk` vault API; a
 passkey with WebAuthn PRF support is required. The proxy backend must implement
 the API contract described in [docs/zero-knowledge-chat.md](docs/zero-knowledge-chat.md).

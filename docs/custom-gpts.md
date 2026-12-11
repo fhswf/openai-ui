@@ -1,6 +1,7 @@
 # Eigene GPTs
 
-Eigene GPTs sind Assistenten, die Nutzer in den Einstellungen anlegen. Jedes GPT
+Eigene GPTs sind Assistenten, die Nutzer in den Einstellungen im Bereich
+„Eigene GPTs“ anlegen. Jedes GPT
 hat einen eigenen **System-Prompt** und kann optional eigene Einstellungen für
 Modell, Tools und Dokumente mitbringen. GPTs erscheinen im Menü „Neuer Chat“
 und können beim Teilen über die PWA ausgewählt werden.
@@ -22,7 +23,7 @@ verrate die Lösung nicht sofort.“ Er wird als erste Nachricht mit der Rolle
   wirken also auch in bestehenden Chats.
 - Ist der Prompt leer oder wurde das GPT gelöscht, bleibt die gespeicherte
   Kopie erhalten.
-- Mit „Nur aus dem Wissen antworten“ (siehe 2.3) wird an den Prompt eine feste
+- Mit „Nur aus dem Wissen antworten“ (siehe 2.4) wird an den Prompt eine feste
   englische Anweisung angehängt. Der Prompt selbst bleibt unverändert.
 - Für Inhalte, die über die PWA geteilt werden, gibt es zusätzlich „Zweck für
   geteilte Inhalte“ und „Titel der Teilen-Aktion“.
@@ -43,7 +44,25 @@ Grundregel für alle optionalen Felder: **nicht gesetzt = globale Einstellung**.
 Eine **leere** Tool- bzw. Sammlungsliste bedeutet „bewusst keine“, nicht
 „global“.
 
-### 2.1 Bearbeiten im Chat
+### 2.1 Bearbeiten in den Einstellungen
+
+Der Bereich „Eigene GPTs“ zeigt zuerst eine **Liste**. Jede Zeile enthält Icon,
+Name und eine Kurzbeschreibung aus Modell, Tools, Sammlungen und „Bot
+beginnt“; Favoriten tragen einen Stern. Unter der Liste stehen „Anlegen“ und
+„Importieren“. Ein neues GPT öffnet sich direkt zum Bearbeiten.
+
+- **Desktop:** Jede Zeile hat „Bearbeiten“ und ein ⋯-Menü (Teilen, Exportieren,
+  Duplizieren, nach oben/unten, Löschen). „Bearbeiten“ ersetzt die Liste durch
+  den Editor mit den Gruppen Darstellung, Anweisungen, Modell, Tools & Wissen
+  und Teilen; „← Alle GPTs“ führt zurück.
+- **Mobil:** Ein Tipp auf ein GPT öffnet eine eigene Seite. Alle Felder stehen
+  dort direkt in Gruppen (Allgemein, Anweisungen, Modell, Tools & Wissen,
+  Teilen), es gibt keine weiteren Unterseiten. Die Aktionen zum Sortieren,
+  Teilen, Exportieren, Duplizieren und Löschen stehen am Ende der Seite.
+
+Änderungen werden sofort gespeichert, einen Speichern-Knopf gibt es nicht.
+
+### 2.2 Bearbeiten im Chat
 
 Im Chat mit einem GPT zeigen Modellauswahl (Chip mit GPT-Name und Modell),
 Tools-Menü und Dokumente-Menü die Einstellungen des GPTs. Änderungen dort werden
@@ -51,7 +70,7 @@ Tools-Menü und Dokumente-Menü die Einstellungen des GPTs. Änderungen dort wer
 Hinweis im jeweiligen Menü weist darauf hin. Die Antworten im Chat tragen den
 Namen des GPTs.
 
-### 2.2 Fallbacks
+### 2.3 Fallbacks
 
 Fehlt etwas, schlägt die Anfrage nicht fehl. Die App weicht aus und zeigt eine
 Info (blauer Punkt am Modell-Chip, Text im Dropdown):
@@ -66,7 +85,7 @@ markiert und lassen sich abwählen. Verweigert der Sammlungs-Server den Zugriff
 (z. B. ohne AI-Hub-Key), werden Sammlungen als „nicht erreichbar“ angezeigt;
 die Auswahl im GPT bleibt erhalten.
 
-### 2.3 Wissensbasis
+### 2.4 Wissensbasis
 
 - Gespeichert werden die **IDs** der Sammlungen (`knowledgeStoreIds`), nicht
   ihre Namen.
@@ -81,7 +100,7 @@ die Auswahl im GPT bleibt erhalten.
 ## 3. Komfort
 
 - **Favoriten** stehen im Menü „Neuer Chat“ ganz oben.
-- **Reihenfolge** (nach oben/unten) bestimmt die Reihenfolge im Editor, im Menü
+- **Reihenfolge** (nach oben/unten) bestimmt die Reihenfolge in der GPT-Liste, im Menü
   „Neuer Chat“ und in der Auswahl beim Teilen.
 - **Standard zum Teilen**: dieses GPT ist beim Teilen über die PWA
   vorausgewählt (`general.defaultCustomGptId`, es gibt genau eines).
@@ -161,7 +180,12 @@ gleichzeitigen Änderungen gewinnt die zuletzt gespeicherte.
 | `src/chat/utils/customGptTransfer.ts` | Exportformat und Import-Prüfung |
 | `src/chat/service/customGptShare.ts` | Verschlüsselte Share-Links |
 | `src/chat/hooks/useCustomGpts.ts` | Hook zum Lesen und Ändern der GPTs |
-| `src/chat/CustomGptSettings.tsx` | Editor |
+| `src/chat/settings/sections/GptsSection.tsx` | Bereich „Eigene GPTs“: Liste oder Editor, je nach Navigationsstapel |
+| `src/chat/settings/gpts/GptList.tsx` | Liste, ⋯-Menü, Anlegen und Import |
+| `src/chat/settings/gpts/GptEditor.tsx`, `src/chat/settings/gpts/MobileGptEditor.tsx` | Editor für Desktop bzw. Mobil |
+| `src/chat/settings/gpts/useGptActions.ts` | Aktionen eines GPTs (Sortieren, Favorit, Standard, Export, Duplizieren, Löschen) |
+| `src/chat/settings/gpts/describeCustomGpt.ts` | Kurzbeschreibung in der Liste |
+| `src/chat/CustomGptTextFields.tsx`, `src/chat/CustomGptModelFields.tsx`, `src/chat/CustomGptToolsField.tsx`, `src/chat/CustomGptKnowledgeField.tsx`, `src/chat/CustomGptAppearanceField.tsx` | Einzelne Felder, von beiden Editoren genutzt |
 | `src/chat/CustomGptShareDialog.tsx`, `src/chat/CustomGptShareHandler.tsx` | Teilen-Dialog und Vorschau beim Öffnen |
 | `src/chat/ModelSelector.tsx`, `src/chat/MessageHeader.tsx`, `src/chat/DocumentsMenu.tsx` | Anzeige und Bearbeitung im Chat |
 
