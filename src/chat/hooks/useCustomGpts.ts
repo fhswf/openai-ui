@@ -40,17 +40,20 @@ export function useCustomGpts() {
     );
   };
 
-  const addCustomGpt = () => {
+  /** Returns the id of the new GPT, e.g. to open it right away. */
+  const addCustomGpt = (): string => {
+    const id = uuidv7();
     saveCustomGpts([
       ...customGpts,
       {
-        id: uuidv7(),
+        id,
         name: t("custom_gpt_default_name"),
         systemPrompt: "",
         sharePurpose: "",
         shareTitle: "",
       },
     ]);
+    return id;
   };
 
   const defaultCustomGptId = options.general.defaultCustomGptId;

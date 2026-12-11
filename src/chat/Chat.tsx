@@ -21,7 +21,7 @@ import { useGlobal } from "./context";
 import styles from "./style/chat.module.less";
 import "./style.less";
 
-import { Config } from "./Config";
+import { SettingsDialog } from "./settings/SettingsDialog";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import smartypants from "remark-smartypants";
@@ -135,6 +135,7 @@ export default function Chat() {
         <ShareTargetHandler />
         <ZkChatShareHandler />
         <CustomGptShareHandler />
+        <SettingsDialog />
 
         <GridItem gridArea={"header"}>
           <MessageHeader
@@ -154,24 +155,18 @@ export default function Chat() {
           />
         </GridItem>
 
-        {is?.config ? (
-          <GridItem gridArea="main" overflow="auto" className={styles.main}>
-            <Config />
-          </GridItem>
-        ) : (
-          <GridItem
-            as="main"
-            gridArea={"main"}
-            overflow="hidden"
-            className={styles.main}
-          >
-            <ErrorBoundary fallbackRender={ErrorFallback}>
-              <div className={styles.chat_content}>
-                <ChatMessage />
-              </div>
-            </ErrorBoundary>
-          </GridItem>
-        )}
+        <GridItem
+          as="main"
+          gridArea={"main"}
+          overflow="hidden"
+          className={styles.main}
+        >
+          <ErrorBoundary fallbackRender={ErrorFallback}>
+            <div className={styles.chat_content}>
+              <ChatMessage />
+            </div>
+          </ErrorBoundary>
+        </GridItem>
 
         <GridItem gridArea={"input"} className={styles["input-area"]}>
           <MessageInput />

@@ -32,15 +32,33 @@ export function getCustomGptIconComponent(key: CustomGptIconKey): IconType {
   return CUSTOM_GPT_ICON_COMPONENTS.get(key) ?? LuSparkles;
 }
 
+type TileSize = "sm" | "md" | "lg" | "xl";
+
 interface CustomGptIconProps {
   customGpt: Pick<CustomGpt, "icon" | "color">;
-  size?: "sm" | "md";
+  size?: TileSize;
 }
+
+interface TileLook {
+  box: string;
+  icon: number;
+  radius: string;
+}
+
+const SMALL_TILE: TileLook = { box: "5", icon: 12, radius: "md" };
+
+const TILE_LOOKS = new Map<TileSize, TileLook>([
+  ["sm", SMALL_TILE],
+  ["md", { box: "7", icon: 16, radius: "md" }],
+  ["lg", { box: "10", icon: 20, radius: "lg" }],
+  ["xl", { box: "16", icon: 32, radius: "2xl" }],
+]);
 
 /** Small colored tile with the GPT's icon; decorative for screen readers. */
 export function CustomGptIcon({ customGpt, size = "sm" }: CustomGptIconProps) {
   const { icon, color } = resolveCustomGptAppearance(customGpt);
   const Icon = getCustomGptIconComponent(icon);
+  const tile = TILE_LOOKS.get(size) ?? SMALL_TILE;
   return (
     <Box
       as="span"
@@ -48,14 +66,14 @@ export function CustomGptIcon({ customGpt, size = "sm" }: CustomGptIconProps) {
       alignItems="center"
       justifyContent="center"
       flexShrink={0}
-      boxSize={size === "md" ? "7" : "5"}
-      borderRadius="md"
+      boxSize={tile.box}
+      borderRadius={tile.radius}
       bg={`${color}.subtle`}
       color={`${color}.fg`}
       aria-hidden="true"
       data-testid="CustomGptIcon"
     >
-      <Icon size={size === "md" ? 16 : 12} />
+      <Icon size={tile.icon} />
     </Box>
   );
 }
