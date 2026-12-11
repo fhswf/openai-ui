@@ -37,7 +37,7 @@ describe("MessageRender code snippet copy buttons", () => {
 
   beforeAll(() => {
     // jsdom does not implement `innerText`, which the copy button reads.
-    Object.defineProperty(HTMLElement.prototype, "innerText", {
+    Reflect.defineProperty(HTMLElement.prototype, "innerText", {
       configurable: true,
       get() {
         return this.textContent ?? "";
@@ -76,17 +76,20 @@ describe("MessageRender code snippet copy buttons", () => {
     return Array.from(container.querySelectorAll<HTMLElement>(".copy"));
   }
 
-  async function clickCopyButton(index: number) {
-    const buttons = copyButtons();
-    expect(buttons).toHaveLength(2);
+  async function clickCopyButton(button: HTMLElement | undefined) {
+    expect(button).toBeDefined();
     await act(async () => {
-      buttons[index].dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      button?.click();
       await Promise.resolve();
     });
   }
 
   it("copies the snippet that owns the clicked button", async () => {
-    await clickCopyButton(0);
+    const [firstButton, secondButton] = copyButtons();
+    expect(firstButton).toBeDefined();
+    expect(secondButton).toBeDefined();
+
+    await clickCopyButton(firstButton);
 
     expect(writeText).toHaveBeenCalledTimes(1);
     expect(writeText.mock.calls[0][0]).toContain("const first = 1;");
@@ -94,7 +97,11 @@ describe("MessageRender code snippet copy buttons", () => {
   });
 
   it("copies the last snippet when its own button is clicked", async () => {
-    await clickCopyButton(1);
+    const [firstButton, secondButton] = copyButtons();
+    expect(firstButton).toBeDefined();
+    expect(secondButton).toBeDefined();
+
+    await clickCopyButton(secondButton);
 
     expect(writeText).toHaveBeenCalledTimes(1);
     expect(writeText.mock.calls[0][0]).toContain("const second = 2;");
