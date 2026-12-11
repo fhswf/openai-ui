@@ -12,7 +12,19 @@ import {
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
-import { currentPage, SettingsPage } from "./settingsNavigation";
+import { useGlobal } from "../context";
+import { defaultOpenAIBaseUrl } from "../context/initState";
+import { useCustomGpts } from "../hooks";
+import { getChatAttachmentReferences } from "../utils/chatAttachments";
+import { languageOptions } from "../utils/options";
+import { privacyStateOf } from "./privacy/privacyState";
+import { useZkVaultContext } from "./privacy/ZkVaultContext";
+import {
+  currentPage,
+  SettingsPage,
+  type SettingsSection,
+} from "./settingsNavigation";
+import { settingsSummaries } from "./settingsSummaries";
 import {
   settingsSectionGroups,
   settingsSectionMeta,
@@ -38,9 +50,35 @@ export function SettingsMobileLayout() {
   );
 }
 
+/** Werte rechts in der Startliste, z. B. „Hell · Deutsch“ oder „Entsperrt“. */
+function useMobileSummaries() {
+  const { t } = useTranslation();
+  const { options, chat, currentChat } = useGlobal();
+  const vault = useZkVaultContext();
+  const { customGpts } = useCustomGpts();
+
+  const summaries = settingsSummaries({
+    theme: options.general.theme,
+    languageLabel: languageOptions.find(
+      (option) => option.value === options.general.language,
+    )?.label,
+    baseUrl: options.openai.baseUrl ?? "",
+    defaultBaseUrl: defaultOpenAIBaseUrl,
+    privacyStatus: privacyStateOf(vault).status,
+    gptCount: customGpts.length,
+    attachmentCount: getChatAttachmentReferences(chat?.[currentChat]).length,
+  });
+
+  return (section: SettingsSection) =>
+    (summaries[section] ?? [])
+      .map((part) => ("text" in part ? part.text : t(part.key, part.values)))
+      .join(" · ");
+}
+
 function MobileHome() {
   const { t } = useTranslation();
   const { openSection } = useSettingsNavigation();
+  const summaryOf = useMobileSummaries();
 
   return (
     <>
@@ -100,6 +138,14 @@ function MobileHome() {
                     </Flex>
                     <Text flex="1" textAlign="start">
                       {t(labelKey)}
+                    </Text>
+                    <Text
+                      color="fg.muted"
+                      truncate
+                      maxW="45%"
+                      data-testid={`settings-summary-${id}`}
+                    >
+                      {summaryOf(id)}
                     </Text>
                     <LuChevronRight aria-hidden />
                   </Button>
