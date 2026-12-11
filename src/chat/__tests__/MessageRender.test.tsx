@@ -34,7 +34,7 @@ const markdown = [
 // rendered code block.
 function stubInnerText(root: HTMLElement) {
   for (const element of root.querySelectorAll<HTMLElement>("*")) {
-    element.innerText = element.textContent ?? "";
+    element.innerText = element.textContent;
   }
 }
 
