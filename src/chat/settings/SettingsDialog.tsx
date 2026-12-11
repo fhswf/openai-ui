@@ -38,7 +38,13 @@ export function SettingsDialog() {
         <Dialog.Positioner>
           <Dialog.Content
             maxW={{ md: "5xl" }}
-            h={{ base: "100dvh", md: "min(52rem, 85vh)" }}
+            // Feste Höhe, damit das Fenster beim Wechsel der Bereiche nicht springt;
+            // längere Bereiche scrollen innen.
+            h={{ base: "100dvh", md: "min(56rem, 90vh)" }}
+            // Die Größe "full" (mobil) setzt minH 100dvh und eckige Ecken. "cover"
+            // setzt beides ab md nicht zurück – sonst bliebe der Dialog bildschirmhoch.
+            minH={{ base: "100dvh", md: "auto" }}
+            borderRadius={{ base: "0", md: "l3" }}
             bg="bg.panel"
             p="0"
             overflow="hidden"
