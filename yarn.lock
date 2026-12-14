@@ -7605,15 +7605,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"i18next@npm:^27.2.4":
-  version: 27.2.9
-  resolution: "i18next@npm:27.2.9"
+"i18next@npm:^27.2.11":
+  version: 27.2.11
+  resolution: "i18next@npm:27.2.11"
   peerDependencies:
     typescript: ^5 || ^6 || ^7
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10c0/cfc18ce50ceebb9d55444facdc725ca71449e03426ff1bbf60ac148aaed42c330401201c041eeaa155d5eecd08e50279b5c28eb2d498826a6326d4ea89c88ee4
+  checksum: 10c0/3ca7f5cd76e6ff7688c7b488b8a9c433c8f836a923c523c81231c9d8a6f5141a3ddc94683928bbfa003b4ba03e289e1224db68fe5c2c3cfe2b63fa3212ef7668
   languageName: node
   linkType: hard
 
@@ -9750,7 +9750,7 @@ __metadata:
     file-loader: "npm:^6.2.0"
     globals: "npm:^17.14.0"
     html-webpack-plugin: "npm:^5.5.0"
-    i18next: "npm:^27.2.4"
+    i18next: "npm:^27.2.11"
     i18next-browser-languagedetector: "npm:^8.0.4"
     i18next-http-backend: "npm:^4.1.0"
     jose: "npm:^6.3.0"
