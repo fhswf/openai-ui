@@ -9876,7 +9876,7 @@ __metadata:
     remark-breaks: "npm:^4.0.0"
     remark-gfm: "npm:^4.0.0"
     remark-math: "npm:^6.0.0"
-    remark-smartypants: "npm:^3.0.2"
+    remark-smartypants: "npm:^3.1.0"
     semver: "npm:^7.7.1"
     storybook: "npm:^10.6.8"
     style-loader: "npm:^4.0.0"
@@ -11515,15 +11515,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"remark-smartypants@npm:^3.0.2":
-  version: 3.0.3
-  resolution: "remark-smartypants@npm:3.0.3"
+"remark-smartypants@npm:^3.1.0":
+  version: 3.1.0
+  resolution: "remark-smartypants@npm:3.1.0"
   dependencies:
     retext: "npm:^9.0.0"
     retext-smartypants: "npm:^6.0.0"
     unified: "npm:^11.0.4"
     unist-util-visit: "npm:^5.0.0"
-  checksum: 10c0/24f210e64d44b13559aa6c7423b29a0a3b7fb1b603c3b997c70ad923e1bf1cebff9f234db801c689c02ff5bebdfd5256481c6690928a2465c09cd54a03076514
+  checksum: 10c0/781a03f7ac55e898bc637d8041ba1bc05948b8cf83f5a676bbb3a17c4c1ebeedb92bdbf2c75beb1eea58314f9855a074ff2724d06738b2812aa8083ef323560d
   languageName: node
   linkType: hard
 
