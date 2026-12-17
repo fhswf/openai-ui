@@ -109,7 +109,7 @@
     "eslint-plugin-prettier": "^5.5.4",
     "eslint-plugin-react": "^7.37.2",
     "eslint-plugin-storybook": "^10.6.7",
-    "fake-indexeddb": "^6.2.5",
+    "fake-indexeddb": "^6.2.9",
     "file-loader": "^6.2.0",
     "globals": "^17.14.0",
     "html-webpack-plugin": "^5.5.0",
