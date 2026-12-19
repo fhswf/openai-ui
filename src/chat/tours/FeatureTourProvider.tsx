@@ -148,19 +148,23 @@ async function prepareMcpServicesDialog(
   addRemoveTrigger.click();
 }
 
-function prepareSettings({
-  cleanupActions,
-  globalRef,
-}: TourPreparationContext) {
+function prepareSettings(
+  step: FeatureTourStep,
+  { cleanupActions, globalRef }: TourPreparationContext
+) {
   const mobileNavigation = findVisibleTourTarget("mobile-navigation-trigger");
   if (isExpanded(mobileNavigation)) {
     findVisibleTourTarget("mobile-navigation-close")?.click();
   }
 
   const app = globalRef.current;
-  if (app.is?.config) return;
+  const wasOpen = app.is?.config;
+  // Also when already open: the dialog switches to the requested section.
+  app.setState({
+    is: { ...app.is, config: true, settingsSection: step.settingsSection },
+  });
+  if (wasOpen) return;
 
-  app.setState({ is: { ...app.is, config: true } });
   cleanupActions.current.push(() => {
     const current = globalRef.current;
     current.setState({ is: { ...current.is, config: false } });
@@ -190,7 +194,10 @@ const tourPreparationActions: Record<
     openMenuTrigger("chat-options-trigger"),
   "open-mcp-services-dialog": (step, context) =>
     prepareMcpServicesDialog(step, context),
-  "open-settings": async (_step, context) => prepareSettings(context),
+  "open-settings": (step, context) => {
+    prepareSettings(step, context);
+    return Promise.resolve();
+  },
 };
 
 async function prepareTourStep(

@@ -61,14 +61,22 @@ export function CustomGptModelField({
   );
 }
 
+/** Whether the GPT's model (or the global one it falls back to) supports reasoning. */
+export function useSupportsReasoning(customGpt: CustomGptFieldProps["customGpt"]) {
+  const { options } = useGlobal();
+  return supportsReasoningEffort(
+    nonEmpty(customGpt.model) ?? options.openai.model,
+  );
+}
+
 export function CustomGptReasoningField({
   customGpt,
   updateCustomGpt,
 }: CustomGptFieldProps) {
   const { t } = useTranslation();
   const { options } = useGlobal();
-  const model = nonEmpty(customGpt.model) ?? options.openai.model;
-  if (!supportsReasoningEffort(model)) {
+  const supported = useSupportsReasoning(customGpt);
+  if (!supported) {
     return null;
   }
   return (

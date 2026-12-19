@@ -1,7 +1,6 @@
 import React from "react";
 import { Field, Input, Textarea } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
-import { Switch } from "../components/ui/switch";
 import { CUSTOM_GPT_NAME_MAX_LENGTH } from "./utils/customGpts";
 import type { CustomGptFieldProps } from "./customGptEditorTypes";
 
@@ -80,26 +79,6 @@ export function CustomGptShareTitleField({
         }}
       />
       <Field.HelperText>{t("custom_gpt_share_title_help")}</Field.HelperText>
-    </Field.Root>
-  );
-}
-
-export function CustomGptBotStartsField({
-  customGpt,
-  updateCustomGpt,
-}: CustomGptFieldProps) {
-  const { t } = useTranslation();
-  return (
-    <Field.Root>
-      <Switch
-        checked={customGpt.botStarts ?? false}
-        onCheckedChange={(event) => {
-          updateCustomGpt(customGpt.id, { botStarts: event.checked });
-        }}
-      >
-        {t("custom_gpt_bot_starts")}
-      </Switch>
-      <Field.HelperText>{t("custom_gpt_bot_starts_help")}</Field.HelperText>
     </Field.Root>
   );
 }

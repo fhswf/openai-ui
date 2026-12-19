@@ -1,3 +1,5 @@
+import type { SettingsSection } from "../settings/settingsNavigation";
+
 export type TourPreparation =
   | "open-model-selector"
   | "open-tool-usage-details"
@@ -13,6 +15,7 @@ export interface FeatureTourStep {
   titleKey: string;
   bodyKey: string;
   prepare?: TourPreparation;
+  settingsSection?: SettingsSection;
 }
 
 export interface FeatureGuide {
@@ -158,18 +161,21 @@ export const featureGuides: FeatureGuide[] = [
         titleKey: "tour_custom_gpt_step2_title",
         bodyKey: "tour_custom_gpt_step2_body",
         prepare: "open-settings",
+        settingsSection: "gpts",
       },
       {
         target: "custom-gpt-card-actions",
         titleKey: "tour_custom_gpt_step3_title",
         bodyKey: "tour_custom_gpt_step3_body",
         prepare: "open-settings",
+        settingsSection: "gpts",
       },
       {
         target: "custom-gpt-add",
         titleKey: "tour_custom_gpt_step4_title",
         bodyKey: "tour_custom_gpt_step4_body",
         prepare: "open-settings",
+        settingsSection: "gpts",
       },
     ],
   },
@@ -242,6 +248,7 @@ export const featureGuides: FeatureGuide[] = [
         titleKey: "tour_encrypted_storage_step2_title",
         bodyKey: "tour_encrypted_storage_step2_body",
         prepare: "open-settings",
+        settingsSection: "privacy",
       },
     ],
   },

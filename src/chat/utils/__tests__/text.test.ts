@@ -10,6 +10,10 @@ describe("nonEmpty", () => {
     expect(nonEmpty(undefined)).toBeUndefined();
   });
 
+  it("turns null into undefined", () => {
+    expect(nonEmpty(null)).toBeUndefined();
+  });
+
   it("keeps any other text, including whitespace", () => {
     expect(nonEmpty("gpt-6")).toBe("gpt-6");
     expect(nonEmpty(" ")).toBe(" ");

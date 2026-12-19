@@ -3,6 +3,7 @@ import {
   Tool,
 } from "openai/resources/responses/responses.mjs";
 import type { ReasoningEffort } from "openai/resources/shared.mjs";
+import type { SettingsSection } from "../settings/settingsNavigation";
 
 export type { Tool, ToolChoiceTypes };
 
@@ -134,6 +135,7 @@ export type GlobalState = {
     thinking: boolean;
     apps: boolean;
     tool: string;
+    settingsSection?: SettingsSection;
   };
   typeingMessage: any;
   user: any;
