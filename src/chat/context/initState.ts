@@ -56,6 +56,7 @@ export const initState: GlobalState = {
       zkStorage: false,
       zkLazyHistory: false,
       customGpts: [],
+      skills: [],
     },
     openai: {
       baseUrl: defaultOpenAIBaseUrl,
