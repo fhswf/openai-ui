@@ -555,7 +555,7 @@ jobs:
         fi
     - name: SonarQube
       if: steps.sonar-credentials.outputs.available == 'true'
-      uses: sonarsource/sonarqube-scan-action@v8
+      uses: sonarsource/sonarqube-scan-action@v9
       env:
         SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
