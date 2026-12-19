@@ -27,11 +27,14 @@ import {
 } from "../utils/attachments";
 import { supportsReasoningEffort } from "../utils/options";
 import {
-  createClientFileSearchTool,
-  uniqueClientFileSearchToolName,
-  searchDocuments,
+  CLIENT_FILE_SEARCH_TOOL_NAME,
   splitFileSearchTools,
 } from "../utils/fileSearch";
+import {
+  createFileSearchClientTool,
+  uniqueClientToolName,
+  type ClientTool,
+} from "./clientTools";
 import { resolveCustomGptRequest } from "../utils/customGptSettings";
 import * as Sentry from "@sentry/react";
 
@@ -209,12 +212,13 @@ export async function createResponse(
     enabledTools.push(options.openai.tools.get(tool));
   });
   const { tools, vectorStoreIds } = splitFileSearchTools(enabledTools);
-  const fileSearchToolName =
-    vectorStoreIds.length > 0
-      ? uniqueClientFileSearchToolName(tools)
-      : undefined;
-  if (fileSearchToolName) {
-    tools.push(createClientFileSearchTool(fileSearchToolName));
+  // Function tools executed in the browser, by the name the model calls.
+  const clientTools = new Map<string, ClientTool>();
+  if (vectorStoreIds.length > 0) {
+    const name = uniqueClientToolName(CLIENT_FILE_SEARCH_TOOL_NAME, tools);
+    const tool = createFileSearchClientTool(globalOptions, vectorStoreIds, name);
+    clientTools.set(name, tool);
+    tools.push(tool.definition);
   }
   console.log("createResponse: tools: %o", tools);
 
@@ -266,8 +270,7 @@ export async function createResponse(
         global,
         client,
         response_options,
-        fileSearchToolName,
-        vectorStoreIds
+        clientTools
       );
       setState({ eventProcessor });
 
@@ -364,6 +367,12 @@ export async function createResponse(
   }
 }
 
+/** A finished call of the model, waiting until the response is complete. */
+interface PendingClientToolCall {
+  tool: ClientTool;
+  call: ResponseFunctionToolCall;
+}
+
 class EventProcessor {
   chat: Chat[];
   currentChat: number;
@@ -374,11 +383,10 @@ class EventProcessor {
   global: Partial<GlobalState> & Partial<GlobalActions>;
   client: OpenAI;
   responseOptions: any;
-  fileSearchToolName?: string;
-  vectorStoreIds: string[];
+  clientTools: Map<string, ClientTool>;
   responseId?: string;
   approvalRequests: Map<string, { item: any; decision?: boolean }> = new Map();
-  pendingFileSearchCalls: ResponseFunctionToolCall[] = [];
+  pendingClientToolCalls: PendingClientToolCall[] = [];
   currentMessage?: Message;
   stopped = false;
   static opfs: FileSystemDirectoryHandle = null;
@@ -388,15 +396,13 @@ class EventProcessor {
     global: Partial<GlobalState> & Partial<GlobalActions>,
     client: OpenAI,
     responseOptions: any,
-    fileSearchToolName?: string,
-    vectorStoreIds: string[] = []
+    clientTools: Map<string, ClientTool> = new Map()
   ) {
     const { chat, currentChat, setState, setIs } = global;
     this.stream = stream;
     this.client = client;
     this.responseOptions = responseOptions;
-    this.fileSearchToolName = fileSearchToolName;
-    this.vectorStoreIds = vectorStoreIds;
+    this.clientTools = clientTools;
     this.chat = chat;
     this.currentChat = currentChat;
     this.setState = setState;
@@ -567,8 +573,8 @@ class EventProcessor {
       case "response.completed": {
         console.log("response.completed: %o", event.response.usage);
         this.responseId = event.response.id;
-        if (this.pendingFileSearchCalls.length > 0) {
-          await this.runFileSearchCalls();
+        if (this.pendingClientToolCalls.length > 0) {
+          await this.runClientToolCalls();
           break;
         }
 
@@ -581,11 +587,15 @@ class EventProcessor {
 
       case "response.output_item.done": {
         console.log(event.item);
-        if (
-          event.item.type === "function_call" &&
-          event.item.name === this.fileSearchToolName
-        ) {
-          this.pendingFileSearchCalls.push(event.item);
+        const clientTool =
+          event.item.type === "function_call"
+            ? this.clientTools.get(event.item.name)
+            : undefined;
+        if (clientTool) {
+          this.pendingClientToolCalls.push({
+            tool: clientTool,
+            call: event.item,
+          });
           break;
         }
         const toolIndex = message.toolsUsed?.findIndex(
@@ -632,7 +642,7 @@ class EventProcessor {
           case "code_interpreter_call":
             if (
               event.item.type === "function_call" &&
-              event.item.name === this.fileSearchToolName
+              this.clientTools.has(event.item.name)
             ) {
               break;
             }
@@ -779,54 +789,20 @@ class EventProcessor {
     }
   }
 
-  async runFileSearchCalls() {
-    const calls = this.pendingFileSearchCalls;
-    this.pendingFileSearchCalls = [];
+  /**
+   * Executes the collected calls in the browser and sends all outputs back in
+   * one request. The model then continues the same assistant message.
+   */
+  async runClientToolCalls() {
+    const pending = this.pendingClientToolCalls;
+    this.pendingClientToolCalls = [];
     const message = this.currentMessage;
-    const options = this.global.options;
-    if (!message || !options || !this.fileSearchToolName) return;
+    if (!message) return;
 
-    this.setIs({ thinking: true, tool: "file_search" });
+    // The status line has room for one activity, so the first call decides.
+    this.setIs({ thinking: true, tool: pending[0].tool.activity });
     const results = await Promise.all(
-      calls.map(async (call) => {
-        let query = "";
-        try {
-          const args = JSON.parse(call.arguments || "{}");
-          if (typeof args.query !== "string" || !args.query.trim()) {
-            throw new Error("The search query must be a non-empty string.");
-          }
-          query = args.query.trim();
-        } catch (error) {
-          const messageText =
-            error instanceof Error ? error.message : String(error);
-          return {
-            output: JSON.stringify({ error: messageText }),
-            toolCall: {
-              id: `fs_local_${call.call_id}`,
-              type: "file_search_call",
-              status: "failed",
-              queries: [query],
-              results: [],
-            } as any,
-          };
-        }
-
-        const retrieval = await searchDocuments(
-          options,
-          this.vectorStoreIds,
-          query,
-          call.call_id
-        );
-        if (retrieval.failedStoreIds.length > 0) {
-          toaster.create({
-            title: t("file_search_failed"),
-            description: t("file_search_failed_description"),
-            duration: 5000,
-            type: "warning",
-          });
-        }
-        return { output: retrieval.output, toolCall: retrieval.toolCall };
-      })
+      pending.map(({ tool, call }) => tool.run(call))
     );
 
     message.toolsUsed = [
@@ -837,7 +813,7 @@ class EventProcessor {
     if (this.stopped) return;
     this.setIs({ thinking: true, tool: null });
 
-    const outputs = calls.map((call, index) => ({
+    const outputs = pending.map(({ call }, index) => ({
       type: "function_call_output" as const,
       call_id: call.call_id,
       output: results[index].output,
