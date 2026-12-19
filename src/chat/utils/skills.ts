@@ -5,7 +5,7 @@ export const SKILL_NAME_MAX_LENGTH = 64;
 export const SKILL_DESCRIPTION_MAX_LENGTH = 1024;
 /** Longer descriptions cost tokens in every request. */
 export const SKILL_DESCRIPTION_RECOMMENDED_LENGTH = 300;
-export const SKILL_MAX_BYTES = 30 * 1024;
+export const SKILL_MAX_BYTES = 50 * 1024;
 export const SKILL_LIBRARY_MAX_BYTES = 300 * 1024;
 
 const textEncoder = new TextEncoder();
