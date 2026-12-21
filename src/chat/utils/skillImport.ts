@@ -26,16 +26,14 @@ function nameFromFile(fileName: string): string {
 }
 
 /**
- * Reads a SKILL.md file for the library. A missing description is allowed and
- * can be added later; a taken name gets a number.
+ * Checks a skill that was not written in the editor. A missing description is
+ * allowed and can be added later; a taken name gets a number.
  */
-export function readSkillFile(
-  fileName: string,
-  text: string,
+export function prepareNewSkill(
+  content: SkillContent,
   library: Skill[],
   defaultName: string,
 ): SkillContent {
-  const content = parseSkillMd(text, nameFromFile(fileName) || defaultName);
   if (!content.instructions) throw new SkillImportError("empty");
   if (content.description.length > SKILL_DESCRIPTION_MAX_LENGTH) {
     throw new SkillImportError("description_too_long");
@@ -53,4 +51,15 @@ export function readSkillFile(
     throw new SkillImportError("library_full");
   }
   return skill;
+}
+
+/** Reads a SKILL.md file for the library. */
+export function readSkillFile(
+  fileName: string,
+  text: string,
+  library: Skill[],
+  defaultName: string,
+): SkillContent {
+  const content = parseSkillMd(text, nameFromFile(fileName) || defaultName);
+  return prepareNewSkill(content, library, defaultName);
 }
