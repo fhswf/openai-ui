@@ -26,12 +26,16 @@ export function useSkills() {
    * Returns the id of the new skill, e.g. to open it right away. The name gets
    * a number when it is already taken.
    */
-  const addSkill = ({ gptId, ...content }: NewSkill = {}): string => {
+  const addSkill = ({
+    gptId,
+    name = "",
+    ...content
+  }: NewSkill = {}): string => {
     const id = uuidv7();
     const skill: Skill = {
       id,
       name: uniqueSkillName(
-        content.name || t("skill_default_name"),
+        name === "" ? t("skill_default_name") : name,
         skills.map((item) => item.name),
       ),
       description: content.description ?? "",

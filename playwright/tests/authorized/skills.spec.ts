@@ -74,6 +74,25 @@ async function sendMessage(page: Page, text: string) {
   await page.getByTestId("SendMessageBtn").click();
 }
 
+/** Creates the GPT "Schreibhilfe" and, from its editor, a skill for it. */
+async function createGptWithSkill(page: Page) {
+  await page.getByTestId("OpenConfigBtn").click();
+  await page.getByTestId("settings-nav-gpts").click();
+  await page.getByTestId("CustomGptAddBtn").click();
+  const dialog = page.getByTestId("settings-dialog");
+  await dialog.getByLabel("Name", { exact: true }).fill("Schreibhilfe");
+  await page.getByTestId("GptSkillsSwitch").click();
+  await page.getByTestId("GptSkillAddBtn").click();
+  await page.getByTestId("SkillNameInput").fill("Zitieren nach APA");
+  await expect(page.getByTestId("SkillNameInput")).toHaveValue(
+    "zitieren-nach-apa",
+  );
+  await page.getByTestId("SkillDescriptionInput").fill("Wenn zitiert wird");
+  await page.getByTestId("SkillInstructionsInput").fill(INSTRUCTIONS);
+  await page.getByTestId("SettingsCloseBtn").click();
+  await expect(dialog).toBeHidden();
+}
+
 test.describe("Skills in custom GPTs", () => {
   test.beforeEach(async ({ page }) => {
     await mockUserEndpoint(page);
@@ -89,22 +108,7 @@ test.describe("Skills in custom GPTs", () => {
   }) => {
     const requests = await mockSkillResponses(page);
 
-    // Create a GPT and a skill for it.
-    await page.getByTestId("OpenConfigBtn").click();
-    await page.getByTestId("settings-nav-gpts").click();
-    await page.getByTestId("CustomGptAddBtn").click();
-    const dialog = page.getByTestId("settings-dialog");
-    await dialog.getByLabel("Name", { exact: true }).fill("Schreibhilfe");
-    await page.getByTestId("GptSkillsSwitch").click();
-    await page.getByTestId("GptSkillAddBtn").click();
-    await page.getByTestId("SkillNameInput").fill("Zitieren nach APA");
-    await expect(page.getByTestId("SkillNameInput")).toHaveValue(
-      "zitieren-nach-apa",
-    );
-    await page.getByTestId("SkillDescriptionInput").fill("Wenn zitiert wird");
-    await page.getByTestId("SkillInstructionsInput").fill(INSTRUCTIONS);
-    await page.getByTestId("SettingsCloseBtn").click();
-    await expect(dialog).toBeHidden();
+    await createGptWithSkill(page);
 
     // Chat with the GPT.
     await page

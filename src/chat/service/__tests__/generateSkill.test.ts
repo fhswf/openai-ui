@@ -24,10 +24,7 @@ const skill = {
   instructions: "Nutze APA 7.",
 };
 
-async function* streamOf(events: unknown[]) {
-  yield* events;
-}
-
+// The events stand in for the stream: "for await" also reads plain arrays.
 const saveSkill = (args: string) => ({
   type: "response.output_item.done",
   item: { type: "function_call", name: "save_skill", arguments: args },
@@ -42,7 +39,7 @@ describe("generateSkill", () => {
   });
 
   it("asks the model for one skill and returns it", async () => {
-    create.mockResolvedValue(streamOf([saveSkill(JSON.stringify(skill))]));
+    create.mockResolvedValue([saveSkill(JSON.stringify(skill))]);
     const { signal } = new AbortController();
 
     await expect(generate(signal)).resolves.toEqual({
@@ -78,14 +75,14 @@ describe("generateSkill", () => {
       [{ type: "response.failed", response: { error: { message: "failed" } } }],
     ],
   ])("rejects %s", async (_label, events) => {
-    create.mockResolvedValue(streamOf(events));
+    create.mockResolvedValue(events);
 
     await expect(generate()).rejects.toThrow();
   });
 
   it("returns nothing after the user has cancelled", async () => {
     const controller = new AbortController();
-    create.mockResolvedValue(streamOf([saveSkill(JSON.stringify(skill))]));
+    create.mockResolvedValue([saveSkill(JSON.stringify(skill))]);
     controller.abort();
 
     await expect(generate(controller.signal)).rejects.toMatchObject({

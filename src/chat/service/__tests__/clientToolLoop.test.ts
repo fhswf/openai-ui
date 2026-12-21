@@ -24,13 +24,14 @@ vi.mock("@sentry/react", () => ({ captureException: vi.fn() }));
 import { createResponse } from "../openai";
 import { toaster } from "../../../components/ui/toaster";
 
-/** Stands in for the stream of the OpenAI client: async iterable and abortable. */
+/**
+ * Stands in for the abortable stream of the OpenAI client. "for await" also
+ * reads plain iterables.
+ */
 function streamOf(events: unknown[]) {
   return {
     controller: { abort: vi.fn() },
-    async *[Symbol.asyncIterator]() {
-      yield* events;
-    },
+    [Symbol.iterator]: () => events[Symbol.iterator](),
   };
 }
 
@@ -131,6 +132,45 @@ function messagesOf(global: TestGlobal) {
     toolsUsed?: Record<string, unknown>[];
     usage?: unknown;
   }[];
+}
+
+/** The model loads a skill and searches at once, then answers with text. */
+function mockSkillAndSearchAnswer() {
+  create
+    .mockResolvedValueOnce(
+      streamOf([
+        created("resp_1"),
+        ...functionCall("call_1", "load_skill", '{"name":"apa"}'),
+        ...functionCall("call_2", "search_documents", '{"query":"Graph"}'),
+        completed("resp_1", 5),
+      ]),
+    )
+    .mockResolvedValue(
+      streamOf([
+        created("resp_2"),
+        textDelta("Antwort"),
+        completed("resp_2", 7),
+      ]),
+    );
+}
+
+/** A chat with a GPT that may load the skill "apa". */
+function buildGlobalWithSkill() {
+  const global = buildGlobal();
+  const skill = {
+    id: "s1",
+    name: "apa",
+    description: "When citing",
+    instructions: "Use APA",
+  };
+  Object.assign(global.options.general, {
+    customGpts: [
+      { id: "gpt-1", name: "Tutor", systemPrompt: "", skills: "all" },
+    ],
+    skills: [skill],
+  });
+  Object.assign(global.chat[0], { app: "gpt-1" });
+  return global;
 }
 
 describe("client tool loop with the document search", () => {
@@ -334,36 +374,8 @@ describe("client tool loop with the document search", () => {
   });
 
   it("loads a skill and searches documents in one answer", async () => {
-    create
-      .mockResolvedValueOnce(
-        streamOf([
-          created("resp_1"),
-          ...functionCall("call_1", "load_skill", '{"name":"apa"}'),
-          ...functionCall("call_2", "search_documents", '{"query":"Graph"}'),
-          completed("resp_1", 5),
-        ]),
-      )
-      .mockResolvedValue(
-        streamOf([
-          created("resp_2"),
-          textDelta("Antwort"),
-          completed("resp_2", 7),
-        ]),
-      );
-    const global = buildGlobal();
-    const skill = {
-      id: "s1",
-      name: "apa",
-      description: "When citing",
-      instructions: "Use APA",
-    };
-    Object.assign(global.options.general, {
-      customGpts: [
-        { id: "gpt-1", name: "Tutor", systemPrompt: "", skills: "all" },
-      ],
-      skills: [skill],
-    });
-    Object.assign(global.chat[0], { app: "gpt-1" });
+    mockSkillAndSearchAnswer();
+    const global = buildGlobalWithSkill();
 
     await runChat(global);
 

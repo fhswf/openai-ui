@@ -402,8 +402,8 @@ describe("resolveCustomGptRequest skills", () => {
       const result = resolveLoaded({ skills: "all" }, [apa, code]);
 
       expect(result.skills).toEqual([code]);
-      expect(result.messages[0].content).toContain(
-        '<skill name="apa">\nUse APA\n</skill>',
+      expect(result.messages[0].content).toMatch(
+        /<skill name="apa">\nUse APA\n<\/skill>/,
       );
       expect(result.messages[0].content).not.toContain("- apa:");
     });
