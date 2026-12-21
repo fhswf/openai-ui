@@ -33,6 +33,23 @@ export function CustomGptShareHandler() {
   const { importCustomGpt } = useCustomGpts();
   const [preview, setPreview] = useState<RedeemedCustomGpt | null>(null);
 
+  const addGpt = (shared: RedeemedCustomGpt) => {
+    try {
+      importCustomGpt(shared);
+    } catch (error) {
+      console.error("Could not add the shared GPT:", error);
+      toaster.create({
+        title: t("custom_gpt_import_failed"),
+        description: t(shareErrorText(error)),
+        type: "error",
+        duration: 8000,
+      });
+      return;
+    }
+    showCustomGptImportedToasts(t, shared);
+    setPreview(null);
+  };
+
   useEffect(() => {
     restorePendingCustomGptShare();
     const params = consumeCustomGptShareParams();
@@ -56,9 +73,7 @@ export function CustomGptShareHandler() {
     <CustomGptSharePreview
       preview={preview}
       onAdd={() => {
-        importCustomGpt(preview.gpt);
-        showCustomGptImportedToasts(t, preview);
-        setPreview(null);
+        addGpt(preview);
       }}
       onClose={() => {
         setPreview(null);

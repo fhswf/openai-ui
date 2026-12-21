@@ -101,11 +101,23 @@ export function removeSkillFromGpts(
 }
 
 /** Incomplete skills are not offered to the model. */
-export function isUsableSkill(skill: Skill): boolean {
+export function isUsableSkill(skill: Omit<Skill, "id">): boolean {
   return (
     skill.name !== "" &&
     skill.description.trim() !== "" &&
     skill.instructions.trim() !== ""
+  );
+}
+
+/** Complete skills the GPT may load. Deleted ones are left out. */
+export function skillsOfGpt(
+  library: Skill[],
+  selection: CustomGpt["skills"],
+): Skill[] {
+  return library.filter(
+    (skill) =>
+      isUsableSkill(skill) &&
+      (selection === "all" || selection?.includes(skill.id)),
   );
 }
 
@@ -115,7 +127,7 @@ export function skillSize(skill: Omit<Skill, "id">): number {
     .length;
 }
 
-export function skillLibrarySize(skills: Skill[]): number {
+export function skillLibrarySize(skills: Omit<Skill, "id">[]): number {
   return skills.reduce((sum, skill) => sum + skillSize(skill), 0);
 }
 

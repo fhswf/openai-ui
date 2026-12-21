@@ -60,7 +60,7 @@ function useGptImport() {
     if (!file) return;
     try {
       const imported = parseCustomGptImport(await file.text(), uuidv7());
-      importCustomGpt(imported.gpt);
+      importCustomGpt(imported);
       showCustomGptImportedToasts(t, imported);
     } catch (error) {
       console.error("Could not import custom GPT: %o", error);

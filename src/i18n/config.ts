@@ -311,6 +311,10 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
             "The file comes from a newer version of K!mpuls. Please update the app.",
           custom_gpt_import_error_invalid_gpt:
             "The GPT in the file has no name or no system prompt.",
+          custom_gpt_import_error_invalid_skills:
+            "A skill in the file is incomplete or too large.",
+          custom_gpt_import_error_skill_library_full:
+            "With the skills of this GPT, your library would be larger than 300 KB. Delete a skill first.",
           custom_gpt_share_link: "Share GPT",
           custom_gpt_share_link_title: "Share “{{name}}” via link",
           custom_gpt_share_link_help:
@@ -1157,6 +1161,10 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "Die Datei stammt aus einer neueren K!mpuls-Version. Bitte aktualisiere die App.",
           custom_gpt_import_error_invalid_gpt:
             "Das GPT in der Datei hat keinen Namen oder keinen System-Prompt.",
+          custom_gpt_import_error_invalid_skills:
+            "Ein Skill in der Datei ist unvollständig oder zu groß.",
+          custom_gpt_import_error_skill_library_full:
+            "Mit den Skills dieses GPTs wäre deine Bibliothek größer als 300 KB. Lösche zuerst einen Skill.",
           custom_gpt_share_link: "GPT teilen",
           custom_gpt_share_link_title: "„{{name}}“ per Link teilen",
           custom_gpt_share_link_help:
