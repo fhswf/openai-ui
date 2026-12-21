@@ -4,6 +4,8 @@ import { useTranslation } from "react-i18next";
 import { LuArrowLeft } from "react-icons/lu";
 import type { Skill } from "../../context/types";
 import { useCustomGpts, useSkills } from "../../hooks";
+import { downloadTextFile } from "../../utils/settings";
+import { serializeSkillMd } from "../../utils/skillMd";
 import { gptsUsingSkill, SKILL_MAX_BYTES, skillSize } from "../../utils/skills";
 import { useSettingsNavigation } from "../SettingsNavigationContext";
 import { SettingsActionRow, SettingsGroup } from "../SettingsRows";
@@ -42,6 +44,18 @@ function SkillEditorContent({ skill }: { skill: Skill }) {
       </SettingsGroup>
 
       <SettingsGroup>
+        <SettingsActionRow
+          onClick={() => {
+            downloadTextFile(
+              `${skill.name}.md`,
+              serializeSkillMd(skill),
+              "text/markdown",
+            );
+          }}
+          data-testid="SkillExportBtn"
+        >
+          {t("settings_gpt_export_file")}
+        </SettingsActionRow>
         <SettingsActionRow
           tone="red"
           onClick={() => {

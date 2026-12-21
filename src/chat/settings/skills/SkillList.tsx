@@ -10,39 +10,50 @@ import {
   SettingsGroup,
   SettingsLinkRow,
 } from "../SettingsRows";
+import { useSkillImport } from "./useSkillImport";
 
 /** Alle Skills als Liste, darunter der Knopf zum Anlegen. */
 export function SkillList() {
   const { t } = useTranslation();
   const { push } = useSettingsNavigation();
   const { skills, addSkill } = useSkills();
+  const { openFilePicker, fileInput } = useSkillImport();
 
   return (
-    <SettingsGroup
-      title={t("settings_skills_title")}
-      footer={t("settings_skills_footer")}
-      variant="card"
-    >
-      {skills.map((skill) => (
-        <SettingsLinkRow
-          key={skill.id}
-          label={skill.name}
-          description={<SkillMeta skill={skill} />}
-          onClick={() => {
-            push({ kind: "skill", skillId: skill.id });
-          }}
-          data-testid="SkillRow"
-        />
-      ))}
-      <SettingsActionRow
-        onClick={() => {
-          push({ kind: "skill", skillId: addSkill() });
-        }}
-        data-testid="SkillAddBtn"
+    <>
+      <SettingsGroup
+        title={t("settings_skills_title")}
+        footer={t("settings_skills_footer")}
+        variant="card"
       >
-        {t("settings_skill_add")}
-      </SettingsActionRow>
-    </SettingsGroup>
+        {skills.map((skill) => (
+          <SettingsLinkRow
+            key={skill.id}
+            label={skill.name}
+            description={<SkillMeta skill={skill} />}
+            onClick={() => {
+              push({ kind: "skill", skillId: skill.id });
+            }}
+            data-testid="SkillRow"
+          />
+        ))}
+        <SettingsActionRow
+          onClick={() => {
+            push({ kind: "skill", skillId: addSkill() });
+          }}
+          data-testid="SkillAddBtn"
+        >
+          {t("settings_skill_add")}
+        </SettingsActionRow>
+        <SettingsActionRow
+          onClick={openFilePicker}
+          data-testid="SkillImportBtn"
+        >
+          {t("settings_skill_import")}
+        </SettingsActionRow>
+      </SettingsGroup>
+      {fileInput}
+    </>
   );
 }
 
