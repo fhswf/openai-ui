@@ -29,6 +29,7 @@ import {
   SettingsGroup,
   SettingsInput,
 } from "../SettingsRows";
+import { GptSkillsField } from "../skills/GptSkillsField";
 import { type GptActions, useGptActions } from "./useGptActions";
 
 /** Mobile GPT-Seite: alle Felder direkt in iOS-artigen Gruppen, ohne Unterseiten. */
@@ -101,6 +102,9 @@ function MobileGptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
         {/* Enthält auch „Nur aus dem Wissen“, sobald eigene Sammlungen gewählt sind. */}
         <FieldCell>
           <CustomGptKnowledgeField {...fieldProps} />
+        </FieldCell>
+        <FieldCell>
+          <GptSkillsField {...fieldProps} />
         </FieldCell>
       </SettingsGroup>
 

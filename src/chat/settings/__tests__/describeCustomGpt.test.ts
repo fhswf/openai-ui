@@ -49,6 +49,19 @@ describe("describeCustomGpt", () => {
     ).toEqual(["settings_gpt_meta_default_model", "settings_gpt_meta_no_knowledge"]);
   });
 
+  it("says which skills it may load", () => {
+    expect(describeCustomGpt({ ...base, skills: "all" })[1]).toEqual({
+      key: "settings_gpt_meta_all_skills",
+    });
+    expect(describeCustomGpt({ ...base, skills: [] })[1]).toEqual({
+      key: "settings_gpt_meta_no_skills",
+    });
+    expect(describeCustomGpt({ ...base, skills: ["a", "b"] })[1]).toEqual({
+      key: "settings_gpt_meta_skills",
+      values: { count: 2 },
+    });
+  });
+
   it("mentions when the bot starts the conversation", () => {
     expect(keys({ ...base, botStarts: true })).toContain(
       "settings_gpt_meta_bot_starts",
