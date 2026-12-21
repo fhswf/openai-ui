@@ -1,7 +1,11 @@
 import { describe, it, expect } from "vitest";
+import type { CustomGpt } from "../../context/types";
 import {
+  enableSkillForGpt,
+  gptsUsingSkill,
   isUsableSkill,
   normalizeSkillName,
+  removeSkillFromGpts,
   skillLibrarySize,
   skillSize,
   SKILL_NAME_MAX_LENGTH,
@@ -81,5 +85,48 @@ describe("skill size", () => {
   it("adds up the library", () => {
     expect(skillLibrarySize([])).toBe(0);
     expect(skillLibrarySize([small, small])).toBe(12);
+  });
+});
+
+describe("skills of custom GPTs", () => {
+  const gpt = (id: string, skills?: CustomGpt["skills"]): CustomGpt => ({
+    id,
+    name: id,
+    systemPrompt: "",
+    skills,
+  });
+  const none = gpt("none");
+  const all = gpt("all", "all");
+  const some = gpt("some", ["s1", "s2"]);
+  const gpts = [none, all, some];
+
+  it("finds the GPTs that use a skill", () => {
+    expect(gptsUsingSkill(gpts, "s1")).toEqual([all, some]);
+    expect(gptsUsingSkill(gpts, "s9")).toEqual([all]);
+  });
+
+  it("enables a skill for one GPT only", () => {
+    expect(enableSkillForGpt(gpts, "none", "s3")).toEqual([
+      gpt("none", ["s3"]),
+      all,
+      some,
+    ]);
+    expect(enableSkillForGpt(gpts, "some", "s3")[2].skills).toEqual([
+      "s1",
+      "s2",
+      "s3",
+    ]);
+  });
+
+  it("keeps the setting of a GPT that uses all skills", () => {
+    expect(enableSkillForGpt(gpts, "all", "s3")).toEqual(gpts);
+  });
+
+  it("removes a deleted skill from the lists", () => {
+    expect(removeSkillFromGpts(gpts, "s1")).toEqual([
+      none,
+      all,
+      gpt("some", ["s2"]),
+    ]);
   });
 });
