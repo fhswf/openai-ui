@@ -32,10 +32,12 @@ import {
 } from "../utils/fileSearch";
 import {
   createFileSearchClientTool,
+  createSkillClientTool,
   uniqueClientToolName,
   type ClientTool,
 } from "./clientTools";
 import { resolveCustomGptRequest } from "../utils/customGptSettings";
+import { CLIENT_SKILL_TOOL_NAME } from "../utils/skills";
 import * as Sentry from "@sentry/react";
 
 export const apiBaseUrl =
@@ -103,7 +105,7 @@ export async function createResponse(
     setOptions,
   } = global;
   const activeChat = chat.at(currentChat);
-  const { options, messages } = resolveCustomGptRequest(
+  const { options, messages, skills } = resolveCustomGptRequest(
     globalOptions,
     activeChat,
   );
@@ -217,6 +219,12 @@ export async function createResponse(
   if (vectorStoreIds.length > 0) {
     const name = uniqueClientToolName(CLIENT_FILE_SEARCH_TOOL_NAME, tools);
     const tool = createFileSearchClientTool(globalOptions, vectorStoreIds, name);
+    clientTools.set(name, tool);
+    tools.push(tool.definition);
+  }
+  if (skills.length > 0) {
+    const name = uniqueClientToolName(CLIENT_SKILL_TOOL_NAME, tools);
+    const tool = createSkillClientTool(skills, name);
     clientTools.set(name, tool);
     tools.push(tool.definition);
   }
@@ -807,7 +815,7 @@ class EventProcessor {
 
     message.toolsUsed = [
       ...(message.toolsUsed ?? []),
-      ...results.map((result) => result.toolCall),
+      ...results.flatMap(({ toolCall }) => (toolCall ? [toolCall] : [])),
     ];
     this.updateChat();
     if (this.stopped) return;

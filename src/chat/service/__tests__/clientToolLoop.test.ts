@@ -333,6 +333,67 @@ describe("client tool loop with the document search", () => {
     expect(create).toHaveBeenCalledTimes(2);
   });
 
+  it("loads a skill and searches documents in one answer", async () => {
+    create
+      .mockResolvedValueOnce(
+        streamOf([
+          created("resp_1"),
+          ...functionCall("call_1", "load_skill", '{"name":"apa"}'),
+          ...functionCall("call_2", "search_documents", '{"query":"Graph"}'),
+          completed("resp_1", 5),
+        ]),
+      )
+      .mockResolvedValue(
+        streamOf([
+          created("resp_2"),
+          textDelta("Antwort"),
+          completed("resp_2", 7),
+        ]),
+      );
+    const global = buildGlobal();
+    const skill = {
+      id: "s1",
+      name: "apa",
+      description: "When citing",
+      instructions: "Use APA",
+    };
+    Object.assign(global.options.general, {
+      customGpts: [
+        { id: "gpt-1", name: "Tutor", systemPrompt: "", skills: "all" },
+      ],
+      skills: [skill],
+    });
+    Object.assign(global.chat[0], { app: "gpt-1" });
+
+    await runChat(global);
+
+    expect(sentRequest(1).input).toEqual([
+      { type: "function_call_output", call_id: "call_1", output: "Use APA" },
+      {
+        type: "function_call_output",
+        call_id: "call_2",
+        output: expect.stringContaining("Ein Graph besteht aus Knoten."),
+      },
+    ]);
+    expect(messagesOf(global)[1].toolsUsed).toEqual([
+      expect.objectContaining({ type: "skill_call", skill_id: "s1" }),
+      expect.objectContaining({ type: "file_search_call" }),
+    ]);
+
+    // The next message: the skill stays active and is not offered again.
+    global.setIs.mockClear();
+    messagesOf(global).push({ role: "user", content: "Kürzer bitte" });
+    await runChat(global);
+
+    const next = create.mock.calls[2][0] as {
+      input: { role: string; content: string }[];
+      tools: { name: string }[];
+    };
+    expect(next.input[0].role).toBe("system");
+    expect(next.input[0].content).toContain("Use APA");
+    expect(next.tools.map((tool) => tool.name)).toEqual(["search_documents"]);
+  });
+
   it("leaves other function calls alone", async () => {
     create.mockResolvedValueOnce(
       streamOf([

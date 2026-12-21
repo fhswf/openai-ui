@@ -10,17 +10,18 @@ import type {
   Tool,
 } from "openai/resources/responses/responses.mjs";
 import { toaster } from "../../components/ui/toaster";
-import type { Options } from "../context/types";
+import type { Options, Skill } from "../context/types";
 import {
   createClientFileSearchTool,
   searchDocuments,
 } from "../utils/fileSearch";
+import type { SkillCall } from "../utils/skills";
 
 export interface ClientToolResult {
   /** Sent to the model as the result of its call. */
   output: string;
-  /** Entry for `message.toolsUsed`, shown below the answer. */
-  toolCall: { id: string; type: string };
+  /** Entry for `message.toolsUsed`; left out when there is nothing to show. */
+  toolCall?: { id: string; type: string };
 }
 
 export interface ClientTool {
@@ -101,6 +102,73 @@ export function createFileSearchClientTool(
         });
       }
       return { output, toolCall };
+    },
+  };
+}
+
+function parseSkillName(call: ResponseFunctionToolCall): string {
+  try {
+    const args = JSON.parse(call.arguments || "{}") as {
+      name?: unknown;
+    } | null;
+    return typeof args?.name === "string" ? args.name : "";
+  } catch {
+    return "";
+  }
+}
+
+/** Gives the model the instructions of a skill when it asks for them. */
+export function createSkillClientTool(
+  skills: Skill[],
+  name: string,
+): ClientTool {
+  const skillNames = skills.map((skill) => skill.name);
+  // The tool is created per request, so this covers one answer.
+  const deliveredIds = new Set<string>();
+
+  return {
+    definition: {
+      type: "function",
+      name,
+      description:
+        "Loads the full instructions of one of your skills. Call this before " +
+        "answering when a skill fits the user's request.",
+      strict: true,
+      parameters: {
+        type: "object",
+        properties: {
+          name: {
+            type: "string",
+            enum: skillNames,
+            description: "Name of the skill to load.",
+          },
+        },
+        required: ["name"],
+        additionalProperties: false,
+      },
+    },
+    activity: "load_skill",
+    run: (call) => {
+      const requestedName = parseSkillName(call);
+      const skill = skills.find((item) => item.name === requestedName);
+      const toolCall: SkillCall = {
+        id: `skill_local_${call.call_id}`,
+        type: "skill_call",
+        status: skill ? "completed" : "failed",
+        name: requestedName,
+        skill_id: skill?.id,
+      };
+      if (!skill) {
+        const error = `Unknown skill. Available skills: ${skillNames.join(", ")}`;
+        return Promise.resolve({ output: JSON.stringify({ error }), toolCall });
+      }
+      if (deliveredIds.has(skill.id)) {
+        return Promise.resolve({
+          output: "This skill is already loaded. Follow its instructions.",
+        });
+      }
+      deliveredIds.add(skill.id);
+      return Promise.resolve({ output: skill.instructions, toolCall });
     },
   };
 }
