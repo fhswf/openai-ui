@@ -11,7 +11,7 @@ ausschließlich im Browser.
 
 ## 1. Überblick
 
-Nutzer können ein eigenes GPT (Name, System-Prompt, Modell, Tools …) per Link
+Nutzer können ein eigenes GPT (Name, System-Prompt, Modell, Tools, Skills …) per Link
 an andere weitergeben. Das Verfahren entspricht den bestehenden Chat-Links
 (siehe [zero-knowledge-chat.md](zero-knowledge-chat.md), Abschnitt 4.5 und 6.2):
 
@@ -140,5 +140,8 @@ danach mit `404` beantwortet werden.
   sofort aus der Adresszeile, löst ein, entschlüsselt und prüft den Inhalt mit
   derselben Validierung wie beim Datei-Import. Danach Vorschau mit
   „Zu meinen GPTs hinzufügen“. Das GPT erhält beim Empfänger eine neue ID.
+- Skills des GPTs werden mit vollem Inhalt eingebettet. Das Limit von 64 KiB
+  bleibt trotzdem bestehen: Die App berechnet die Größe vorher und bietet bei zu
+  großen GPTs den Datei-Export an, statt den Endpunkt aufzurufen.
 - Antwortet `POST /api/zk/gpt-shares` mit `404` (Endpunkt fehlt), zeigt die App
   „Teilen per Link ist noch nicht verfügbar“.
