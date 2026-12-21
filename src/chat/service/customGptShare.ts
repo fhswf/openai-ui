@@ -49,6 +49,18 @@ export type RedeemedCustomGpt = CustomGptImport & { expiresAt: string };
 const isNotFound = (error: unknown) =>
   error instanceof VaultError && error.status === 404;
 
+/** Limit of the server for the encrypted, base64url encoded GPT. */
+const SHARE_LINK_MAX_LENGTH = 64 * 1024;
+const AES_GCM_TAG_BYTES = 16;
+
+/** Large skills can exceed the limit; such a GPT can only be shared as a file. */
+export function fitsCustomGptShareLink(exportData: CustomGptExport): boolean {
+  const bytes = new TextEncoder().encode(JSON.stringify(exportData)).length;
+  // base64url turns 3 bytes into 4 characters.
+  const encodedLength = Math.ceil(((bytes + AES_GCM_TAG_BYTES) * 4) / 3);
+  return encodedLength <= SHARE_LINK_MAX_LENGTH;
+}
+
 /** Encrypts the exported GPT, uploads the ciphertext and builds the link. */
 export async function createCustomGptShareLink(
   exportData: CustomGptExport,

@@ -1,8 +1,9 @@
 import React from "react";
-import { Button, Dialog, HStack, Stack, Text } from "@chakra-ui/react";
+import { Box, Button, Dialog, HStack, Stack, Text } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
 import type { CustomGpt } from "./context/types";
 import type { RedeemedCustomGpt } from "./service/customGptShare";
+import type { SkillContent } from "./utils/skillMd";
 import { CustomGptIcon } from "./CustomGptIcon";
 
 function PreviewRow({ label, value }: { label: string; value: string }) {
@@ -48,9 +49,52 @@ function PreviewSettings({ gpt }: { gpt: CustomGpt }) {
   );
 }
 
+/** Skills act like a system prompt, so their full text can be checked first. */
+function PreviewSkills({ skills }: { skills: SkillContent[] }) {
+  const { t } = useTranslation();
+  return (
+    <Stack gap="2" data-testid="CustomGptPreviewSkills">
+      <Text fontSize="sm" fontWeight="semibold">
+        {t("custom_gpt_share_preview_skills")}
+      </Text>
+      {skills.map((skill, index) => (
+        // Names are not unique in a file from someone else.
+        <Box
+          key={`${index}-${skill.name}`}
+          borderWidth="1px"
+          borderRadius="md"
+          p="3"
+          fontSize="sm"
+        >
+          <Text fontWeight="medium" wordBreak="break-word">
+            {skill.name}
+          </Text>
+          <Text color="fg.muted" wordBreak="break-word">
+            {skill.description}
+          </Text>
+          <Box as="details" mt="1">
+            <Box as="summary" cursor="pointer">
+              {t("custom_gpt_share_preview_skill_instructions")}
+            </Box>
+            <Text
+              mt="2"
+              maxH="16rem"
+              overflowY="auto"
+              whiteSpace="pre-wrap"
+              wordBreak="break-word"
+            >
+              {skill.instructions}
+            </Text>
+          </Box>
+        </Box>
+      ))}
+    </Stack>
+  );
+}
+
 function PreviewBody({ preview }: { preview: RedeemedCustomGpt }) {
   const { t } = useTranslation();
-  const { gpt, knowledge, expiresAt } = preview;
+  const { gpt, knowledge, skills, expiresAt } = preview;
   return (
     <Stack gap="4">
       <HStack gap="3">
@@ -63,6 +107,7 @@ function PreviewBody({ preview }: { preview: RedeemedCustomGpt }) {
         {gpt.systemPrompt}
       </Text>
       <PreviewSettings gpt={gpt} />
+      {skills.length > 0 && <PreviewSkills skills={skills} />}
       {knowledge && knowledge.collectionNames.length > 0 && (
         <Text fontSize="sm" color="fg.muted">
           {t("custom_gpt_import_knowledge_hint", {

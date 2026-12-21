@@ -116,6 +116,7 @@ function MobileGptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
       <CustomGptShareDialog
         customGpt={customGpt}
         getExportData={actions.getExportData}
+        exportGpt={actions.exportGpt}
         open={actions.shareOpen}
         onOpenChange={actions.setShareOpen}
       />
