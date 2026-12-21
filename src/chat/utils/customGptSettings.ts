@@ -34,6 +34,8 @@ export interface ResolvedCustomGptRequest {
    * not listed; their instructions are already part of `messages`.
    */
   skills: Skill[];
+  /** Skills loaded earlier in the chat that are still active. */
+  loadedSkills: Skill[];
 }
 
 export function findCustomGptForChat(
@@ -237,7 +239,13 @@ export function resolveCustomGptRequest(
 ): ResolvedCustomGptRequest {
   const customGpt = findCustomGptForChat(options, chat);
   if (!customGpt) {
-    return { options, messages: chat.messages, warnings: [], skills: [] };
+    return {
+      options,
+      messages: chat.messages,
+      warnings: [],
+      skills: [],
+      loadedSkills: [],
+    };
   }
   const warnings: CustomGptWarning[] = [];
   const resolvedOptions = applyCustomGptOptions(options, customGpt, warnings);
@@ -272,5 +280,6 @@ export function resolveCustomGptRequest(
     customGpt,
     warnings,
     skills,
+    loadedSkills,
   };
 }

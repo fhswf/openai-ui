@@ -132,6 +132,19 @@ export interface SkillCall {
   skill_id?: string;
 }
 
+/**
+ * Entry in `message.toolsUsed` for a skill loaded earlier in the chat. Its
+ * instructions were sent with the request, whether or not they applied.
+ */
+export interface ActiveSkill {
+  type: "skill_active";
+  name: string;
+}
+
+export function toActiveSkill(skill: Skill): ActiveSkill {
+  return { type: "skill_active", name: skill.name };
+}
+
 function isSkillCall(tool: unknown): tool is SkillCall {
   return (tool as SkillCall | null)?.type === "skill_call";
 }

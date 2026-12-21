@@ -334,6 +334,7 @@ function getToolInfo(
             info.items = (tool as any).items || t("No additional information available.");
             break;
         }
+        case "skill_active":
         case "skill_call": {
             info.title = (tool as any).name;
             info.items = t("No additional information available.");
