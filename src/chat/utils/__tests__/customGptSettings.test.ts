@@ -305,6 +305,67 @@ describe("resolveCustomGptRequest knowledge", () => {
   });
 });
 
+describe("resolveCustomGptRequest skills", () => {
+  const apa = {
+    id: "s1",
+    name: "apa",
+    description: "When citing",
+    instructions: "Use APA",
+  };
+  const code = { ...apa, id: "s2", name: "code" };
+  const draft = { ...apa, id: "s3", name: "draft", instructions: "" };
+
+  /** Resolves a chat with a GPT that uses the given skill selection. */
+  function resolveWith(selection: unknown, library?: unknown[]) {
+    const options = buildOptions([{ ...customGpt, skills: selection }]);
+    return resolveCustomGptRequest(
+      {
+        ...options,
+        general: { ...options.general, skills: library },
+      } as unknown as Options,
+      buildChat("gpt-1"),
+    );
+  }
+
+  it("uses no skills when the GPT does not set them", () => {
+    expect(resolveWith(undefined, [apa]).skills).toEqual([]);
+  });
+
+  it("offers the whole library for all", () => {
+    expect(resolveWith("all", [apa, code]).skills).toEqual([apa, code]);
+  });
+
+  it("offers only the listed skills", () => {
+    expect(resolveWith(["s2"], [apa, code]).skills).toEqual([code]);
+    expect(resolveWith([], [apa, code]).skills).toEqual([]);
+  });
+
+  it("skips deleted skills with a note", () => {
+    const result = resolveWith(["s1", "s9"], [apa]);
+
+    expect(result.skills).toEqual([apa]);
+    expect(result.warnings).toEqual([{ type: "skill_missing", skillId: "s9" }]);
+  });
+
+  it("skips incomplete skills without a note", () => {
+    expect(resolveWith("all", [apa, draft]).skills).toEqual([apa]);
+    const result = resolveWith(["s3"], [apa, draft]);
+
+    expect(result.skills).toEqual([]);
+    expect(result.warnings).toEqual([]);
+  });
+
+  it("works with settings saved before skills existed", () => {
+    expect(resolveWith("all").skills).toEqual([]);
+  });
+
+  it("has no skills in chats without a GPT", () => {
+    const result = resolveCustomGptRequest(buildOptions(), buildChat(0));
+
+    expect(result.skills).toEqual([]);
+  });
+});
+
 describe("resolveCustomGptRequest knowledge only", () => {
   const knowledgeGpt = {
     ...customGpt,

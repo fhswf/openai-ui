@@ -4,22 +4,27 @@ import type {
   Messages,
   OpenAIOptions,
   Options,
+  Skill,
 } from "../context/types";
 import { FILE_SEARCH_TOOL_PREFIX, findFileSearchToolKey } from "./fileSearch";
 import { getModelOptions } from "./options";
+import { isUsableSkill } from "./skills";
 import { isMcpAuthorizationIncomplete } from "../hooks/useMcpAuth";
 
 export type CustomGptWarning =
   | { type: "model_unavailable"; model: string }
   | { type: "tool_missing"; tool: string }
   | { type: "mcp_login_required"; tool: string }
-  | { type: "knowledge_missing"; storeId: string };
+  | { type: "knowledge_missing"; storeId: string }
+  | { type: "skill_missing"; skillId: string };
 
 export interface ResolvedCustomGptRequest {
   options: Options;
   messages: Messages;
   customGpt?: CustomGpt;
   warnings: CustomGptWarning[];
+  /** Skills the GPT may load in this chat. */
+  skills: Skill[];
 }
 
 export function findCustomGptForChat(
@@ -136,6 +141,31 @@ function resolveDocumentTools(
   });
 }
 
+/**
+ * Skills the GPT may load. Deleted ones are skipped with a note, incomplete
+ * ones silently: the settings already mark them.
+ */
+function resolveSkills(
+  library: Skill[],
+  selection: CustomGpt["skills"],
+  warnings: CustomGptWarning[],
+): Skill[] {
+  if (!selection) {
+    return [];
+  }
+  if (selection === "all") {
+    return library.filter(isUsableSkill);
+  }
+  return selection.flatMap((skillId) => {
+    const skill = library.find((item) => item.id === skillId);
+    if (!skill) {
+      warnings.push({ type: "skill_missing", skillId });
+      return [];
+    }
+    return isUsableSkill(skill) ? [skill] : [];
+  });
+}
+
 function applyCustomGptTools(
   openai: OpenAIOptions,
   customGpt: CustomGpt,
@@ -196,11 +226,14 @@ export function resolveCustomGptRequest(
 ): ResolvedCustomGptRequest {
   const customGpt = findCustomGptForChat(options, chat);
   if (!customGpt) {
-    return { options, messages: chat.messages, warnings: [] };
+    return { options, messages: chat.messages, warnings: [], skills: [] };
   }
   const warnings: CustomGptWarning[] = [];
   const resolvedOptions = applyCustomGptOptions(options, customGpt, warnings);
   const messages = applyCustomGptPrompt(chat.messages, customGpt);
+  // Settings saved before skills existed have no library.
+  const library = options.general.skills ?? [];
+  const skills = resolveSkills(library, customGpt.skills, warnings);
   // Only restrict the answer when the GPT has its own collections and at
   // least one of them can be searched.
   const hasKnowledge =
@@ -214,5 +247,6 @@ export function resolveCustomGptRequest(
         : messages,
     customGpt,
     warnings,
+    skills,
   };
 }

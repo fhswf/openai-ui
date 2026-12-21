@@ -278,6 +278,8 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
             "“{{tool}}” requires a login and is skipped.",
           custom_gpt_warning_knowledge_missing:
             "A document collection of this GPT no longer exists and is skipped.",
+          custom_gpt_warning_skill_missing:
+            "A skill of this GPT no longer exists and is skipped.",
           custom_gpt_own_tools: "Use own tools",
           custom_gpt_own_tools_help:
             "Off: the tools selected in the chat are used. On: only the tools checked here. Enable web search if this GPT should read shared links.",
@@ -1071,6 +1073,8 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "„{{tool}}“ braucht eine Anmeldung und wird übersprungen.",
           custom_gpt_warning_knowledge_missing:
             "Eine Dokumentsammlung dieses GPTs gibt es nicht mehr und wird übersprungen.",
+          custom_gpt_warning_skill_missing:
+            "Einen Skill dieses GPTs gibt es nicht mehr, er wird übersprungen.",
           custom_gpt_own_tools: "Eigene Tools festlegen",
           custom_gpt_own_tools_help:
             "Aus: Es gelten die im Chat gewählten Tools. An: Nur die hier angehakten Tools. Aktiviere die Websuche, wenn dieses GPT geteilte Links lesen soll.",
