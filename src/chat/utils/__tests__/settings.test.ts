@@ -91,7 +91,7 @@ describe("saveState when the settings cannot be saved", () => {
       .mockImplementation(function (this: Storage, key, value) {
         if (key === SESSION_KEY) throw error;
         // Works like setItem, which is replaced here.
-        this[key] = value;
+        Reflect.set(this, key, value);
       });
   }
 
