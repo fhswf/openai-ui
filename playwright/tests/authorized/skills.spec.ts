@@ -150,4 +150,73 @@ test.describe("Skills in custom GPTs", () => {
       "zitieren-nach-apa",
     );
   });
+
+  test("creates a skill with AI and opens it", async ({ page }) => {
+    let attempts = 0;
+    await page.route("**/v1/responses", async (route) => {
+      attempts += 1;
+      const item = {
+        type: "function_call",
+        name: "save_skill",
+        arguments: JSON.stringify({
+          name: "zitieren-nach-apa",
+          description: "Wenn zitiert wird",
+          instructions: INSTRUCTIONS,
+        }),
+      };
+      // The first answer contains no skill.
+      const events =
+        attempts === 1 ? [] : [{ type: "response.output_item.done", item }];
+      await route.fulfill({
+        status: 200,
+        contentType: "text/event-stream",
+        body: [...events, { type: "response.completed", response: {} }]
+          .map((event) => `data: ${JSON.stringify(event)}\n\n`)
+          .join(""),
+      });
+    });
+
+    await page.getByTestId("OpenConfigBtn").click();
+    await page.getByTestId("settings-nav-gpts").click();
+    await page.getByTestId("SkillGenerateBtn").click();
+    const input = page.getByTestId("SkillGenerateInput");
+    const submit = page.getByTestId("SkillGenerateSubmitBtn");
+    await expect(submit).toBeDisabled();
+    await input.fill("Soll nach APA zitieren");
+    await submit.click();
+
+    // After an error the text is still there for another try.
+    await expect(
+      page.getByText("Der Skill konnte nicht erstellt werden"),
+    ).toBeVisible();
+    await expect(input).toHaveValue("Soll nach APA zitieren");
+    await submit.click();
+
+    await expect(page.getByTestId("SkillNameInput")).toHaveValue(
+      "zitieren-nach-apa",
+    );
+    await expect(page.getByTestId("SkillInstructionsInput")).toHaveValue(
+      INSTRUCTIONS,
+    );
+    await expect(page.getByTestId("SkillGenerateDialog")).toBeHidden();
+    await page.getByRole("button", { name: "Zurück", exact: true }).click();
+    await expect(page.getByTestId("SkillRow")).toHaveCount(1);
+  });
+
+  test("saves nothing when creating a skill is cancelled", async ({ page }) => {
+    // The model never answers.
+    await page.route("**/v1/responses", () => undefined);
+
+    await page.getByTestId("OpenConfigBtn").click();
+    await page.getByTestId("settings-nav-gpts").click();
+    await page.getByTestId("SkillGenerateBtn").click();
+    await page.getByTestId("SkillGenerateInput").fill("Soll zitieren");
+    await page.getByTestId("SkillGenerateSubmitBtn").click();
+    const dialog = page.getByTestId("SkillGenerateDialog");
+    await dialog.getByRole("button", { name: "Abbrechen" }).click();
+
+    await expect(dialog).toBeHidden();
+    await expect(page.getByTestId("SkillGenerateBtn")).toBeVisible();
+    await expect(page.getByTestId("SkillRow")).toHaveCount(0);
+  });
 });

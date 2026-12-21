@@ -1,13 +1,14 @@
-import React from "react";
-import { Button, Field, Stack, Text } from "@chakra-ui/react";
+import React, { useState } from "react";
+import { Button, Field, HStack, Stack, Text } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
-import { LuPlus } from "react-icons/lu";
+import { LuPlus, LuSparkles } from "react-icons/lu";
 import { Checkbox } from "../../../components/ui/checkbox";
 import { Switch } from "../../../components/ui/switch";
 import type { CustomGptFieldProps } from "../../customGptEditorTypes";
 import { useSkills } from "../../hooks";
 import { isUsableSkill } from "../../utils/skills";
 import { useSettingsNavigation } from "../SettingsNavigationContext";
+import { SkillGenerateDialog } from "./SkillGenerateDialog";
 
 /** Legt fest, welche Skills ein GPT laden darf: keine, alle oder ausgewählte. */
 export function GptSkillsField({
@@ -18,6 +19,7 @@ export function GptSkillsField({
   const { push } = useSettingsNavigation();
   const { skills, addSkill } = useSkills();
   const selection = customGpt.skills;
+  const [generateOpen, setGenerateOpen] = useState(false);
 
   const setSelection = (next: typeof selection) => {
     updateCustomGpt(customGpt.id, { skills: next });
@@ -57,19 +59,35 @@ export function GptSkillsField({
           {selection !== "all" && (
             <SkillCheckboxes selectedIds={selection} onChange={setSelection} />
           )}
-          <Button
-            size="xs"
-            variant="ghost"
-            ms="-2"
-            onClick={() => {
-              // Der neue Skill ist gleich für dieses GPT aktiviert.
-              const skillId = addSkill({ gptId: customGpt.id });
-              push({ kind: "skill", skillId });
-            }}
-            data-testid="GptSkillAddBtn"
-          >
-            <LuPlus aria-hidden /> {t("settings_gpt_skills_new")}
-          </Button>
+          <HStack gap="1" wrap="wrap" ms="-2">
+            <Button
+              size="xs"
+              variant="ghost"
+              onClick={() => {
+                // Der neue Skill ist gleich für dieses GPT aktiviert.
+                const skillId = addSkill({ gptId: customGpt.id });
+                push({ kind: "skill", skillId });
+              }}
+              data-testid="GptSkillAddBtn"
+            >
+              <LuPlus aria-hidden /> {t("settings_gpt_skills_new")}
+            </Button>
+            <Button
+              size="xs"
+              variant="ghost"
+              onClick={() => {
+                setGenerateOpen(true);
+              }}
+              data-testid="SkillGenerateBtn"
+            >
+              <LuSparkles aria-hidden /> {t("settings_skill_generate")}
+            </Button>
+          </HStack>
+          <SkillGenerateDialog
+            gptId={customGpt.id}
+            open={generateOpen}
+            onOpenChange={setGenerateOpen}
+          />
         </Stack>
       )}
     </Stack>

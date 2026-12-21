@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import { Box, Text } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
+import { LuSparkles } from "react-icons/lu";
 import type { Skill } from "../../context/types";
 import { useCustomGpts, useSkills } from "../../hooks";
 import { gptsUsingSkill, isUsableSkill } from "../../utils/skills";
@@ -10,6 +11,7 @@ import {
   SettingsGroup,
   SettingsLinkRow,
 } from "../SettingsRows";
+import { SkillGenerateDialog } from "./SkillGenerateDialog";
 import { useSkillImport } from "./useSkillImport";
 
 /** Alle Skills als Liste, darunter der Knopf zum Anlegen. */
@@ -18,6 +20,7 @@ export function SkillList() {
   const { push } = useSettingsNavigation();
   const { skills, addSkill } = useSkills();
   const { openFilePicker, fileInput } = useSkillImport();
+  const [generateOpen, setGenerateOpen] = useState(false);
 
   return (
     <Box data-tour="custom-gpt-skills">
@@ -46,6 +49,14 @@ export function SkillList() {
           {t("settings_skill_add")}
         </SettingsActionRow>
         <SettingsActionRow
+          onClick={() => {
+            setGenerateOpen(true);
+          }}
+          data-testid="SkillGenerateBtn"
+        >
+          {t("settings_skill_generate")} <LuSparkles aria-hidden />
+        </SettingsActionRow>
+        <SettingsActionRow
           onClick={openFilePicker}
           data-testid="SkillImportBtn"
         >
@@ -53,6 +64,7 @@ export function SkillList() {
         </SettingsActionRow>
       </SettingsGroup>
       {fileInput}
+      <SkillGenerateDialog open={generateOpen} onOpenChange={setGenerateOpen} />
     </Box>
   );
 }

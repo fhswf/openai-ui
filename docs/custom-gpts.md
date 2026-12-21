@@ -156,6 +156,11 @@ importieren und exportieren. Aus dem Kopf der Datei liest die App nur `name` und
 `description`, andere Felder ignoriert sie. Ist der Name schon vergeben, bekommt
 der neue Skill eine Nummer, z. B. `zitieren-2`.
 
+**Mit KI erstellen:** Man beschreibt in einem Satz, was der Skill können soll. Das
+in den Einstellungen gewählte Modell schreibt Name, Beschreibung und Anweisungen.
+Die App prüft und speichert den Skill und öffnet ihn zum Bearbeiten. Gesendet
+wird nur der eingegebene Text, kein Chatverlauf.
+
 ## 3. Komfort
 
 - **Favoriten** stehen im Menü „Neuer Chat“ ganz oben.
@@ -256,6 +261,7 @@ gleichzeitigen Änderungen gewinnt die zuletzt gespeicherte.
 | `src/chat/service/clientTools.ts` | Funktionen, die der Browser ausführt: Dokumentsuche und `load_skill` |
 | `src/chat/utils/skills.ts` | Grenzen, Namen, Katalog, geladene Skills, Auswahl pro GPT |
 | `src/chat/utils/skillMd.ts`, `src/chat/utils/skillImport.ts` | Format SKILL.md und Import-Prüfung |
+| `src/chat/service/generateSkill.ts` | Skill vom Modell schreiben lassen |
 | `src/chat/hooks/useSkills.ts` | Hook zum Lesen und Ändern der Skills |
 | `src/chat/utils/customGpts.ts` | Listenoperationen: Duplizieren, Sortieren, Favoriten, Standard zum Teilen |
 | `src/chat/utils/customGptAppearance.ts`, `src/chat/CustomGptIcon.tsx` | Icon und Farbe |
