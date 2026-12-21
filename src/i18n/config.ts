@@ -935,6 +935,15 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           settings_gpt_meta_skills_one: "{{count}} skill",
           settings_gpt_meta_skills_other: "{{count}} skills",
           settings_skill_add: "Add skill",
+          settings_skill_import: "Import skill from file",
+          settings_skill_import_error_empty: "The file contains no instructions.",
+          settings_skill_import_error_too_large:
+            "The skill is larger than 50 KB.",
+          settings_skill_import_error_description_too_long:
+            "The description is longer than 1024 characters.",
+          settings_skill_import_error_library_full:
+            "All skills together would be larger than 300 KB. Delete a skill first.",
+          settings_skill_import_error_unreadable: "The file could not be read.",
           settings_skill_name: "Name",
           settings_skill_name_required: "The skill needs a name.",
           settings_skill_name_taken: "Another skill already has this name.",
@@ -2100,6 +2109,17 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           settings_gpt_meta_skills_one: "{{count}} Skill",
           settings_gpt_meta_skills_other: "{{count}} Skills",
           settings_skill_add: "Skill hinzufügen",
+          settings_skill_import: "Skill aus Datei importieren",
+          settings_skill_import_error_empty:
+            "Die Datei enthält keine Anweisungen.",
+          settings_skill_import_error_too_large:
+            "Der Skill ist größer als 50 KB.",
+          settings_skill_import_error_description_too_long:
+            "Die Beschreibung ist länger als 1024 Zeichen.",
+          settings_skill_import_error_library_full:
+            "Alle Skills zusammen wären größer als 300 KB. Lösche zuerst einen Skill.",
+          settings_skill_import_error_unreadable:
+            "Die Datei konnte nicht gelesen werden.",
           settings_skill_name: "Name",
           settings_skill_name_required: "Der Skill braucht einen Namen.",
           settings_skill_name_taken: "So heißt schon ein anderer Skill.",

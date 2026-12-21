@@ -110,7 +110,7 @@ export function isUsableSkill(skill: Skill): boolean {
 }
 
 /** Size in bytes; an umlaut counts as two, an emoji as four. */
-export function skillSize(skill: Skill): number {
+export function skillSize(skill: Omit<Skill, "id">): number {
   return textEncoder.encode(skill.name + skill.description + skill.instructions)
     .length;
 }

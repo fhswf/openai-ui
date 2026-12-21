@@ -349,9 +349,9 @@ export async function inflateState(state: GlobalState) {
   return inflatedState;
 }
 
-/** Lets the browser download the given JSON text as a file. */
-export function downloadJsonFile(filename: string, json: string) {
-  const blob = new Blob([json], { type: "application/json" });
+/** Lets the browser download the given text as a file. */
+export function downloadTextFile(filename: string, text: string, type: string) {
+  const blob = new Blob([text], { type });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -360,6 +360,10 @@ export function downloadJsonFile(filename: string, json: string) {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+}
+
+export function downloadJsonFile(filename: string, json: string) {
+  downloadTextFile(filename, json, "application/json");
 }
 
 export const exportSettings = () => {
