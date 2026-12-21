@@ -877,6 +877,9 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           tour_custom_gpt_step4_title: "Add or import GPTs",
           tour_custom_gpt_step4_body:
             "Create a new GPT or import one from a file that someone exported for you.",
+          tour_custom_gpt_step5_title: "Reuse instructions with skills",
+          tour_custom_gpt_step5_body:
+            "A skill holds instructions for one kind of task, such as citing sources. Turn on “Use skills” in a GPT, and it loads the matching skill by itself when it needs it. You can use one skill in several GPTs.",
           tour_mcp_title: "Connect MCP services",
           tour_mcp_description:
             "Learn where services are configured and where to review tool permissions.",
@@ -1964,6 +1967,9 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           tour_custom_gpt_step4_title: "GPTs hinzufügen oder importieren",
           tour_custom_gpt_step4_body:
             "Lege ein neues GPT an oder importiere eins aus einer Datei, die jemand für dich exportiert hat.",
+          tour_custom_gpt_step5_title: "Anweisungen mit Skills wiederverwenden",
+          tour_custom_gpt_step5_body:
+            "Ein Skill enthält Anweisungen für eine bestimmte Aufgabe, zum Beispiel richtig zitieren. Schalte im GPT „Skills verwenden“ ein, dann lädt es den passenden Skill selbst, wenn es ihn braucht. Einen Skill kannst du in mehreren GPTs nutzen.",
           tour_mcp_title: "MCP-Dienste verbinden",
           tour_mcp_description:
             "Hier findest du die Konfiguration der Dienste und die Einstellungen für Werkzeugfreigaben.",
