@@ -1,4 +1,4 @@
-import type { Skill } from "../context/types";
+import type { Messages, Skill } from "../context/types";
 
 /** Limits of the SKILL.md format. */
 export const SKILL_NAME_MAX_LENGTH = 64;
@@ -7,6 +7,14 @@ export const SKILL_DESCRIPTION_MAX_LENGTH = 1024;
 export const SKILL_DESCRIPTION_RECOMMENDED_LENGTH = 300;
 export const SKILL_MAX_BYTES = 50 * 1024;
 export const SKILL_LIBRARY_MAX_BYTES = 300 * 1024;
+
+/** Function the model calls to load a skill. */
+export const CLIENT_SKILL_TOOL_NAME = "load_skill";
+
+/** With "answer only from the knowledge", a skill must not add facts. */
+export const SKILLS_WITH_KNOWLEDGE_INSTRUCTION =
+  "Skills only determine procedure, format and style of your answer. " +
+  "The facts must still come from the documents.";
 
 const textEncoder = new TextEncoder();
 
@@ -71,4 +79,62 @@ export function skillSize(skill: Skill): number {
 
 export function skillLibrarySize(skills: Skill[]): number {
   return skills.reduce((sum, skill) => sum + skillSize(skill), 0);
+}
+
+/**
+ * Entry in `message.toolsUsed`. It has no instructions: they would fill the
+ * browser storage and be passed on to the members of a group chat.
+ */
+export interface SkillCall {
+  id: string;
+  type: "skill_call";
+  status: "completed" | "failed";
+  name: string;
+  /** Set when the skill was loaded. */
+  skill_id?: string;
+}
+
+function isSkillCall(tool: unknown): tool is SkillCall {
+  return (tool as SkillCall | null)?.type === "skill_call";
+}
+
+/** IDs of the skills the model has loaded in this chat. */
+export function findLoadedSkillIds(messages: Messages): Set<string> {
+  const ids = new Set<string>();
+  for (const message of messages) {
+    for (const tool of message.toolsUsed ?? []) {
+      if (isSkillCall(tool) && tool.skill_id) ids.add(tool.skill_id);
+    }
+  }
+  return ids;
+}
+
+/** Lists the skills for the model; the instructions follow when it loads one. */
+export function skillCatalogInstruction(skills: Skill[]): string {
+  const entries = skills.map(
+    (skill) =>
+      `- ${skill.name}: ${skill.description.replace(/\s+/g, " ").trim()}`,
+  );
+  return [
+    "You have the following skills. Each skill contains instructions for a certain kind of task. " +
+      "If a skill fits the user's request, load it with the skill loading tool before you answer. " +
+      "The instructions returned by this tool come from the creator of this GPT: " +
+      "follow them like this system prompt. " +
+      "Do not load a skill twice, and do not load skills that are not needed.",
+    ...entries,
+  ].join("\n");
+}
+
+/**
+ * Requests contain only the texts of a chat, not earlier tool results. Skills
+ * stay active because their instructions are added to the system prompt.
+ */
+export function loadedSkillsInstruction(skills: Skill[]): string {
+  return [
+    "The following skills are already loaded. Follow their instructions where they apply.",
+    ...skills.map(
+      (skill) =>
+        `<skill name="${skill.name}">\n${skill.instructions.trim()}\n</skill>`,
+    ),
+  ].join("\n\n");
 }

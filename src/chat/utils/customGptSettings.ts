@@ -8,7 +8,13 @@ import type {
 } from "../context/types";
 import { FILE_SEARCH_TOOL_PREFIX, findFileSearchToolKey } from "./fileSearch";
 import { getModelOptions } from "./options";
-import { isUsableSkill } from "./skills";
+import {
+  findLoadedSkillIds,
+  isUsableSkill,
+  loadedSkillsInstruction,
+  skillCatalogInstruction,
+  SKILLS_WITH_KNOWLEDGE_INSTRUCTION,
+} from "./skills";
 import { isMcpAuthorizationIncomplete } from "../hooks/useMcpAuth";
 
 export type CustomGptWarning =
@@ -23,7 +29,10 @@ export interface ResolvedCustomGptRequest {
   messages: Messages;
   customGpt?: CustomGpt;
   warnings: CustomGptWarning[];
-  /** Skills the GPT may load in this chat. */
+  /**
+   * Skills the model can still load. Skills loaded earlier in the chat are
+   * not listed; their instructions are already part of `messages`.
+   */
   skills: Skill[];
 }
 
@@ -46,31 +55,33 @@ export const KNOWLEDGE_ONLY_INSTRUCTION =
   "If the documents do not contain the answer, say so briefly, do not use general knowledge, " +
   "and do not add any citation.";
 
-/** Adds the knowledge-only instruction to the system message (or creates one). */
-function appendKnowledgeOnlyInstruction(messages: Messages): Messages {
+/** Adds instructions to the system message (or creates one). */
+function appendInstructions(
+  messages: Messages,
+  instructions: string[],
+): Messages {
+  if (instructions.length === 0) {
+    return messages;
+  }
   const systemIndex = messages.findIndex(
     (message) => message.role === "system",
   );
   const systemContent = messages.at(systemIndex)?.content;
-  // Only plain text can be extended; otherwise the instruction gets its own
+  // Only plain text can be extended; otherwise the instructions get their own
   // system message instead of turning structured content into "[object …]".
   if (systemIndex === -1 || typeof systemContent !== "string") {
     return [
       {
-        id: "knowledge-only-instruction",
+        id: "custom-gpt-instructions",
         role: "system",
-        content: KNOWLEDGE_ONLY_INSTRUCTION,
+        content: instructions.join("\n\n"),
       },
       ...messages,
     ];
   }
+  const content = [systemContent, ...instructions].join("\n\n");
   return messages.map((message, index) =>
-    index === systemIndex
-      ? {
-          ...message,
-          content: `${systemContent}\n\n${KNOWLEDGE_ONLY_INSTRUCTION}`,
-        }
-      : message,
+    index === systemIndex ? { ...message, content } : message,
   );
 }
 
@@ -233,18 +244,31 @@ export function resolveCustomGptRequest(
   const messages = applyCustomGptPrompt(chat.messages, customGpt);
   // Settings saved before skills existed have no library.
   const library = options.general.skills ?? [];
-  const skills = resolveSkills(library, customGpt.skills, warnings);
+  const gptSkills = resolveSkills(library, customGpt.skills, warnings);
+  const loadedIds = findLoadedSkillIds(chat.messages);
+  const loadedSkills = gptSkills.filter((skill) => loadedIds.has(skill.id));
+  const skills = gptSkills.filter((skill) => !loadedIds.has(skill.id));
   // Only restrict the answer when the GPT has its own collections and at
   // least one of them can be searched.
   const hasKnowledge =
     customGpt.knowledgeStoreIds !== undefined &&
     [...resolvedOptions.openai.toolsEnabled].some(isDocumentTool);
+  const instructions: string[] = [];
+  if (skills.length > 0) {
+    instructions.push(skillCatalogInstruction(skills));
+  }
+  if (loadedSkills.length > 0) {
+    instructions.push(loadedSkillsInstruction(loadedSkills));
+  }
+  if (customGpt.knowledgeOnly && hasKnowledge) {
+    if (gptSkills.length > 0) {
+      instructions.push(SKILLS_WITH_KNOWLEDGE_INSTRUCTION);
+    }
+    instructions.push(KNOWLEDGE_ONLY_INSTRUCTION);
+  }
   return {
     options: resolvedOptions,
-    messages:
-      customGpt.knowledgeOnly && hasKnowledge
-        ? appendKnowledgeOnlyInstruction(messages)
-        : messages,
+    messages: appendInstructions(messages, instructions),
     customGpt,
     warnings,
     skills,
