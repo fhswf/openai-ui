@@ -954,6 +954,19 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           settings_gpt_meta_skills_one: "{{count}} skill",
           settings_gpt_meta_skills_other: "{{count}} skills",
           settings_skill_add: "Add skill",
+          settings_skill_generate: "Create skill with AI",
+          settings_skill_generate_label: "What should the skill do?",
+          settings_skill_generate_placeholder:
+            "For example: Cite sources in APA style and create a bibliography.",
+          settings_skill_generate_help:
+            "The skill is saved and opens so you can check and adjust it.",
+          settings_skill_generate_submit: "Create",
+          settings_skill_generate_busy: "Creating …",
+          settings_skill_generate_failed: "The skill could not be created",
+          settings_skill_generate_failed_desc:
+            "Please try again or describe the skill differently.",
+          settings_skill_generate_login:
+            "Please sign in again and then create the skill.",
           settings_skill_import: "Import skill from file",
           settings_skill_import_error_empty: "The file contains no instructions.",
           settings_skill_import_error_too_large:
@@ -2147,6 +2160,19 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           settings_gpt_meta_skills_one: "{{count}} Skill",
           settings_gpt_meta_skills_other: "{{count}} Skills",
           settings_skill_add: "Skill hinzufügen",
+          settings_skill_generate: "Skill mit KI erstellen",
+          settings_skill_generate_label: "Was soll der Skill können?",
+          settings_skill_generate_placeholder:
+            "Zum Beispiel: Quellen nach APA zitieren und ein Literaturverzeichnis erstellen.",
+          settings_skill_generate_help:
+            "Der Skill wird gespeichert und öffnet sich, damit du ihn prüfen und anpassen kannst.",
+          settings_skill_generate_submit: "Erstellen",
+          settings_skill_generate_busy: "Wird erstellt …",
+          settings_skill_generate_failed: "Der Skill konnte nicht erstellt werden",
+          settings_skill_generate_failed_desc:
+            "Versuch es noch einmal oder beschreibe den Skill anders.",
+          settings_skill_generate_login:
+            "Melde dich neu an und erstelle den Skill dann noch einmal.",
           settings_skill_import: "Skill aus Datei importieren",
           settings_skill_import_error_empty:
             "Die Datei enthält keine Anweisungen.",
