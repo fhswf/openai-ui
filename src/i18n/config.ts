@@ -319,6 +319,11 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           custom_gpt_share_link_title: "Share “{{name}}” via link",
           custom_gpt_share_link_help:
             "Anyone with the link can add a copy of this GPT to their own GPTs. The link is encrypted. Document collections and credentials are not shared.",
+          custom_gpt_share_skills_one: "This skill is shared too: {{names}}",
+          custom_gpt_share_skills_other:
+            "These {{count}} skills are shared too: {{names}}",
+          custom_gpt_share_too_large:
+            "This GPT is too large for a link. Export it as a file and send that instead.",
           custom_gpt_share_link_expiry: "Valid for",
           custom_gpt_share_link_expiry_1: "1 day",
           custom_gpt_share_link_expiry_7: "7 days",
@@ -331,6 +336,8 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           custom_gpt_share_link_revoke_failed: "The link could not be revoked.",
           custom_gpt_share_preview_title: "Shared GPT",
           custom_gpt_share_preview_tools: "Tools",
+          custom_gpt_share_preview_skills: "Included skills",
+          custom_gpt_share_preview_skill_instructions: "Show instructions",
           custom_gpt_share_preview_default: "Default",
           custom_gpt_share_preview_no_tools: "None",
           custom_gpt_share_preview_add: "Add to my GPTs",
@@ -1169,6 +1176,11 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           custom_gpt_share_link_title: "„{{name}}“ per Link teilen",
           custom_gpt_share_link_help:
             "Alle mit dem Link können eine Kopie dieses GPTs zu ihren eigenen GPTs hinzufügen. Der Link ist verschlüsselt. Dokumentsammlungen und Zugangsdaten werden nicht geteilt.",
+          custom_gpt_share_skills_one: "Dieser Skill wird mitgeteilt: {{names}}",
+          custom_gpt_share_skills_other:
+            "Diese {{count}} Skills werden mitgeteilt: {{names}}",
+          custom_gpt_share_too_large:
+            "Dieses GPT ist zu groß für einen Link. Exportiere es als Datei und verschicke die.",
           custom_gpt_share_link_expiry: "Gültig für",
           custom_gpt_share_link_expiry_1: "1 Tag",
           custom_gpt_share_link_expiry_7: "7 Tage",
@@ -1183,6 +1195,8 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "Der Link konnte nicht widerrufen werden.",
           custom_gpt_share_preview_title: "Geteiltes GPT",
           custom_gpt_share_preview_tools: "Tools",
+          custom_gpt_share_preview_skills: "Enthaltene Skills",
+          custom_gpt_share_preview_skill_instructions: "Anweisungen anzeigen",
           custom_gpt_share_preview_default: "Standard",
           custom_gpt_share_preview_no_tools: "Keine",
           custom_gpt_share_preview_add: "Zu meinen GPTs hinzufügen",
