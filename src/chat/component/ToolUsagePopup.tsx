@@ -334,6 +334,11 @@ function getToolInfo(
             info.items = (tool as any).items || t("No additional information available.");
             break;
         }
+        case "skill_call": {
+            info.title = (tool as any).name;
+            info.items = t("No additional information available.");
+            break;
+        }
         default:
             info.title = (tool as any).title || (tool as any).action?.query || t(key) + " " + (index + 1);
             info.items = (tool as any).items || t("No additional information available.");
