@@ -111,6 +111,28 @@ description: Use when citing sources.
   });
 });
 
+describe("parseSkillMd with unusual headers", () => {
+  it("needs a space after the colon", () => {
+    expect(parseSkillMd("---\nname:apa\n---\nText", "file").name).toBe("file");
+  });
+
+  it("allows a comment before a multi-line text", () => {
+    expect(
+      descriptionOf("description: > # note", "  Use when", "  citing"),
+    ).toBe("Use when citing");
+  });
+
+  // A regular expression with nested repetition needs many seconds for this
+  // line and runs into the time limit of the test.
+  it("reads a crafted line quickly", () => {
+    const spaces = " ".repeat(200_000);
+
+    expect(descriptionOf(`description:${spaces}\u2028x\u2028x`)).toBe(
+      "x\u2028x",
+    );
+  });
+});
+
 describe("serializeSkillMd", () => {
   it("writes a header and the instructions", () => {
     expect(

@@ -9,10 +9,9 @@ import { normalizeSkillName } from "./skills";
 export type SkillContent = Omit<Skill, "id">;
 
 const FRONTMATTER_FENCE = /^---\s*$/;
-/** A field at the start of a line, e.g. "name: apa". */
-const FIELD = /^([A-Za-z][\w-]*):(?:\s+(.*))?$/;
+const FIELD_NAME = /^[A-Za-z][\w-]*$/;
 /** Start of a multi-line text: ">" joins the lines, "|" keeps them. */
-const BLOCK_START = /^([>|])[+\-\d]*\s*(?:#.*)?$/;
+const BLOCK_START = /^([>|])[+\-\d]*\s*(?:#|$)/;
 const DOUBLE_QUOTED = /^"(?:[^"\\]|\\.)*"/;
 const SINGLE_QUOTED = /^'((?:[^']|'')*)'/;
 
@@ -39,14 +38,25 @@ function splitFrontmatter(text: string): { header: string[]; body: string } {
     : { header: lines.slice(1, end), body: lines.slice(end + 1).join("\n") };
 }
 
+/** Reads a field at the start of a line, e.g. "name: apa". */
+function parseField(line: string): { name: string; value: string } | undefined {
+  const colon = line.indexOf(":");
+  if (colon === -1) return undefined;
+  const name = line.slice(0, colon);
+  const value = line.slice(colon + 1);
+  // YAML needs a space after the colon: "name:apa" is plain text.
+  if (!FIELD_NAME.test(name) || /^\S/.test(value)) return undefined;
+  return { name: name.toLowerCase(), value: value.trim() };
+}
+
 function readFields(header: string[]): Map<string, RawField> {
   const fields = new Map<string, RawField>();
   let current: RawField | undefined;
   for (const line of header) {
-    const match = FIELD.exec(line);
-    if (match) {
-      current = { value: (match[2] ?? "").trim(), lines: [] };
-      fields.set(match[1].toLowerCase(), current);
+    const field = parseField(line);
+    if (field) {
+      current = { value: field.value, lines: [] };
+      fields.set(field.name, current);
     } else if (line.trim() === "" || /^\s/.test(line)) {
       current?.lines.push(line);
     } else {
