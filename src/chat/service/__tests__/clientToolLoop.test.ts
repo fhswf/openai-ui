@@ -392,6 +392,10 @@ describe("client tool loop with the document search", () => {
     expect(next.input[0].role).toBe("system");
     expect(next.input[0].content).toContain("Use APA");
     expect(next.tools.map((tool) => tool.name)).toEqual(["search_documents"]);
+    // The answer shows that the skill was active, although nothing was loaded.
+    expect(messagesOf(global)[3].toolsUsed).toEqual([
+      { type: "skill_active", name: "apa" },
+    ]);
   });
 
   it("leaves other function calls alone", async () => {

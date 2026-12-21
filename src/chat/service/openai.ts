@@ -37,7 +37,11 @@ import {
   type ClientTool,
 } from "./clientTools";
 import { resolveCustomGptRequest } from "../utils/customGptSettings";
-import { CLIENT_SKILL_TOOL_NAME } from "../utils/skills";
+import {
+  CLIENT_SKILL_TOOL_NAME,
+  toActiveSkill,
+  type ActiveSkill,
+} from "../utils/skills";
 import * as Sentry from "@sentry/react";
 
 export const apiBaseUrl =
@@ -105,7 +109,7 @@ export async function createResponse(
     setOptions,
   } = global;
   const activeChat = chat.at(currentChat);
-  const { options, messages, skills } = resolveCustomGptRequest(
+  const { options, messages, skills, loadedSkills } = resolveCustomGptRequest(
     globalOptions,
     activeChat,
   );
@@ -278,7 +282,9 @@ export async function createResponse(
         global,
         client,
         response_options,
-        clientTools
+        clientTools,
+        // An explicit input continues an answer that already lists them.
+        explicitInput ? [] : loadedSkills.map(toActiveSkill)
       );
       setState({ eventProcessor });
 
@@ -392,6 +398,7 @@ class EventProcessor {
   client: OpenAI;
   responseOptions: any;
   clientTools: Map<string, ClientTool>;
+  activeSkills: ActiveSkill[];
   responseId?: string;
   approvalRequests: Map<string, { item: any; decision?: boolean }> = new Map();
   pendingClientToolCalls: PendingClientToolCall[] = [];
@@ -404,13 +411,15 @@ class EventProcessor {
     global: Partial<GlobalState> & Partial<GlobalActions>,
     client: OpenAI,
     responseOptions: any,
-    clientTools: Map<string, ClientTool> = new Map()
+    clientTools: Map<string, ClientTool> = new Map(),
+    activeSkills: ActiveSkill[] = []
   ) {
     const { chat, currentChat, setState, setIs } = global;
     this.stream = stream;
     this.client = client;
     this.responseOptions = responseOptions;
     this.clientTools = clientTools;
+    this.activeSkills = activeSkills;
     this.chat = chat;
     this.currentChat = currentChat;
     this.setState = setState;
@@ -570,6 +579,9 @@ class EventProcessor {
             startTime: Date.now(),
             id: event.response.id,
           };
+          if (this.activeSkills.length > 0) {
+            message.toolsUsed = [...this.activeSkills];
+          }
           this.currentMessage = message;
           this.chat[this.currentChat].messages.push(message);
         }
