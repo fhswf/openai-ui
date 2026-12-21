@@ -43,6 +43,18 @@ export function describeCustomGpt(customGpt: CustomGpt): GptMetaPart[] {
     }
   }
 
+  // "all" zuerst prüfen: Auch ein Text hat eine Länge.
+  if (customGpt.skills === "all") {
+    parts.push({ key: "settings_gpt_meta_all_skills" });
+  } else if (customGpt.skills !== undefined) {
+    const count = customGpt.skills.length;
+    parts.push(
+      count === 0
+        ? { key: "settings_gpt_meta_no_skills" }
+        : { key: "settings_gpt_meta_skills", values: { count } },
+    );
+  }
+
   if (customGpt.botStarts) parts.push({ key: "settings_gpt_meta_bot_starts" });
 
   return parts;
