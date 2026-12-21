@@ -917,6 +917,7 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           function_call_description: "A function call was executed.",
           function_call_title: "Function Call",
           skill_call: "Skill",
+          skill_default_name: "new-skill",
           skill_call_title: "Skills",
           skill_call_description:
             "The GPT loaded additional instructions for this task.",
@@ -2047,6 +2048,7 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           function_call_description: "Ein Funktionsaufruf wurde ausgeführt.",
           function_call_title: "Funktionsaufruf",
           skill_call: "Skill",
+          skill_default_name: "neuer-skill",
           skill_call_title: "Skills",
           skill_call_description:
             "Das GPT hat zusätzliche Anweisungen für diese Aufgabe geladen.",

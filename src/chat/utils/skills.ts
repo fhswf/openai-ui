@@ -1,4 +1,4 @@
-import type { Messages, Skill } from "../context/types";
+import type { CustomGpt, Messages, Skill } from "../context/types";
 
 /** Limits of the SKILL.md format. */
 export const SKILL_NAME_MAX_LENGTH = 64;
@@ -60,6 +60,44 @@ export function uniqueSkillName(name: string, takenNames: string[]): string {
     number += 1;
   }
   return candidate;
+}
+
+/** GPTs that may load the skill, including those that use all skills. */
+export function gptsUsingSkill(
+  customGpts: CustomGpt[],
+  skillId: string,
+): CustomGpt[] {
+  return customGpts.filter(
+    ({ skills }) => skills === "all" || skills?.includes(skillId),
+  );
+}
+
+/** Adds the skill to a GPT's list. A GPT that uses all skills needs no entry. */
+export function enableSkillForGpt(
+  customGpts: CustomGpt[],
+  gptId: string,
+  skillId: string,
+): CustomGpt[] {
+  return customGpts.map((customGpt) =>
+    customGpt.id === gptId && customGpt.skills !== "all"
+      ? { ...customGpt, skills: [...(customGpt.skills ?? []), skillId] }
+      : customGpt,
+  );
+}
+
+/** Removes a deleted skill from the lists of all GPTs. */
+export function removeSkillFromGpts(
+  customGpts: CustomGpt[],
+  skillId: string,
+): CustomGpt[] {
+  return customGpts.map((customGpt) =>
+    Array.isArray(customGpt.skills) && customGpt.skills.includes(skillId)
+      ? {
+          ...customGpt,
+          skills: customGpt.skills.filter((id) => id !== skillId),
+        }
+      : customGpt,
+  );
 }
 
 /** Incomplete skills are not offered to the model. */
