@@ -13,6 +13,7 @@ import {
     CloseButton,
 } from "@chakra-ui/react";
 import { Tool } from "../context/types";
+import type { ActiveSkill, SkillCall } from "../utils/skills";
 import { useTranslation } from "react-i18next";
 import { LazyRenderer } from "../MessageRender";
 import { useFeatureTour } from "../tours/FeatureTourContext";
@@ -336,7 +337,7 @@ function getToolInfo(
         }
         case "skill_active":
         case "skill_call": {
-            info.title = (tool as any).name;
+            info.title = (tool as unknown as SkillCall | ActiveSkill).name;
             info.items = t("No additional information available.");
             break;
         }

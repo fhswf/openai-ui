@@ -33,6 +33,7 @@ export interface ClientTool {
    * Executes one call. Problems the model can react to (e.g. invalid
    * arguments) are returned as output instead of being thrown.
    */
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars, no-unused-vars
   run: (call: ResponseFunctionToolCall) => Promise<ClientToolResult>;
 }
 

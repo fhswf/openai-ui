@@ -111,7 +111,7 @@ Zitieren nach APA. Skills liegen in einer gemeinsamen Bibliothek; ein GPT
 verweist nur auf ihre IDs. Eine Änderung am Skill wirkt deshalb in allen GPTs,
 die ihn verwenden. Im normalen Chat ohne GPT gibt es keine Skills.
 
-**Aufbau**
+#### Aufbau
 
 | Feld | Zweck | Grenze |
 |---|---|---|
@@ -124,13 +124,15 @@ die Grenzen geprüft; im Editor färbt sich die Größenanzeige über 50 KB rot,
 Speichern verhindert sie nicht. Skills ohne Beschreibung oder Anweisungen sind
 als unvollständig markiert und werden dem Modell nicht angeboten.
 
-**Auswahl im GPT** (Gruppe „Tools & Wissen“, Feld `skills`)
+#### Auswahl im GPT
+
+In der Gruppe „Tools & Wissen“, gespeichert im Feld `skills`:
 
 - „Skills verwenden“ aus: `undefined`, keine Skills.
 - „Skills verwenden“ an: `"all"`, auch später angelegte Skills gelten.
 - „Nur bestimmte Skills“: Liste von IDs. Eine leere Liste bedeutet „keine“.
 
-**Ablauf im Chat**
+#### Ablauf im Chat
 
 1. Der System-Prompt enthält einen Katalog mit Name und Beschreibung der Skills,
    aber nicht ihre Anweisungen. Das spart Tokens.

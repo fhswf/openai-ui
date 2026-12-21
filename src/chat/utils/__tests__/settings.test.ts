@@ -86,12 +86,12 @@ describe("saveState when the settings cannot be saved", () => {
 
   /** Only the settings fail; everything else is still saved. */
   function failForSettings(error: Error) {
-    const setItem = Storage.prototype.setItem;
     return vi
       .spyOn(Storage.prototype, "setItem")
       .mockImplementation(function (this: Storage, key, value) {
         if (key === SESSION_KEY) throw error;
-        setItem.call(this, key, value);
+        // Works like setItem, which is replaced here.
+        this[key] = value;
       });
   }
 
