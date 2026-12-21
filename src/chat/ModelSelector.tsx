@@ -67,6 +67,8 @@ function getWarningText(t: TFunction, warning: CustomGptWarning): string {
       });
     case "knowledge_missing":
       return t("custom_gpt_warning_knowledge_missing");
+    case "skill_missing":
+      return t("custom_gpt_warning_skill_missing");
   }
 }
 
