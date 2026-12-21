@@ -1,9 +1,24 @@
-import type { CustomGpt } from "../context/types";
+import type { CustomGpt, Skill } from "../context/types";
 import { CUSTOM_GPT_NAME_MAX_LENGTH } from "./customGpts";
 import { reasoningEfforts } from "./options";
+import type { SkillContent } from "./skillMd";
+import {
+  isUsableSkill,
+  normalizeSkillName,
+  SKILL_DESCRIPTION_MAX_LENGTH,
+  SKILL_LIBRARY_MAX_BYTES,
+  SKILL_MAX_BYTES,
+  skillLibrarySize,
+  skillSize,
+  skillsOfGpt,
+  uniqueSkillName,
+} from "./skills";
 
 export const CUSTOM_GPT_EXPORT_FORMAT = "kimpuls-custom-gpt";
-export const CUSTOM_GPT_EXPORT_VERSION = 1;
+/** Newest version this app can read. */
+export const CUSTOM_GPT_EXPORT_VERSION = 2;
+/** GPTs without skills keep version 1, so older apps can still import them. */
+const VERSION_WITHOUT_SKILLS = 1;
 
 /** Settings that are shared. Internal fields like id or favorite are left out. */
 export type CustomGptExportFields = Pick<
@@ -32,12 +47,15 @@ export interface CustomGptExport {
   exportedAt: string;
   gpt: CustomGptExportFields;
   knowledge?: CustomGptKnowledgeHint;
+  /** Contents of the skills, because their IDs only exist for the sender. */
+  skills?: SkillContent[];
 }
 
 export function serializeCustomGpt(
   customGpt: CustomGpt,
   collectionNames: string[],
   now: Date,
+  skillLibrary: Skill[] = [],
 ): CustomGptExport {
   const gpt: CustomGptExportFields = {
     name: customGpt.name,
@@ -62,17 +80,32 @@ export function serializeCustomGpt(
     };
   }
 
+  const skills = skillsOfGpt(skillLibrary, customGpt.skills).map(
+    ({ name, description, instructions }) => ({
+      name,
+      description,
+      instructions,
+    }),
+  );
+
   return {
     format: CUSTOM_GPT_EXPORT_FORMAT,
-    version: CUSTOM_GPT_EXPORT_VERSION,
+    version:
+      skills.length > 0 ? CUSTOM_GPT_EXPORT_VERSION : VERSION_WITHOUT_SKILLS,
     exportedAt: now.toISOString(),
     gpt,
     knowledge,
+    ...(skills.length > 0 && { skills }),
   };
 }
 
 export type CustomGptImportErrorCode =
-  "invalid_json" | "wrong_format" | "unsupported_version" | "invalid_gpt";
+  | "invalid_json"
+  | "wrong_format"
+  | "unsupported_version"
+  | "invalid_gpt"
+  | "invalid_skills"
+  | "skill_library_full";
 
 export class CustomGptImportError extends Error {
   constructor(public readonly code: CustomGptImportErrorCode) {
@@ -84,6 +117,8 @@ export class CustomGptImportError extends Error {
 export interface CustomGptImport {
   gpt: CustomGpt;
   knowledge?: CustomGptKnowledgeHint;
+  /** Not in the library yet; see `mergeImportedSkills`. */
+  skills: SkillContent[];
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -141,6 +176,83 @@ function readKnowledgeHint(value: unknown): CustomGptKnowledgeHint | undefined {
   };
 }
 
+function readSkill(value: unknown): SkillContent {
+  if (
+    !isRecord(value) ||
+    typeof value.name !== "string" ||
+    typeof value.description !== "string" ||
+    typeof value.instructions !== "string"
+  ) {
+    throw new CustomGptImportError("invalid_skills");
+  }
+  const skill = {
+    name: normalizeSkillName(value.name),
+    description: value.description,
+    instructions: value.instructions,
+  };
+  if (
+    !isUsableSkill(skill) ||
+    skill.description.length > SKILL_DESCRIPTION_MAX_LENGTH ||
+    skillSize(skill) > SKILL_MAX_BYTES
+  ) {
+    throw new CustomGptImportError("invalid_skills");
+  }
+  return skill;
+}
+
+/** Skipping a broken skill would silently change how the GPT works. */
+function readSkills(value: unknown): SkillContent[] {
+  if (value === undefined) return [];
+  if (!Array.isArray(value)) throw new CustomGptImportError("invalid_skills");
+  const skills = value.map(readSkill);
+  if (skillLibrarySize(skills) > SKILL_LIBRARY_MAX_BYTES) {
+    throw new CustomGptImportError("invalid_skills");
+  }
+  return skills;
+}
+
+/**
+ * Adds imported skills to the library. A skill with the same content is reused;
+ * other skills are never overwritten, the new one gets a number instead.
+ */
+export function mergeImportedSkills(
+  library: Skill[],
+  imported: SkillContent[],
+  createId: () => string,
+): { library: Skill[]; skillIds: string[] } {
+  const nextLibrary = [...library];
+  const skillIds = new Set<string>();
+  for (const content of imported) {
+    let skill = nextLibrary.find((item) => isSameSkill(item, content));
+    if (!skill) {
+      const takenNames = nextLibrary.map((item) => item.name);
+      skill = {
+        ...content,
+        id: createId(),
+        name: uniqueSkillName(content.name, takenNames),
+      };
+      nextLibrary.push(skill);
+    }
+    skillIds.add(skill.id);
+  }
+  if (
+    nextLibrary.length > library.length &&
+    skillLibrarySize(nextLibrary) > SKILL_LIBRARY_MAX_BYTES
+  ) {
+    throw new CustomGptImportError("skill_library_full");
+  }
+  return { library: nextLibrary, skillIds: [...skillIds] };
+}
+
+/** Also finds a copy that got a number in an earlier import, e.g. "apa-2". */
+function isSameSkill(skill: Skill, content: SkillContent): boolean {
+  return (
+    skill.name.replace(/-\d+$/, "") === content.name.replace(/-\d+$/, "") &&
+    skill.description === content.description &&
+    skill.instructions === content.instructions
+  );
+}
+
 /** Reads an exported GPT file. Every value is checked, nothing is trusted. */
 export function parseCustomGptImport(
   text: string,
@@ -168,6 +280,7 @@ export function parseCustomGptImport(
   return {
     gpt: readGptFields(data.gpt, newId),
     knowledge: readKnowledgeHint(data.knowledge),
+    skills: readSkills(data.skills),
   };
 }
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { CustomGpt } from "../../context/types";
-import { useCustomGpts } from "../../hooks";
+import { useCustomGpts, useSkills } from "../../hooks";
 import { useFileSearchRegistry } from "../../hooks/useFileSearchRegistry";
 import {
   customGptExportFileName,
@@ -25,6 +25,7 @@ export function useGptActions(customGpt: CustomGpt) {
     defaultCustomGptId,
     setDefaultCustomGpt,
   } = useCustomGpts();
+  const { skills } = useSkills();
   const { registry } = useFileSearchRegistry();
   const [shareOpen, setShareOpen] = useState(false);
 
@@ -38,7 +39,7 @@ export function useGptActions(customGpt: CustomGpt) {
     const collectionNames = (customGpt.knowledgeStoreIds ?? []).flatMap((id) =>
       knownStores.filter((store) => store.id === id).map((store) => store.name),
     );
-    return serializeCustomGpt(customGpt, collectionNames, new Date());
+    return serializeCustomGpt(customGpt, collectionNames, new Date(), skills);
   };
 
   return {
