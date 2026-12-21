@@ -144,7 +144,7 @@ export const featureGuides: FeatureGuide[] = [
   },
   {
     id: "custom-gpt-profiles",
-    // Revision 2: per-GPT settings, knowledge, favorites and sharing (#298).
+    // Revision 2: per-GPT settings, knowledge, favorites, sharing (#298) and skills.
     revision: 2,
     announceIn: "0.64.0",
     titleKey: "tour_custom_gpt_title",
@@ -174,6 +174,13 @@ export const featureGuides: FeatureGuide[] = [
         target: "custom-gpt-add",
         titleKey: "tour_custom_gpt_step4_title",
         bodyKey: "tour_custom_gpt_step4_body",
+        prepare: "open-settings",
+        settingsSection: "gpts",
+      },
+      {
+        target: "custom-gpt-skills",
+        titleKey: "tour_custom_gpt_step5_title",
+        bodyKey: "tour_custom_gpt_step5_body",
         prepare: "open-settings",
         settingsSection: "gpts",
       },

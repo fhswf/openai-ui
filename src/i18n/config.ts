@@ -278,6 +278,8 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
             "“{{tool}}” requires a login and is skipped.",
           custom_gpt_warning_knowledge_missing:
             "A document collection of this GPT no longer exists and is skipped.",
+          custom_gpt_warning_skill_missing:
+            "A skill of this GPT no longer exists and is skipped.",
           custom_gpt_own_tools: "Use own tools",
           custom_gpt_own_tools_help:
             "Off: the tools selected in the chat are used. On: only the tools checked here. Enable web search if this GPT should read shared links.",
@@ -309,10 +311,19 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
             "The file comes from a newer version of K!mpuls. Please update the app.",
           custom_gpt_import_error_invalid_gpt:
             "The GPT in the file has no name or no system prompt.",
+          custom_gpt_import_error_invalid_skills:
+            "A skill in the file is incomplete or too large.",
+          custom_gpt_import_error_skill_library_full:
+            "With the skills of this GPT, your library would be larger than 300 KB. Delete a skill first.",
           custom_gpt_share_link: "Share GPT",
           custom_gpt_share_link_title: "Share “{{name}}” via link",
           custom_gpt_share_link_help:
             "Anyone with the link can add a copy of this GPT to their own GPTs. The link is encrypted. Document collections and credentials are not shared.",
+          custom_gpt_share_skills_one: "This skill is shared too: {{names}}",
+          custom_gpt_share_skills_other:
+            "These {{count}} skills are shared too: {{names}}",
+          custom_gpt_share_too_large:
+            "This GPT is too large for a link. Export it as a file and send that instead.",
           custom_gpt_share_link_expiry: "Valid for",
           custom_gpt_share_link_expiry_1: "1 day",
           custom_gpt_share_link_expiry_7: "7 days",
@@ -325,6 +336,8 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           custom_gpt_share_link_revoke_failed: "The link could not be revoked.",
           custom_gpt_share_preview_title: "Shared GPT",
           custom_gpt_share_preview_tools: "Tools",
+          custom_gpt_share_preview_skills: "Included skills",
+          custom_gpt_share_preview_skill_instructions: "Show instructions",
           custom_gpt_share_preview_default: "Default",
           custom_gpt_share_preview_no_tools: "None",
           custom_gpt_share_preview_add: "Add to my GPTs",
@@ -440,7 +453,7 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
             "As a JSON file, e.g. for a second device. Importing replaces your current settings.",
           settings_reset_title: "Reset everything",
           settings_reset_desc:
-            "Deletes all chats, settings, the API key and your custom GPTs. You will be asked first.",
+            "Deletes all chats, settings, the API key, your custom GPTs and skills. You will be asked first.",
           settings_reset_button: "Reset …",
           settings_reset_all: "Reset everything …",
           settings_attachments_empty: "There are no files in this chat.",
@@ -561,7 +574,7 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
             "A shared link is valid for 1, 7 or 30 days. Whoever opens it sees a preview and can add the GPT.",
           settings_gpt_delete_long: "Delete GPT …",
           settings_reset_confirm:
-            "Really reset everything? All chats, settings, the API key and your custom GPTs will be deleted. This cannot be undone.",
+            "Really reset everything? All chats, settings, the API key, your custom GPTs and skills will be deleted. This cannot be undone.",
           chat_attachments_help:
             "Open or download referenced files. With encrypted storage enabled, files download only when needed and stay encrypted on the server.",
           view_attachment: "View file",
@@ -864,6 +877,9 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           tour_custom_gpt_step4_title: "Add or import GPTs",
           tour_custom_gpt_step4_body:
             "Create a new GPT or import one from a file that someone exported for you.",
+          tour_custom_gpt_step5_title: "Reuse instructions with skills",
+          tour_custom_gpt_step5_body:
+            "A skill holds instructions for one kind of task, such as citing sources. Turn on “Use skills” in a GPT, and it loads the matching skill by itself when it needs it. You can use one skill in several GPTs.",
           tour_mcp_title: "Connect MCP services",
           tour_mcp_description:
             "Learn where services are configured and where to review tool permissions.",
@@ -914,6 +930,73 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           function_call: "Function Call",
           function_call_description: "A function call was executed.",
           function_call_title: "Function Call",
+          skill_call: "Skill",
+          skill_active: "Active skill",
+          skill_active_title: "Active skills",
+          skill_active_description:
+            "Loaded earlier in this chat. The instructions still apply to this answer.",
+          skill_default_name: "new-skill",
+          settings_save_failed: "Settings could not be saved",
+          settings_save_failed_quota:
+            "Your browser storage is full. Your latest changes may be lost when you reload. Delete old chats or large skills.",
+          settings_save_failed_desc:
+            "Your latest changes may be lost when you reload.",
+          settings_skills_title: "Skills",
+          settings_skills_footer:
+            "Reusable instructions that your GPTs load only when they need them.",
+          settings_gpt_skills: "Use skills",
+          settings_gpt_skills_help:
+            "The GPT loads the matching skill by itself when it needs it.",
+          settings_gpt_skills_limit: "Only certain skills",
+          settings_gpt_skills_new: "New skill",
+          settings_gpt_meta_all_skills: "all skills",
+          settings_gpt_meta_no_skills: "no skills",
+          settings_gpt_meta_skills_one: "{{count}} skill",
+          settings_gpt_meta_skills_other: "{{count}} skills",
+          settings_skill_add: "Add skill",
+          settings_skill_generate: "Create skill with AI",
+          settings_skill_generate_label: "What should the skill do?",
+          settings_skill_generate_placeholder:
+            "For example: Cite sources in APA style and create a bibliography.",
+          settings_skill_generate_help:
+            "The skill is saved and opens so you can check and adjust it.",
+          settings_skill_generate_submit: "Create",
+          settings_skill_generate_busy: "Creating …",
+          settings_skill_generate_failed: "The skill could not be created",
+          settings_skill_generate_failed_desc:
+            "Please try again or describe the skill differently.",
+          settings_skill_generate_login:
+            "Please sign in again and then create the skill.",
+          settings_skill_import: "Import skill from file",
+          settings_skill_import_error_empty: "The file contains no instructions.",
+          settings_skill_import_error_too_large:
+            "The skill is larger than 50 KB.",
+          settings_skill_import_error_description_too_long:
+            "The description is longer than 1024 characters.",
+          settings_skill_import_error_library_full:
+            "All skills together would be larger than 300 KB. Delete a skill first.",
+          settings_skill_import_error_unreadable: "The file could not be read.",
+          settings_skill_name: "Name",
+          settings_skill_name_required: "The skill needs a name.",
+          settings_skill_name_taken: "Another skill already has this name.",
+          settings_skill_description: "Description",
+          settings_skill_description_help:
+            "Describe when the skill is needed, not what it is. The GPT uses this to decide whether to load it. Example: “When sources are cited or a bibliography is created.”",
+          settings_skill_instructions: "Instructions",
+          settings_skill_size: "{{size}} of {{max}} KB",
+          settings_skill_incomplete: "Description or instructions missing",
+          settings_skill_unused: "not used in any GPT",
+          settings_skill_used_one: "used in {{count}} GPT",
+          settings_skill_used_other: "used in {{count}} GPTs",
+          settings_skill_delete: "Delete skill …",
+          settings_skill_delete_confirm:
+            "Really delete “{{name}}”? This cannot be undone.",
+          settings_skill_delete_confirm_used:
+            "Really delete “{{name}}”? These GPTs use it: {{gpts}}. This cannot be undone.",
+          skill_call_title: "Skills",
+          skill_call_description:
+            "The GPT loaded additional instructions for this task.",
+          load_skill: "Loading skill",
           "Tool Usage Details": "Tool Usage Details",
           response_activity: "Response activity",
           response_activity_bubbles_label: "Show tool and reasoning bubbles",
@@ -1071,6 +1154,8 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "„{{tool}}“ braucht eine Anmeldung und wird übersprungen.",
           custom_gpt_warning_knowledge_missing:
             "Eine Dokumentsammlung dieses GPTs gibt es nicht mehr und wird übersprungen.",
+          custom_gpt_warning_skill_missing:
+            "Einen Skill dieses GPTs gibt es nicht mehr, er wird übersprungen.",
           custom_gpt_own_tools: "Eigene Tools festlegen",
           custom_gpt_own_tools_help:
             "Aus: Es gelten die im Chat gewählten Tools. An: Nur die hier angehakten Tools. Aktiviere die Websuche, wenn dieses GPT geteilte Links lesen soll.",
@@ -1104,10 +1189,19 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "Die Datei stammt aus einer neueren K!mpuls-Version. Bitte aktualisiere die App.",
           custom_gpt_import_error_invalid_gpt:
             "Das GPT in der Datei hat keinen Namen oder keinen System-Prompt.",
+          custom_gpt_import_error_invalid_skills:
+            "Ein Skill in der Datei ist unvollständig oder zu groß.",
+          custom_gpt_import_error_skill_library_full:
+            "Mit den Skills dieses GPTs wäre deine Bibliothek größer als 300 KB. Lösche zuerst einen Skill.",
           custom_gpt_share_link: "GPT teilen",
           custom_gpt_share_link_title: "„{{name}}“ per Link teilen",
           custom_gpt_share_link_help:
             "Alle mit dem Link können eine Kopie dieses GPTs zu ihren eigenen GPTs hinzufügen. Der Link ist verschlüsselt. Dokumentsammlungen und Zugangsdaten werden nicht geteilt.",
+          custom_gpt_share_skills_one: "Dieser Skill wird mitgeteilt: {{names}}",
+          custom_gpt_share_skills_other:
+            "Diese {{count}} Skills werden mitgeteilt: {{names}}",
+          custom_gpt_share_too_large:
+            "Dieses GPT ist zu groß für einen Link. Exportiere es als Datei und verschicke die.",
           custom_gpt_share_link_expiry: "Gültig für",
           custom_gpt_share_link_expiry_1: "1 Tag",
           custom_gpt_share_link_expiry_7: "7 Tage",
@@ -1122,6 +1216,8 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "Der Link konnte nicht widerrufen werden.",
           custom_gpt_share_preview_title: "Geteiltes GPT",
           custom_gpt_share_preview_tools: "Tools",
+          custom_gpt_share_preview_skills: "Enthaltene Skills",
+          custom_gpt_share_preview_skill_instructions: "Anweisungen anzeigen",
           custom_gpt_share_preview_default: "Standard",
           custom_gpt_share_preview_no_tools: "Keine",
           custom_gpt_share_preview_add: "Zu meinen GPTs hinzufügen",
@@ -1239,7 +1335,7 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "Als JSON-Datei, z. B. für ein zweites Gerät. Der Import überschreibt die aktuellen Werte.",
           settings_reset_title: "Alles zurücksetzen",
           settings_reset_desc:
-            "Löscht alle Chats, Einstellungen, den API-Key und eigene GPTs. Du wirst vorher gefragt.",
+            "Löscht alle Chats, Einstellungen, den API-Key, eigene GPTs und Skills. Du wirst vorher gefragt.",
           settings_reset_button: "Zurücksetzen …",
           settings_reset_all: "Alles zurücksetzen …",
           settings_attachments_empty: "In diesem Chat gibt es keine Dateien.",
@@ -1346,7 +1442,7 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "Ein geteilter Link ist 1, 7 oder 30 Tage gültig. Wer ihn öffnet, sieht eine Vorschau und kann das GPT übernehmen.",
           settings_gpt_delete_long: "GPT löschen …",
           settings_reset_confirm:
-            "Wirklich alles zurücksetzen? Alle Chats, Einstellungen, der API-Key und eigene GPTs werden gelöscht. Das lässt sich nicht rückgängig machen.",
+            "Wirklich alles zurücksetzen? Alle Chats, Einstellungen, der API-Key, eigene GPTs und Skills werden gelöscht. Das lässt sich nicht rückgängig machen.",
           chat_attachments_help:
             "Dateien öffnen oder herunterladen. Bei aktivierter verschlüsselter Speicherung werden sie erst bei Bedarf geladen und bleiben auf dem Server verschlüsselt.",
           view_attachment: "Datei anzeigen",
@@ -1884,6 +1980,9 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           tour_custom_gpt_step4_title: "GPTs hinzufügen oder importieren",
           tour_custom_gpt_step4_body:
             "Lege ein neues GPT an oder importiere eins aus einer Datei, die jemand für dich exportiert hat.",
+          tour_custom_gpt_step5_title: "Anweisungen mit Skills wiederverwenden",
+          tour_custom_gpt_step5_body:
+            "Ein Skill enthält Anweisungen für eine bestimmte Aufgabe, zum Beispiel richtig zitieren. Schalte im GPT „Skills verwenden“ ein, dann lädt es den passenden Skill selbst, wenn es ihn braucht. Einen Skill kannst du in mehreren GPTs nutzen.",
           tour_mcp_title: "MCP-Dienste verbinden",
           tour_mcp_description:
             "Hier findest du die Konfiguration der Dienste und die Einstellungen für Werkzeugfreigaben.",
@@ -2037,6 +2136,75 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           function_call: "Funktionsaufruf",
           function_call_description: "Ein Funktionsaufruf wurde ausgeführt.",
           function_call_title: "Funktionsaufruf",
+          skill_call: "Skill",
+          skill_active: "Aktiver Skill",
+          skill_active_title: "Aktive Skills",
+          skill_active_description:
+            "Wurde früher in diesem Chat geladen. Die Anweisungen gelten auch für diese Antwort.",
+          skill_default_name: "neuer-skill",
+          settings_save_failed: "Einstellungen konnten nicht gespeichert werden",
+          settings_save_failed_quota:
+            "Dein Browser-Speicher ist voll. Die letzten Änderungen können beim Neuladen verloren gehen. Lösche alte Chats oder große Skills.",
+          settings_save_failed_desc:
+            "Die letzten Änderungen können beim Neuladen verloren gehen.",
+          settings_skills_title: "Skills",
+          settings_skills_footer:
+            "Wiederverwendbare Anweisungen, die deine GPTs nur bei Bedarf laden.",
+          settings_gpt_skills: "Skills verwenden",
+          settings_gpt_skills_help:
+            "Das GPT lädt den passenden Skill selbst, wenn es ihn braucht.",
+          settings_gpt_skills_limit: "Nur bestimmte Skills",
+          settings_gpt_skills_new: "Neuer Skill",
+          settings_gpt_meta_all_skills: "alle Skills",
+          settings_gpt_meta_no_skills: "keine Skills",
+          settings_gpt_meta_skills_one: "{{count}} Skill",
+          settings_gpt_meta_skills_other: "{{count}} Skills",
+          settings_skill_add: "Skill hinzufügen",
+          settings_skill_generate: "Skill mit KI erstellen",
+          settings_skill_generate_label: "Was soll der Skill können?",
+          settings_skill_generate_placeholder:
+            "Zum Beispiel: Quellen nach APA zitieren und ein Literaturverzeichnis erstellen.",
+          settings_skill_generate_help:
+            "Der Skill wird gespeichert und öffnet sich, damit du ihn prüfen und anpassen kannst.",
+          settings_skill_generate_submit: "Erstellen",
+          settings_skill_generate_busy: "Wird erstellt …",
+          settings_skill_generate_failed: "Der Skill konnte nicht erstellt werden",
+          settings_skill_generate_failed_desc:
+            "Versuch es noch einmal oder beschreibe den Skill anders.",
+          settings_skill_generate_login:
+            "Melde dich neu an und erstelle den Skill dann noch einmal.",
+          settings_skill_import: "Skill aus Datei importieren",
+          settings_skill_import_error_empty:
+            "Die Datei enthält keine Anweisungen.",
+          settings_skill_import_error_too_large:
+            "Der Skill ist größer als 50 KB.",
+          settings_skill_import_error_description_too_long:
+            "Die Beschreibung ist länger als 1024 Zeichen.",
+          settings_skill_import_error_library_full:
+            "Alle Skills zusammen wären größer als 300 KB. Lösche zuerst einen Skill.",
+          settings_skill_import_error_unreadable:
+            "Die Datei konnte nicht gelesen werden.",
+          settings_skill_name: "Name",
+          settings_skill_name_required: "Der Skill braucht einen Namen.",
+          settings_skill_name_taken: "So heißt schon ein anderer Skill.",
+          settings_skill_description: "Beschreibung",
+          settings_skill_description_help:
+            "Beschreibe, wann der Skill gebraucht wird, nicht was er ist. Danach entscheidet das GPT, ob es ihn lädt. Beispiel: „Wenn Quellen zitiert werden oder ein Literaturverzeichnis entsteht.“",
+          settings_skill_instructions: "Anweisungen",
+          settings_skill_size: "{{size}} von {{max}} KB",
+          settings_skill_incomplete: "Beschreibung oder Anweisungen fehlen",
+          settings_skill_unused: "in keinem GPT verwendet",
+          settings_skill_used_one: "in {{count}} GPT verwendet",
+          settings_skill_used_other: "in {{count}} GPTs verwendet",
+          settings_skill_delete: "Skill löschen …",
+          settings_skill_delete_confirm:
+            "„{{name}}“ wirklich löschen? Das lässt sich nicht rückgängig machen.",
+          settings_skill_delete_confirm_used:
+            "„{{name}}“ wirklich löschen? Diese GPTs verwenden ihn: {{gpts}}. Das lässt sich nicht rückgängig machen.",
+          skill_call_title: "Skills",
+          skill_call_description:
+            "Das GPT hat zusätzliche Anweisungen für diese Aufgabe geladen.",
+          load_skill: "Lade Skill",
           "Tool Usage Details": "Details zur Werkzeugnutzung",
           response_activity: "Antwortaktivität",
           response_activity_bubbles_label: "Werkzeug- und Reasoning-Bubbles anzeigen",

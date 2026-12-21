@@ -3,12 +3,17 @@ import {
   CustomGptShareError,
   consumeCustomGptShareParams,
   createCustomGptShareLink,
+  fitsCustomGptShareLink,
   redeemCustomGptShareLink,
   restorePendingCustomGptShare,
   revokeCustomGptShareLink,
 } from "../customGptShare";
 import { PENDING_GPT_SHARE_KEY } from "../../utils/loginRetry";
 import { serializeCustomGpt } from "../../utils/customGptTransfer";
+import {
+  encryptChatData,
+  generateChatKey,
+} from "../../utils/zeroKnowledgeCrypto";
 
 function jsonResponse(body: unknown, init: ResponseInit = {}) {
   return new Response(JSON.stringify(body), {
@@ -143,6 +148,27 @@ describe("custom GPT share links", () => {
     await expect(
       redeemCustomGptShareLink("tokA", linkParams(linkB.url).key, "new-id"),
     ).rejects.toMatchObject({ code: "invalid_link" });
+  });
+
+  it("knows whether the encrypted GPT fits into a link", async () => {
+    const key = await generateChatKey();
+    const withPrompt = (systemPrompt: string) => ({
+      ...exportData,
+      gpt: { ...exportData.gpt, systemPrompt },
+    });
+    const emptyBytes = JSON.stringify(withPrompt("")).length;
+    // 64 KiB of base64url hold 49152 bytes, 16 of them are the AES-GCM tag.
+    const available = 49152 - 16 - emptyBytes;
+
+    // An umlaut counts as two bytes.
+    const largest = withPrompt("ü" + "a".repeat(available - 2));
+    expect((await encryptChatData(largest, key)).ciphertext).toHaveLength(
+      65536,
+    );
+    expect(fitsCustomGptShareLink(largest)).toBe(true);
+
+    const tooLarge = withPrompt("ü" + "a".repeat(available - 1));
+    expect(fitsCustomGptShareLink(tooLarge)).toBe(false);
   });
 
   it("revokes a link", async () => {

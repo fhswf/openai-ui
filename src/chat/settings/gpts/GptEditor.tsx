@@ -29,6 +29,7 @@ import { CustomGptToolsField } from "../../CustomGptToolsField";
 import { useCustomGpts } from "../../hooks";
 import { useSettingsNavigation } from "../SettingsNavigationContext";
 import { SettingRow, SettingsGroup } from "../SettingsRows";
+import { GptSkillsField } from "../skills/GptSkillsField";
 import { type GptActions, useGptActions } from "./useGptActions";
 
 /** Desktop: Bearbeiten-Ansicht eines GPTs (mobil: MobileGptEditor). Ist es gelöscht, zeigt sie nichts. */
@@ -96,6 +97,7 @@ function GptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
       <SettingsGroup title={t("settings_gpt_section_tools")} variant="fields">
         <CustomGptToolsField {...fieldProps} />
         <CustomGptKnowledgeField {...fieldProps} />
+        <GptSkillsField {...fieldProps} />
       </SettingsGroup>
 
       <GptShareSettings customGpt={customGpt} actions={actions} />
@@ -103,6 +105,7 @@ function GptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
       <CustomGptShareDialog
         customGpt={customGpt}
         getExportData={actions.getExportData}
+        exportGpt={actions.exportGpt}
         open={actions.shareOpen}
         onOpenChange={actions.setShareOpen}
       />

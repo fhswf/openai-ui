@@ -33,8 +33,19 @@ export type GeneralOptions = {
   zkLazyHistory: boolean;
   /** User-defined system prompts that can be selected for shared content. */
   customGpts?: CustomGpt[];
+  /** Reusable instructions that custom GPTs load on demand. */
+  skills?: Skill[];
   /** GPT preselected when content is shared to the app. */
   defaultCustomGptId?: string;
+};
+
+export type Skill = {
+  id: string;
+  /** Technical name in kebab-case, unique in the library. */
+  name: string;
+  /** Tells the model when the skill is needed. */
+  description: string;
+  instructions: string;
 };
 
 export type CustomGpt = {
@@ -68,6 +79,8 @@ export type CustomGpt = {
   knowledgeStoreIds?: string[];
   /** Answer only from the searched document collections. */
   knowledgeOnly?: boolean;
+  /** Skills this GPT may load: all, or only the listed IDs. Undefined uses none. */
+  skills?: "all" | string[];
 };
 
 export type SharedTargetContent = {

@@ -19,6 +19,7 @@ import {
   CUSTOM_GPT_SHARE_EXPIRY_DAYS,
   CustomGptShareError,
   createCustomGptShareLink,
+  fitsCustomGptShareLink,
   revokeCustomGptShareLink,
   type CustomGptShareExpiryDays,
   type CustomGptShareLink,
@@ -28,6 +29,8 @@ interface CustomGptShareDialogProps {
   customGpt: CustomGpt;
   /** Builds the export at the moment the link is created. */
   getExportData: () => CustomGptExport;
+  /** Downloads the GPT as a file, for GPTs that are too large for a link. */
+  exportGpt: () => void;
   /** Opened from outside, e.g. from a menu or the editor header. */
   open: boolean;
   onOpenChange: React.Dispatch<boolean>;
@@ -195,16 +198,79 @@ function ShareLinkResult({
   );
 }
 
+/** Skills are sent along, which is easy to miss when the GPT uses all of them. */
+function SharedSkillsNote({ exportData }: { exportData: CustomGptExport }) {
+  const { t } = useTranslation();
+  const skills = exportData.skills ?? [];
+  if (skills.length === 0) return null;
+  return (
+    <Text fontSize="sm" data-testid="CustomGptSharedSkills">
+      {t("custom_gpt_share_skills", {
+        count: skills.length,
+        names: skills.map((skill) => skill.name).join(", "),
+      })}
+    </Text>
+  );
+}
+
+function TooLargeForLink({ exportGpt }: { exportGpt: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <Stack gap="3" data-testid="CustomGptShareTooLarge">
+      <Text fontSize="sm" color="orange.fg">
+        {t("custom_gpt_share_too_large")}
+      </Text>
+      <Button alignSelf="flex-start" colorPalette="blue" onClick={exportGpt}>
+        {t("settings_gpt_export_file")}
+      </Button>
+    </Stack>
+  );
+}
+
+interface ShareDialogBodyProps {
+  exportData: CustomGptExport;
+  exportGpt: () => void;
+  shareLink: ShareLinkActions;
+}
+
+/** What is shared, and the form, the finished link or the file export. */
+function ShareDialogBody({
+  exportData,
+  exportGpt,
+  shareLink,
+}: ShareDialogBodyProps) {
+  const { t } = useTranslation();
+  const { link, busy, createLink, copyLink, revokeLink } = shareLink;
+
+  let content = <ShareLinkForm {...{ busy, createLink }} />;
+  if (link) {
+    content = <ShareLinkResult {...{ link, busy, copyLink, revokeLink }} />;
+  } else if (!fitsCustomGptShareLink(exportData)) {
+    content = <TooLargeForLink exportGpt={exportGpt} />;
+  }
+
+  return (
+    <Stack gap="4">
+      <Text fontSize="sm" color="fg.muted">
+        {t("custom_gpt_share_link_help")}
+      </Text>
+      <SharedSkillsNote exportData={exportData} />
+      {content}
+    </Stack>
+  );
+}
+
 /** Dialog to share one GPT via an encrypted link with a chosen expiry. */
 export function CustomGptShareDialog({
   customGpt,
   getExportData,
+  exportGpt,
   open,
   onOpenChange,
 }: CustomGptShareDialogProps) {
   const { t } = useTranslation();
-  const { link, busy, createLink, copyLink, revokeLink } =
-    useCustomGptShareLink(getExportData);
+  // Kept here, so the link is still there when the dialog is opened again.
+  const shareLink = useCustomGptShareLink(getExportData);
   const name = customGpt.name || t("custom_gpt_default_name");
 
   return (
@@ -229,16 +295,13 @@ export function CustomGptShareDialog({
             </Dialog.Title>
           </Dialog.Header>
           <Dialog.Body>
-            <Stack gap="4">
-              <Text fontSize="sm" color="fg.muted">
-                {t("custom_gpt_share_link_help")}
-              </Text>
-              {link ? (
-                <ShareLinkResult {...{ link, busy, copyLink, revokeLink }} />
-              ) : (
-                <ShareLinkForm {...{ busy, createLink }} />
-              )}
-            </Stack>
+            {open && (
+              <ShareDialogBody
+                exportData={getExportData()}
+                exportGpt={exportGpt}
+                shareLink={shareLink}
+              />
+            )}
           </Dialog.Body>
         </Dialog.Content>
       </Dialog.Positioner>

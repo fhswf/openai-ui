@@ -2,13 +2,17 @@ import { v7 as uuidv7 } from "uuid";
 import { useTranslation } from "react-i18next";
 import { useGlobal } from "../context";
 import { OptionActionType } from "../context/types";
-import type { CustomGpt } from "../context/types";
+import type { CustomGpt, Skill } from "../context/types";
 import { findCustomGptForChat } from "../utils/customGptSettings";
 import {
   duplicateCustomGpt as insertCustomGptCopy,
   moveCustomGpt as moveCustomGptInList,
 } from "../utils/customGpts";
 import type { MoveDirection } from "../utils/customGpts";
+import {
+  mergeImportedSkills,
+  type CustomGptImport,
+} from "../utils/customGptTransfer";
 
 /** The custom GPT of the chat that is currently open, if any. */
 export function useActiveCustomGpt(): CustomGpt | undefined {
@@ -77,9 +81,29 @@ export function useCustomGpts() {
     });
   };
 
-  /** Adds an already checked GPT, e.g. from a file or a share link. */
-  const importCustomGpt = (customGpt: CustomGpt) => {
-    saveCustomGpts([...customGpts, customGpt]);
+  /**
+   * Adds an already checked GPT and its skills, e.g. from a file or a share
+   * link. Throws a `CustomGptImportError` when the skills do not fit.
+   */
+  const importCustomGpt = ({ gpt, skills }: CustomGptImport) => {
+    if (skills.length === 0) {
+      saveCustomGpts([...customGpts, gpt]);
+      return;
+    }
+    const currentLibrary: Skill[] = options.general.skills ?? [];
+    const { library, skillIds } = mergeImportedSkills(
+      currentLibrary,
+      skills,
+      uuidv7,
+    );
+    // One step, so the GPT never refers to skills that are not saved.
+    setOptions({
+      type: OptionActionType.GENERAL,
+      data: {
+        customGpts: [...customGpts, { ...gpt, skills: skillIds }],
+        skills: library,
+      },
+    });
   };
 
   const duplicateCustomGpt = (id: string) => {

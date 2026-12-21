@@ -124,20 +124,6 @@ export function createClientFileSearchTool(
   };
 }
 
-/** Avoid shadowing a user or MCP function tool with the same name. */
-export function uniqueClientFileSearchToolName(tools: Tool[]): string {
-  const names = new Set<string>();
-  for (const tool of tools) {
-    if (tool?.type === "function") names.add(tool.name);
-  }
-  let name = CLIENT_FILE_SEARCH_TOOL_NAME;
-  let suffix = 2;
-  while (names.has(name)) {
-    name = `${CLIENT_FILE_SEARCH_TOOL_NAME}_${suffix++}`;
-  }
-  return name;
-}
-
 /** Separates file search tools (handled client side) from all other tools. */
 export function splitFileSearchTools(tools: Tool[]): {
   tools: Tool[];
