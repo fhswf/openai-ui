@@ -164,6 +164,25 @@ function stripStoredToolPayload(tool: unknown) {
   return cleanTool;
 }
 
+/** True until the settings can be saved again, so the user is told only once. */
+let settingsSaveFailed = false;
+
+function reportSettingsNotSaved(error: unknown) {
+  console.error("Failed to save settings:", error);
+  if (settingsSaveFailed) return;
+  settingsSaveFailed = true;
+  toaster.create({
+    title: t("settings_save_failed"),
+    description: t(
+      isQuotaExceededError(error)
+        ? "settings_save_failed_quota"
+        : "settings_save_failed_desc"
+    ),
+    type: "error",
+    duration: 10000,
+  });
+}
+
 export function saveState(stateToSave: {
   current: number;
   chat: Chat[];
@@ -199,8 +218,9 @@ export function saveState(stateToSave: {
 
   try {
     localStorage.setItem(SESSION_KEY, JSON.stringify(settings, replacer));
+    settingsSaveFailed = false;
   } catch (error) {
-    console.error("Failed to save settings:", error);
+    reportSettingsNotSaved(error);
   }
 
   try {

@@ -933,6 +933,11 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           skill_active_description:
             "Loaded earlier in this chat. The instructions still apply to this answer.",
           skill_default_name: "new-skill",
+          settings_save_failed: "Settings could not be saved",
+          settings_save_failed_quota:
+            "Your browser storage is full. Your latest changes may be lost when you reload. Delete old chats or large skills.",
+          settings_save_failed_desc:
+            "Your latest changes may be lost when you reload.",
           settings_skills_title: "Skills",
           settings_skills_footer:
             "Reusable instructions that your GPTs load only when they need them.",
@@ -2118,6 +2123,11 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           skill_active_description:
             "Wurde früher in diesem Chat geladen. Die Anweisungen gelten auch für diese Antwort.",
           skill_default_name: "neuer-skill",
+          settings_save_failed: "Einstellungen konnten nicht gespeichert werden",
+          settings_save_failed_quota:
+            "Dein Browser-Speicher ist voll. Die letzten Änderungen können beim Neuladen verloren gehen. Lösche alte Chats oder große Skills.",
+          settings_save_failed_desc:
+            "Die letzten Änderungen können beim Neuladen verloren gehen.",
           settings_skills_title: "Skills",
           settings_skills_footer:
             "Wiederverwendbare Anweisungen, die deine GPTs nur bei Bedarf laden.",
