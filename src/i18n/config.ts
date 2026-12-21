@@ -918,6 +918,27 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           function_call_title: "Function Call",
           skill_call: "Skill",
           skill_default_name: "new-skill",
+          settings_skills_title: "Skills",
+          settings_skills_footer:
+            "Reusable instructions that your GPTs load only when they need them.",
+          settings_skill_add: "Add skill",
+          settings_skill_name: "Name",
+          settings_skill_name_required: "The skill needs a name.",
+          settings_skill_name_taken: "Another skill already has this name.",
+          settings_skill_description: "Description",
+          settings_skill_description_help:
+            "Describe when the skill is needed, not what it is. The GPT uses this to decide whether to load it. Example: “When sources are cited or a bibliography is created.”",
+          settings_skill_instructions: "Instructions",
+          settings_skill_size: "{{size}} of {{max}} KB",
+          settings_skill_incomplete: "Description or instructions missing",
+          settings_skill_unused: "not used in any GPT",
+          settings_skill_used_one: "used in {{count}} GPT",
+          settings_skill_used_other: "used in {{count}} GPTs",
+          settings_skill_delete: "Delete skill …",
+          settings_skill_delete_confirm:
+            "Really delete “{{name}}”? This cannot be undone.",
+          settings_skill_delete_confirm_used:
+            "Really delete “{{name}}”? These GPTs use it: {{gpts}}. This cannot be undone.",
           skill_call_title: "Skills",
           skill_call_description:
             "The GPT loaded additional instructions for this task.",
@@ -2049,6 +2070,27 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           function_call_title: "Funktionsaufruf",
           skill_call: "Skill",
           skill_default_name: "neuer-skill",
+          settings_skills_title: "Skills",
+          settings_skills_footer:
+            "Wiederverwendbare Anweisungen, die deine GPTs nur bei Bedarf laden.",
+          settings_skill_add: "Skill hinzufügen",
+          settings_skill_name: "Name",
+          settings_skill_name_required: "Der Skill braucht einen Namen.",
+          settings_skill_name_taken: "So heißt schon ein anderer Skill.",
+          settings_skill_description: "Beschreibung",
+          settings_skill_description_help:
+            "Beschreibe, wann der Skill gebraucht wird, nicht was er ist. Danach entscheidet das GPT, ob es ihn lädt. Beispiel: „Wenn Quellen zitiert werden oder ein Literaturverzeichnis entsteht.“",
+          settings_skill_instructions: "Anweisungen",
+          settings_skill_size: "{{size}} von {{max}} KB",
+          settings_skill_incomplete: "Beschreibung oder Anweisungen fehlen",
+          settings_skill_unused: "in keinem GPT verwendet",
+          settings_skill_used_one: "in {{count}} GPT verwendet",
+          settings_skill_used_other: "in {{count}} GPTs verwendet",
+          settings_skill_delete: "Skill löschen …",
+          settings_skill_delete_confirm:
+            "„{{name}}“ wirklich löschen? Das lässt sich nicht rückgängig machen.",
+          settings_skill_delete_confirm_used:
+            "„{{name}}“ wirklich löschen? Diese GPTs verwenden ihn: {{gpts}}. Das lässt sich nicht rückgängig machen.",
           skill_call_title: "Skills",
           skill_call_description:
             "Das GPT hat zusätzliche Anweisungen für diese Aufgabe geladen.",

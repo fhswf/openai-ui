@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   activeGptId,
   activeSection,
+  activeSkillId,
   createSettingsStack,
   currentPage,
   popPage,
@@ -64,6 +65,14 @@ describe("activeSection and activeGptId", () => {
 
   it("finds the GPT that is being edited", () => {
     expect(activeGptId(gptPage)).toBe("a");
+  });
+
+  it("finds a skill opened from a GPT and returns to the GPT", () => {
+    const skillPage = pushPage(gptPage, { kind: "skill", skillId: "s" });
+
+    expect(activeSkillId(skillPage)).toBe("s");
+    expect(activeSkillId(popPage(skillPage))).toBeUndefined();
+    expect(activeGptId(popPage(skillPage))).toBe("a");
   });
 
   it("returns undefined on the home page", () => {

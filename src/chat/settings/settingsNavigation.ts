@@ -10,6 +10,7 @@ export type SettingsPage =
   | { kind: "home" }
   | { kind: "section"; section: SettingsSection }
   | { kind: "gpt"; gptId: string }
+  | { kind: "skill"; skillId: string }
   | { kind: "passkeys" };
 
 /** Unterste Seite ist immer "home", oberste ist die sichtbare. */
@@ -46,4 +47,9 @@ export function activeSection(
 /** GPT, das gerade bearbeitet wird. */
 export function activeGptId(stack: SettingsStack): string | undefined {
   return stack.findLast((page) => page.kind === "gpt")?.gptId;
+}
+
+/** Skill, welcher gerade bearbeitet wird. */
+export function activeSkillId(stack: SettingsStack): string | undefined {
+  return stack.findLast((page) => page.kind === "skill")?.skillId;
 }

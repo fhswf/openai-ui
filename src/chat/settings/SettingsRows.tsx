@@ -141,18 +141,30 @@ export function SettingRow({
 interface SettingsFieldProps {
   label: string;
   helperText?: React.ReactNode;
+  /** Fehlermeldung; färbt das Feld rot. */
+  error?: string;
   /** Das Eingabefeld selbst (Input, Textarea …). */
   children: React.ReactNode;
 }
 
 /** Eingabefeld mit Label darüber und Hilfetext darunter. */
-export function SettingsField({ label, helperText, children }: SettingsFieldProps) {
+export function SettingsField({
+  label,
+  helperText,
+  error,
+  children,
+}: SettingsFieldProps) {
   const { layout } = useSettingsNavigation();
   const mobile = layout === "mobile";
 
   // Field.Root verbindet Label, Eingabe und Hilfetext automatisch per id/aria.
   return (
-    <Field.Root px={mobile ? "4" : "0"} py={mobile ? "3" : "0"} gap="1.5">
+    <Field.Root
+      invalid={error !== undefined}
+      px={mobile ? "4" : "0"}
+      py={mobile ? "3" : "0"}
+      gap="1.5"
+    >
       <Field.Label
         fontSize="sm"
         fontWeight={mobile ? "normal" : "semibold"}
@@ -161,6 +173,7 @@ export function SettingsField({ label, helperText, children }: SettingsFieldProp
         {label}
       </Field.Label>
       {children}
+      <Field.ErrorText>{error}</Field.ErrorText>
       {helperText && <Field.HelperText>{helperText}</Field.HelperText>}
     </Field.Root>
   );
