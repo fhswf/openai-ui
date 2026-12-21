@@ -1,5 +1,5 @@
 import React from "react";
-import { Text } from "@chakra-ui/react";
+import { Box, Text } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
 import type { Skill } from "../../context/types";
 import { useCustomGpts, useSkills } from "../../hooks";
@@ -20,7 +20,7 @@ export function SkillList() {
   const { openFilePicker, fileInput } = useSkillImport();
 
   return (
-    <>
+    <Box data-tour="custom-gpt-skills">
       <SettingsGroup
         title={t("settings_skills_title")}
         footer={t("settings_skills_footer")}
@@ -53,7 +53,7 @@ export function SkillList() {
         </SettingsActionRow>
       </SettingsGroup>
       {fileInput}
-    </>
+    </Box>
   );
 }
 
