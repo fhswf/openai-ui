@@ -14,7 +14,8 @@ vi.mock("openai", () => {
   class APIError extends Error {
     status?: number;
 
-    constructor(status?: number, message = "") {
+    // Same parameters as the real SDK class: status, error, message, headers.
+    constructor(status?: number, _error?: unknown, message = "") {
       super(message);
       this.status = status;
     }
@@ -249,7 +250,14 @@ describe("createResponse with an unauthorized request", () => {
   }
 
   it("turns the AI hub budget off instead of redirecting to the login when the hub rejects the key", async () => {
-    create.mockRejectedValueOnce(new APIError(401, "Invalid proxy server token passed"));
+    create.mockRejectedValueOnce(
+      new APIError(
+        401,
+        undefined,
+        "Invalid proxy server token passed",
+        undefined,
+      ),
+    );
     const global = buildGlobal(0);
     Object.assign(global.options.openai, {
       apiKey: "sk-deleted-hub-key",
@@ -273,7 +281,9 @@ describe("createResponse with an unauthorized request", () => {
   });
 
   it("still redirects to the login when the app's own API reports an expired session", async () => {
-    create.mockRejectedValueOnce(new APIError(401, "Unauthorized"));
+    create.mockRejectedValueOnce(
+      new APIError(401, undefined, "Unauthorized", undefined),
+    );
     const global = buildGlobal(0);
     global.options.openai.baseUrl = "/api/v1";
 

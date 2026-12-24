@@ -63,7 +63,7 @@ function getAiHubErrorDescription(error: unknown, t: TFunction) {
 }
 
 export function buildRestoredOptions(
-  openai: OpenAIOptions
+  openai: OpenAIOptions,
 ): Partial<OpenAIOptions> {
   const aiHubModels = openai.aiHubModels ?? [];
   const restoredModel =
