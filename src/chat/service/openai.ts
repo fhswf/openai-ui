@@ -345,7 +345,7 @@ export async function createResponse(
       // The hub answers 401 when it no longer knows the key, e.g. after it
       // was deleted there. Signing in again cannot fix that and would resend
       // the message to the hub after the login, in an endless loop.
-      if (apiError.status === 401 && isAiHubBaseUrl(options.openai)) {
+      if (apiError.status === 401 && isAiHubBaseUrl(globalOptions.openai)) {
         console.log("AI-Hub rejected the key");
         toaster.create({
           title: t("ai_hub_key_invalid"),
@@ -355,7 +355,12 @@ export async function createResponse(
         });
         setOptions({
           type: OptionActionType.OPENAI,
-          data: { ...buildRestoredOptions(options.openai), aiHubApiKey: "" },
+          // Restore from the stored settings: `options` may carry the model
+          // of a custom GPT, which must not become the global model.
+          data: {
+            ...buildRestoredOptions(globalOptions.openai),
+            aiHubApiKey: "",
+          },
         });
         return;
       }
