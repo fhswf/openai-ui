@@ -244,11 +244,6 @@ describe("createResponse with an unauthorized request", () => {
     vi.clearAllMocks();
   });
 
-  /** Lets the rejected request run through the promise chain to handleError. */
-  async function flushPromises() {
-    await new Promise((resolve) => setTimeout(resolve, 0));
-  }
-
   it("turns the AI hub budget off instead of redirecting to the login when the hub rejects the key", async () => {
     create.mockRejectedValueOnce(
       new APIError(
@@ -288,9 +283,10 @@ describe("createResponse with an unauthorized request", () => {
     global.options.openai.baseUrl = "/api/v1";
 
     await createResponse(global, null);
-    await flushPromises();
 
-    expect(redirectToLogin).toHaveBeenCalledWith({ retry: true });
+    await vi.waitFor(() =>
+      expect(redirectToLogin).toHaveBeenCalledWith({ retry: true }),
+    );
     expect(global.setOptions).not.toHaveBeenCalled();
   });
 });
