@@ -22,7 +22,7 @@ import { useAiHubLoginWatcher } from "./useAiHubLoginWatcher";
 
 type AiHubUser = { email?: string } | null | undefined;
 
-function isAiHubBaseUrl(openai: OpenAIOptions) {
+export function isAiHubBaseUrl(openai: OpenAIOptions) {
   const normalize = (url: string) => url.replace(/\/$/, "");
   return normalize(openai.baseUrl) === normalize(aiHubApiBaseUrl);
 }
@@ -62,7 +62,9 @@ function getAiHubErrorDescription(error: unknown, t: TFunction) {
   }
 }
 
-function buildRestoredOptions(openai: OpenAIOptions): Partial<OpenAIOptions> {
+export function buildRestoredOptions(
+  openai: OpenAIOptions
+): Partial<OpenAIOptions> {
   const aiHubModels = openai.aiHubModels ?? [];
   const restoredModel =
     openai.aiHubPreviousModel ||
