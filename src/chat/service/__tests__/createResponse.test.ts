@@ -11,9 +11,22 @@ vi.mock("openai", () => {
   class OpenAI {
     responses = { create };
   }
-  class APIError extends Error {}
+  class APIError extends Error {
+    status?: number;
+
+    // Same parameters as the real SDK class: status, error, message, headers.
+    constructor(status?: number, _error?: unknown, message = "") {
+      super(message);
+      this.status = status;
+    }
+  }
   return { default: OpenAI, APIError };
 });
+
+vi.mock("../../utils/loginRetry", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../../utils/loginRetry")>()),
+  redirectToLogin: vi.fn(),
+}));
 
 vi.mock("../../../components/ui/toaster", () => ({
   toaster: { create: vi.fn() },
@@ -21,8 +34,13 @@ vi.mock("../../../components/ui/toaster", () => ({
 vi.mock("../../component/McpToast", () => ({ showMcpApprovalToast: vi.fn() }));
 vi.mock("@sentry/react", () => ({ captureException: vi.fn() }));
 
+import { APIError } from "openai";
 import { createResponse } from "../openai";
+import { aiHubApiBaseUrl } from "../aiHub";
 import { KNOWLEDGE_ONLY_INSTRUCTION } from "../../utils/customGptSettings";
+import { redirectToLogin } from "../../utils/loginRetry";
+import { toaster } from "../../../components/ui/toaster";
+import { OptionActionType } from "../../context/types";
 
 const customGpt = {
   id: "gpt-1",
@@ -218,5 +236,57 @@ describe("createResponse request for a custom GPT with knowledge", () => {
     await createResponse(buildGlobal(0), null);
 
     expect(sentRequest()).toEqual(globalRequest);
+  });
+});
+
+describe("createResponse with an unauthorized request", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("turns the AI hub budget off instead of redirecting to the login when the hub rejects the key", async () => {
+    create.mockRejectedValueOnce(
+      new APIError(
+        401,
+        undefined,
+        "Invalid proxy server token passed",
+        undefined,
+      ),
+    );
+    const global = buildGlobal(0);
+    Object.assign(global.options.openai, {
+      apiKey: "sk-deleted-hub-key",
+      baseUrl: aiHubApiBaseUrl,
+      aiHubEnabled: true,
+      aiHubApiKey: "sk-deleted-hub-key",
+    });
+
+    await createResponse(global, null);
+
+    await vi.waitFor(() =>
+      expect(global.setOptions).toHaveBeenCalledWith({
+        type: OptionActionType.OPENAI,
+        data: expect.objectContaining({ aiHubEnabled: false, aiHubApiKey: "" }),
+      }),
+    );
+    expect(toaster.create).toHaveBeenCalledWith(
+      expect.objectContaining({ type: "info" }),
+    );
+    expect(redirectToLogin).not.toHaveBeenCalled();
+  });
+
+  it("still redirects to the login when the app's own API reports an expired session", async () => {
+    create.mockRejectedValueOnce(
+      new APIError(401, undefined, "Unauthorized", undefined),
+    );
+    const global = buildGlobal(0);
+    global.options.openai.baseUrl = "/api/v1";
+
+    await createResponse(global, null);
+
+    await vi.waitFor(() =>
+      expect(redirectToLogin).toHaveBeenCalledWith({ retry: true }),
+    );
+    expect(global.setOptions).not.toHaveBeenCalled();
   });
 });

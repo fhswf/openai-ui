@@ -22,6 +22,10 @@ import { toaster } from "../../components/ui/toaster";
 import { showMcpApprovalToast } from "../component/McpToast";
 import { redirectToLogin } from "../utils/loginRetry";
 import {
+  buildRestoredOptions,
+  isAiHubBaseUrl,
+} from "../hooks/useAiHubActivation";
+import {
   getAttachmentStorageId,
   readOpfsFileAsDataUrl,
 } from "../utils/attachments";
@@ -338,6 +342,29 @@ export async function createResponse(
     if (error && error instanceof APIError) {
       const apiError = error as APIError;
       console.log("APIError: %o %o", apiError, apiError?.status);
+      // The hub answers 401 when it no longer knows the key, e.g. after it
+      // was deleted there. Signing in again cannot fix that and would resend
+      // the message to the hub after the login, in an endless loop.
+      if (apiError.status === 401 && isAiHubBaseUrl(globalOptions.openai)) {
+        console.log("AI-Hub rejected the key");
+        toaster.create({
+          title: t("ai_hub_key_invalid"),
+          description: t("ai_hub_key_invalid_desc"),
+          duration: 10000,
+          type: "info",
+        });
+        setOptions({
+          type: OptionActionType.OPENAI,
+          // Restore from the stored settings: `options` may carry the model
+          // of a custom GPT, which must not become the global model.
+          data: {
+            ...buildRestoredOptions(globalOptions.openai),
+            aiHubApiKey: "",
+          },
+        });
+        return;
+      }
+
       if (apiError.status === 401) {
         console.log("Unauthorized");
         toaster.create({
