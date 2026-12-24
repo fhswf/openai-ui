@@ -599,6 +599,9 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           ai_hub_budget_disabled: "AI-Hub budget disabled",
           ai_hub_budget_disabled_desc:
             "Your previous API endpoint settings were restored.",
+          ai_hub_key_invalid: "AI-Hub key no longer valid",
+          ai_hub_key_invalid_desc:
+            "The AI-Hub budget was turned off. Turn it on again to get a new key.",
           ai_hub_budget_enabled: "AI-Hub budget enabled",
           ai_hub_budget_enabled_desc:
             "The AI-Hub API key is ready and {{count}} models were loaded.",
@@ -1447,6 +1450,9 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           ai_hub_budget_disabled: "AI-Hub-Budget deaktiviert",
           ai_hub_budget_disabled_desc:
             "Die vorherigen API-Endpunkt-Einstellungen wurden wiederhergestellt.",
+          ai_hub_key_invalid: "AI-Hub-Key nicht mehr gültig",
+          ai_hub_key_invalid_desc:
+            "Das AI-Hub-Budget wurde ausgeschaltet. Schalte es wieder ein, um einen neuen Key zu erhalten.",
           ai_hub_budget_enabled: "AI-Hub-Budget aktiviert",
           ai_hub_budget_enabled_desc:
             "Der AI-Hub-API-Schlüssel ist bereit und {{count}} Modelle wurden geladen.",
