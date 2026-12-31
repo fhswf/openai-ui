@@ -54,6 +54,13 @@
 * **workflow:** update runner version to ubuntu-26.04 for consistency ([dd534ba](https://github.com/fhswf/openai-ui/commit/dd534baef964e65e37d26f221339bdc893df798c))
 * **workflow:** update runner version to ubuntu-latest for consistency ([d6e9db0](https://github.com/fhswf/openai-ui/commit/d6e9db0d3e750fad5084970e44076a8e20f12df5))
 
+## [0.64.1](https://github.com/fhswf/openai-ui/compare/openai-ui-v0.64.0...openai-ui-v0.64.1) (2026-12-31)
+
+
+### Miscellaneous Chores
+
+* **deps:** bump the npm_and_yarn group across 1 directory with 2 updates ([#346](https://github.com/fhswf/openai-ui/issues/346)) ([d18a8d4](https://github.com/fhswf/openai-ui/commit/d18a8d4df8521182fbd8125cf06454136d00c395))
+
 ## [0.64.0](https://github.com/fhswf/openai-ui/compare/openai-ui-v0.63.0...openai-ui-v0.64.0) (2026-12-31)
 
 
