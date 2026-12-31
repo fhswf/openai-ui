@@ -35,6 +35,8 @@ import { SettingsCloseButton } from "./SettingsCloseButton";
 import { PasskeyList } from "./privacy/PasskeyList";
 import { MobileGptEditor } from "./gpts/MobileGptEditor";
 import { GptName } from "./gpts/GptName";
+import { SkillEditor } from "./skills/SkillEditor";
+import { SkillName } from "./skills/SkillName";
 
 /** Mobil: Startliste und darüber gestapelte Detailseiten mit Zurück-Leiste. */
 export function SettingsMobileLayout() {
@@ -251,6 +253,11 @@ function describeMobilePage(
       return {
         title: <GptName gptId={page.gptId} />,
         content: <MobileGptEditor gptId={page.gptId} />,
+      };
+    case "skill":
+      return {
+        title: <SkillName skillId={page.skillId} />,
+        content: <SkillEditor skillId={page.skillId} />,
       };
     default:
       return null;

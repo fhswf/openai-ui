@@ -29,6 +29,7 @@ import {
   SettingsGroup,
   SettingsInput,
 } from "../SettingsRows";
+import { GptSkillsField } from "../skills/GptSkillsField";
 import { type GptActions, useGptActions } from "./useGptActions";
 
 /** Mobile GPT-Seite: alle Felder direkt in iOS-artigen Gruppen, ohne Unterseiten. */
@@ -102,6 +103,9 @@ function MobileGptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
         <FieldCell>
           <CustomGptKnowledgeField {...fieldProps} />
         </FieldCell>
+        <FieldCell>
+          <GptSkillsField {...fieldProps} />
+        </FieldCell>
       </SettingsGroup>
 
       <MobileGptShareGroup customGpt={customGpt} actions={actions} />
@@ -112,6 +116,7 @@ function MobileGptEditorContent({ customGpt }: { customGpt: CustomGpt }) {
       <CustomGptShareDialog
         customGpt={customGpt}
         getExportData={actions.getExportData}
+        exportGpt={actions.exportGpt}
         open={actions.shareOpen}
         onOpenChange={actions.setShareOpen}
       />

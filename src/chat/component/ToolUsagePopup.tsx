@@ -13,6 +13,7 @@ import {
     CloseButton,
 } from "@chakra-ui/react";
 import { Tool } from "../context/types";
+import type { ActiveSkill, SkillCall } from "../utils/skills";
 import { useTranslation } from "react-i18next";
 import { LazyRenderer } from "../MessageRender";
 import { useFeatureTour } from "../tours/FeatureTourContext";
@@ -332,6 +333,12 @@ function getToolInfo(
             info.title = (tool as any).title || prompt || t("image_generation_call_title");
             // Avoid duplicate title in items if it's already in the header
             info.items = (tool as any).items || t("No additional information available.");
+            break;
+        }
+        case "skill_active":
+        case "skill_call": {
+            info.title = (tool as unknown as SkillCall | ActiveSkill).name;
+            info.items = t("No additional information available.");
             break;
         }
         default:

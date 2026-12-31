@@ -11,7 +11,7 @@ import {
   Text,
 } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
-import { activeGptId, activeSection } from "./settingsNavigation";
+import { activeGptId, activeSection, activeSkillId } from "./settingsNavigation";
 import {
   getSettingsSectionMeta,
   settingsSectionGroups,
@@ -27,8 +27,8 @@ export function SettingsDesktopLayout() {
   // Ohne gewählten Bereich (z. B. frisch geöffnet) startet der Desktop bei "Allgemein".
   const section = activeSection(stack) ?? "general";
   const meta = getSettingsSectionMeta(section);
-  // Die Bearbeiten-Ansicht eines GPTs bringt eigene Überschrift und Zurück-Knopf mit.
-  const showHeading = !activeGptId(stack);
+  // Die Bearbeiten-Ansicht eines GPTs oder Skills bringt eigene Überschrift und Zurück-Knopf mit.
+  const showHeading = !activeGptId(stack) && !activeSkillId(stack);
 
   return (
     <Flex direction="column" h="full">

@@ -4,6 +4,7 @@ import {
   KNOWLEDGE_ONLY_INSTRUCTION,
   resolveCustomGptRequest,
 } from "../customGptSettings";
+import { SKILLS_WITH_KNOWLEDGE_INSTRUCTION } from "../skills";
 
 const customGpt = {
   id: "gpt-1",
@@ -302,6 +303,144 @@ describe("resolveCustomGptRequest knowledge", () => {
     expect(result.warnings).toEqual([
       { type: "knowledge_missing", storeId: "vs_deleted" },
     ]);
+  });
+});
+
+describe("resolveCustomGptRequest skills", () => {
+  const apa = {
+    id: "s1",
+    name: "apa",
+    description: "When citing",
+    instructions: "Use APA",
+  };
+  const code = { ...apa, id: "s2", name: "code" };
+  const draft = { ...apa, id: "s3", name: "draft", instructions: "" };
+
+  /** Resolves a chat with a GPT that uses the given skill selection. */
+  function resolveWith(selection: unknown, library?: unknown[]) {
+    const options = buildOptions([{ ...customGpt, skills: selection }]);
+    return resolveCustomGptRequest(
+      {
+        ...options,
+        general: { ...options.general, skills: library },
+      } as unknown as Options,
+      buildChat("gpt-1"),
+    );
+  }
+
+  it("uses no skills when the GPT does not set them", () => {
+    expect(resolveWith(undefined, [apa]).skills).toEqual([]);
+  });
+
+  it("offers the whole library for all", () => {
+    expect(resolveWith("all", [apa, code]).skills).toEqual([apa, code]);
+  });
+
+  it("offers only the listed skills", () => {
+    expect(resolveWith(["s2"], [apa, code]).skills).toEqual([code]);
+    expect(resolveWith([], [apa, code]).skills).toEqual([]);
+  });
+
+  it("skips deleted skills with a note", () => {
+    const result = resolveWith(["s1", "s9"], [apa]);
+
+    expect(result.skills).toEqual([apa]);
+    expect(result.warnings).toEqual([{ type: "skill_missing", skillId: "s9" }]);
+  });
+
+  it("skips incomplete skills without a note", () => {
+    expect(resolveWith("all", [apa, draft]).skills).toEqual([apa]);
+    const result = resolveWith(["s3"], [apa, draft]);
+
+    expect(result.skills).toEqual([]);
+    expect(result.warnings).toEqual([]);
+  });
+
+  it("works with settings saved before skills existed", () => {
+    expect(resolveWith("all").skills).toEqual([]);
+  });
+
+  it("lists the skills in the system prompt without their instructions", () => {
+    const [system] = resolveWith("all", [apa, code]).messages;
+
+    expect(system.content).toMatch(/^Current prompt\n\n/);
+    expect(system.content).toContain("- apa: When citing\n- code: ");
+    expect(system.content).not.toContain("Use APA");
+  });
+
+  it("does not change the prompt without skills", () => {
+    expect(resolveWith([], [apa]).messages[0].content).toBe("Current prompt");
+  });
+
+  describe("after a skill was loaded in the chat", () => {
+    const skillCall = { type: "skill_call", name: "apa", skill_id: "s1" };
+
+    function resolveLoaded(gpt: Record<string, unknown>, library: unknown[]) {
+      const options = buildOptions([{ ...customGpt, ...gpt }]);
+      const chat = buildChat("gpt-1");
+      return resolveCustomGptRequest(
+        {
+          ...options,
+          general: { ...options.general, skills: library },
+        } as unknown as Options,
+        {
+          ...chat,
+          messages: [
+            ...chat.messages,
+            {
+              id: "m3",
+              role: "assistant",
+              content: "Hi",
+              toolsUsed: [{ type: "reasoning" }, skillCall],
+            },
+          ],
+        },
+      );
+    }
+
+    it("keeps its instructions in the prompt and offers only the others", () => {
+      const result = resolveLoaded({ skills: "all" }, [apa, code]);
+
+      expect(result.skills).toEqual([code]);
+      expect(result.messages[0].content).toMatch(
+        /<skill name="apa">\nUse APA\n<\/skill>/,
+      );
+      expect(result.messages[0].content).not.toContain("- apa:");
+    });
+
+    it("uses the current instructions after an edit", () => {
+      const edited = { ...apa, instructions: "Use APA 7" };
+
+      expect(
+        resolveLoaded({ skills: ["s1"] }, [edited]).messages[0].content,
+      ).toContain("Use APA 7");
+    });
+
+    it("drops the skill when the GPT no longer uses it", () => {
+      const result = resolveLoaded({ skills: undefined }, [apa]);
+
+      expect(result.messages[0].content).toBe("Current prompt");
+    });
+
+    it("puts the knowledge-only instruction last", () => {
+      const { content } = resolveLoaded(
+        {
+          skills: "all",
+          knowledgeStoreIds: ["vs_skript"],
+          knowledgeOnly: true,
+        },
+        [apa, code],
+      ).messages[0];
+
+      expect(content).toContain(SKILLS_WITH_KNOWLEDGE_INSTRUCTION);
+      expect(String(content).endsWith(KNOWLEDGE_ONLY_INSTRUCTION)).toBe(true);
+    });
+  });
+
+  it("has no skills in chats without a GPT", () => {
+    const result = resolveCustomGptRequest(buildOptions(), buildChat(0));
+
+    expect(result.skills).toEqual([]);
   });
 });
 

@@ -60,7 +60,7 @@ function useGptImport() {
     if (!file) return;
     try {
       const imported = parseCustomGptImport(await file.text(), uuidv7());
-      importCustomGpt(imported.gpt);
+      importCustomGpt(imported);
       showCustomGptImportedToasts(t, imported);
     } catch (error) {
       console.error("Could not import custom GPT: %o", error);
@@ -317,6 +317,7 @@ function GptRow({
       <CustomGptShareDialog
         customGpt={customGpt}
         getExportData={actions.getExportData}
+        exportGpt={actions.exportGpt}
         open={actions.shareOpen}
         onOpenChange={actions.setShareOpen}
       />

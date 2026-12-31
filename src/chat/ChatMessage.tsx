@@ -116,6 +116,8 @@ const bubbleActivityTypes = new Set([
   "web_search_call",
   "image_generation_call",
   "code_interpreter_call",
+  "skill_call",
+  "skill_active",
 ]);
 
 function getBubbleActivities(toolsUsed?: Tool[]) {
