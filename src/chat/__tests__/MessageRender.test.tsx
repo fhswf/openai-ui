@@ -30,14 +30,6 @@ const markdown = [
   "```",
 ].join("\n");
 
-// jsdom does not implement `innerText`, which the copy button reads from the
-// rendered code block.
-function stubInnerText(root: HTMLElement) {
-  for (const element of root.querySelectorAll<HTMLElement>("*")) {
-    element.innerText = element.textContent;
-  }
-}
-
 describe("MessageRender code snippet copy buttons", () => {
   let container: HTMLDivElement;
   let root: Root;
@@ -60,7 +52,6 @@ describe("MessageRender code snippet copy buttons", () => {
         </ChakraProvider>,
       );
     });
-    stubInnerText(container);
   });
 
   afterEach(() => {
@@ -83,7 +74,7 @@ describe("MessageRender code snippet copy buttons", () => {
       throw new Error(`Copy button ${index} not found`);
     }
     await act(async () => {
-      button.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      button.click();
       await Promise.resolve();
     });
   }
@@ -92,14 +83,13 @@ describe("MessageRender code snippet copy buttons", () => {
     await clickCopyButton(0);
 
     expect(writeText).toHaveBeenCalledTimes(1);
-    expect(writeText.mock.calls[0][0]).toContain("const first = 1;");
-    expect(writeText.mock.calls[0][0]).not.toContain("const second = 2;");
+    expect(writeText.mock.calls[0][0]).toBe("const first = 1;");
   });
 
   it("copies the last snippet when its own button is clicked", async () => {
     await clickCopyButton(1);
 
     expect(writeText).toHaveBeenCalledTimes(1);
-    expect(writeText.mock.calls[0][0]).toContain("const second = 2;");
+    expect(writeText.mock.calls[0][0]).toBe("const second = 2;");
   });
 });
