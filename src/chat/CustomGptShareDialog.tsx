@@ -11,7 +11,7 @@ import {
   Text,
 } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
-import { LuLink, LuX } from "react-icons/lu";
+import { LuX } from "react-icons/lu";
 import { toaster } from "../components/ui/toaster";
 import type { CustomGpt } from "./context/types";
 import type { CustomGptExport } from "./utils/customGptTransfer";
@@ -28,6 +28,9 @@ interface CustomGptShareDialogProps {
   customGpt: CustomGpt;
   /** Builds the export at the moment the link is created. */
   getExportData: () => CustomGptExport;
+  /** Opened from outside, e.g. from a menu or the editor header. */
+  open: boolean;
+  onOpenChange: React.Dispatch<boolean>;
 }
 
 function showError(title: string, description?: string) {
@@ -196,9 +199,10 @@ function ShareLinkResult({
 export function CustomGptShareDialog({
   customGpt,
   getExportData,
+  open,
+  onOpenChange,
 }: CustomGptShareDialogProps) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
   const { link, busy, createLink, copyLink, revokeLink } =
     useCustomGptShareLink(getExportData);
   const name = customGpt.name || t("custom_gpt_default_name");
@@ -207,15 +211,10 @@ export function CustomGptShareDialog({
     <Dialog.Root
       open={open}
       onOpenChange={(event) => {
-        setOpen(event.open);
+        onOpenChange(event.open);
       }}
       size="md"
     >
-      <Dialog.Trigger asChild>
-        <Button variant="outline" data-testid="CustomGptShareLinkBtn">
-          <LuLink /> {t("custom_gpt_share_link")}
-        </Button>
-      </Dialog.Trigger>
       <Dialog.Backdrop />
       <Dialog.Positioner>
         <Dialog.Content data-testid="CustomGptShareDialog">

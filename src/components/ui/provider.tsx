@@ -6,6 +6,7 @@ import {
   defineConfig,
   defaultConfig,
 } from "@chakra-ui/react";
+import { switchAnatomy } from "@chakra-ui/react/anatomy";
 import { ColorModeProvider, type ColorModeProviderProps } from "./color-mode";
 
 const config = defineConfig({
@@ -88,6 +89,24 @@ const config = defineConfig({
           },
           border: {
             value: { _light: "#0284c7", _dark: "#66b9f2" },
+          },
+        },
+      },
+    },
+    slotRecipes: {
+      switch: {
+        // Pflichtfeld im Typ; dieselben Slots wie Chakras eigenes Switch-Rezept.
+        slots: switchAnatomy.keys(),
+        variants: {
+          variant: {
+            solid: {
+              control: {
+                // Chakras Standard bg.emphasized ist dunkel gray.800 und verschwindet
+                // auf bg.panel. border.emphasized hat in beiden Modi genug Kontrast
+                // (dunkel ~3:1). Eingeschaltet bleibt colorPalette.solid aus dem Rezept.
+                bg: "border.emphasized",
+              },
+            },
           },
         },
       },

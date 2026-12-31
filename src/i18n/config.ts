@@ -51,18 +51,9 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           system_welcome:
             "Hello, I'm K!mpuls, your university chatbot. How can I help you?",
           new_conversation: "This is a New Conversation",
-          top_p_help:
-            "Top_p is a parameter that controls the randomness in the model's output by limiting the token pool, specifying that only those tokens with a cumulative probability that adds up to the top_p value can be considered for selection.",
-          temperature_help:
-            "Temperature is a parameter that controls the randomness in the model's output by scaling the logits before applying softmax.",
-          theme_help: "Select a color scheme for the user interface.",
           theme_switch_to_dark: "Switch to dark color scheme",
           theme_switch_to_light: "Switch to light color scheme",
           theme_toggle: "Toggle color scheme",
-          language_help: "Select a language for the user interface.",
-          zk_storage_label: "Encrypted cross-device storage",
-          zk_storage_help:
-            "Your chat history and settings, including API credentials, are encrypted in this browser before they sync. Referenced files download only when opened or needed for a request. A passkey with WebAuthn PRF support is required.",
           zk_storage_enabled: "Encrypted chat storage enabled",
           zk_storage_enabled_help:
             "Your chats, settings, and referenced files will now sync in encrypted form. The server cannot read their contents.",
@@ -71,12 +62,6 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
             "This site's local key cache was cleared. The shared vault and passkeys remain available, including on other sites.",
           zk_storage_disable_confirm:
             "Turn off encrypted chat storage on this site? This clears this site's local key cache and setting. The shared vault and passkeys remain available.",
-          zk_storage_checking: "Checking this device's recovery key…",
-          zk_storage_unlocked: "This device can open your encrypted chats and settings.",
-          zk_storage_choose_other_passkey_help:
-            "You are still signed in to the same account. Choose a passkey below to unlock your synced chats and settings.",
-          zk_storage_locked_help:
-            "Choose a registered passkey or device to unlock chats and settings stored on your account.",
           zk_storage_locked:
             "Unlock with your passkey to access your encrypted chats and settings on this device.",
           zk_storage_sync_prompt_title: "Encrypted chats and settings are available",
@@ -87,9 +72,6 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           zk_storage_choose_passkey: "Choose a passkey or device to unlock your chats and settings:",
           zk_storage_unlock_with: "Unlock with {{name}}",
           zk_storage_discoverable_passkey: "Any passkey available on this device",
-          zk_master_key_backup_title: "Master key backup",
-          zk_master_key_backup_help:
-            "Create an encrypted backup of the private key that opens your synced chats and settings. Exporting requires a fresh passkey confirmation.",
           zk_master_key_backup_export: "Export backup",
           zk_master_key_backup_import: "Restore backup",
           zk_master_key_backup_export_title: "Export encrypted master key",
@@ -121,11 +103,9 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
             "It was removed from this account. If you also want to remove it from your device or password manager, delete it there separately.",
           zk_storage_last_credential_help:
             "This is the last passkey for the shared vault, so it cannot be removed here.",
-          zk_storage_your_passkeys: "Your passkeys",
           zk_storage_active_passkey: "Currently unlocked with this passkey",
           zk_storage_default_passkey_name: "Passkey",
           zk_storage_passkey_created: "Added {{date}}",
-          zk_storage_add_passkey: "Add a passkey or device",
           zk_storage_add_passkey_title: "Add a passkey or device",
           zk_storage_register_passkey_title: "Name your passkey or device",
           zk_storage_passkey_name_label: "Name",
@@ -143,12 +123,11 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           zk_storage_passkey_added_help:
             "This passkey can now unlock your encrypted chats.",
           zk_storage_no_passkey_for_site:
-            "The shared chat vault exists, but this site does not have a passkey yet. Open encrypted chat storage settings and choose “Create a passkey for this site” to link it.",
+            "The shared chat vault exists, but this site does not have a passkey yet. Open “Privacy & storage” in the settings to connect this site.",
           zk_storage_link_vault: "Create a passkey for this site",
-          zk_storage_link_another_site: "Link this vault to another site",
           zk_storage_link_target_title: "Create a passkey for this site",
           zk_storage_link_target_help:
-            "Copy this one-time request to a site where you already have a vault passkey. There, open encrypted chat settings, choose “Link this vault to another site,” paste the request, and copy the response back here. The backend never receives the codes or the private key. Keep this dialog open until linking is complete.",
+            "Copy this one-time request to a site where you already have a vault passkey. There, open “Privacy & storage” in the settings, choose “Connect with another website” under passkeys, paste the request, and copy the response back here. The backend never receives the codes or the private key. Keep this dialog open until linking is complete.",
           zk_storage_link_source_title: "Link another site to this vault",
           zk_storage_link_source_help:
             "Paste a one-time request created on another allowed site. Check the destination address. After you confirm with a passkey, copy the response back to that site.",
@@ -188,15 +167,8 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           zk_storage_unlock: "Unlock this device",
           zk_storage_unlocking: "Unlocking…",
           zk_storage_error: "Encrypted chat storage could not be changed",
-          zk_lazy_history_label: "Load chat history on demand",
-          zk_lazy_history_help:
-            "Keep only the chat list in this browser and download a transcript from the encrypted vault when you open or search it. This avoids hitting the browser storage limit.",
           zk_storage_search_loading:
             "Loading the complete history from the encrypted vault…",
-          zk_storage_email_discovery_label:
-            "Let users find me by my verified email",
-          zk_storage_email_discovery_help:
-            "Your verified email is disclosed to signed-in users in your email domain. Only accounts that enable this setting can be found.",
           zk_storage_email_discovery_enabled: "Email discovery enabled",
           zk_storage_email_discovery_disabled: "Email discovery disabled",
           share_chat: "Share chat",
@@ -262,8 +234,6 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           zk_group_member_removed: "Member removed; group key rotated",
           zk_group_pending_event_error: "Group update could not be delivered",
           unknown_error: "An unexpected error occurred.",
-          send_help: "Select a button for sending messages.",
-          fontsize_help: "Select the font size of the user interface.",
           openai_model_help: "Select a model for AI support.",
           newer_model_available: "A newer model is available.",
           reasoning_effort: "Reasoning",
@@ -276,11 +246,7 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           reasoning_effort_xhigh: "Extra high",
           reasoning_effort_max: "Maximum",
 
-          custom_endpoint_desc:
-            "If you don't want to use our proxy server, you can configure a different endpoint, e.g. api.openai.com",
           custom_gpts: "Custom GPTs",
-          custom_gpts_help:
-            "Create personal assistants with their own system prompts. They are stored in this browser and can be selected when sharing content with K!mpuls.",
           custom_gpt_name: "Name",
           custom_gpt_default_name: "New custom GPT",
           custom_gpt_share_purpose: "Purpose for shared content",
@@ -329,7 +295,6 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           custom_gpt_knowledge_access_denied:
             "No access to the document collections. Check your login or AI-Hub budget. Your selection is kept.",
           custom_gpt_add: "Add custom GPT",
-          custom_gpt_delete: "Delete",
           custom_gpt_duplicate: "Duplicate",
           custom_gpt_export: "Export",
           custom_gpt_import: "Import GPT",
@@ -424,7 +389,179 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           share_no_content:
             "No webpage, text, or supported document was included in the share.",
           chat_settings: "Chat Settings",
-          chat_attachments: "Files in this chat",
+          settings_title: "Settings",
+          settings_autosave: "Changes are saved automatically",
+          settings_back: "Back",
+          settings_nav_label: "Settings sections",
+          settings_section_general: "General",
+          settings_section_general_desc:
+            "Appearance and controls of the interface.",
+          settings_section_connection: "Connection",
+          settings_section_connection_desc:
+            "Only needed if you use your own API endpoint instead of the university access.",
+          settings_section_privacy: "Privacy & storage",
+          settings_section_privacy_desc:
+            "Encrypted storage of your chats, unlocked with a passkey.",
+          settings_section_gpts: "Custom GPTs",
+          settings_section_gpts_desc:
+            "Personal assistants with their own instructions, model and knowledge. Favorites appear at the top of the app list.",
+          settings_section_attachments: "Attachments",
+          settings_section_attachments_desc:
+            "Files you uploaded in the currently open chat.",
+          settings_section_backup: "Backup",
+          settings_section_backup_desc:
+            "Save your settings as a file or move them to another device.",
+          settings_theme: "Appearance",
+          settings_theme_desc: "Light, dark or the same as your operating system.",
+          settings_theme_light: "Light",
+          settings_theme_dark: "Dark",
+          settings_theme_auto: "System",
+          settings_language_desc: "Language of the user interface.",
+          settings_send: "Send message with",
+          settings_send_desc: "Which key combination sends a message.",
+          settings_send_ctrl_enter: "Ctrl + Enter",
+          settings_gravatar: "Show Gravatar",
+          settings_gravatar_desc:
+            "Loads your profile picture from gravatar.com based on your email address. Your IP address is sent to Gravatar.",
+          settings_api_base_url_help: "Address of an OpenAI-compatible service.",
+          settings_api_key_help:
+            "Stored in this browser and only synced in encrypted form.",
+          settings_advanced_show: "Show advanced options",
+          settings_advanced_hide: "Hide advanced options",
+          settings_organization_id_help:
+            "Only needed if your provider requires an organization.",
+          settings_vector_store_base_url_help:
+            "Service that stores your document collections and files.",
+          settings_export_desc: "Saves all settings as a JSON file.",
+          settings_export_button: "Download file",
+          settings_import_desc: "Replaces your current settings.",
+          settings_import_button: "Choose file",
+          settings_backup_mobile_footer:
+            "As a JSON file, e.g. for a second device. Importing replaces your current settings.",
+          settings_reset_title: "Reset everything",
+          settings_reset_desc:
+            "Deletes all chats, settings, the API key and your custom GPTs. You will be asked first.",
+          settings_reset_button: "Reset …",
+          settings_reset_all: "Reset everything …",
+          settings_attachments_empty: "There are no files in this chat.",
+          settings_attachment_image: "Image",
+          settings_attachment_view: "View",
+          settings_attachment_download: "Download",
+          settings_attachment_delete: "Delete",
+          settings_privacy_status_unavailable: "Not available",
+          settings_privacy_status_unavailable_desc:
+            "Encrypted storage is only available with a university account.",
+          settings_privacy_status_off: "Encrypted storage is off",
+          settings_privacy_status_off_desc:
+            "Turn it on to sync your chats and settings encrypted across your devices. You need a passkey for this.",
+          settings_privacy_status_checking: "Checking …",
+          settings_privacy_status_checking_desc:
+            "Looking for the key on this device.",
+          settings_privacy_status_unlocked: "Encrypted storage active and unlocked",
+          settings_privacy_status_unlocked_desc:
+            "This device can open your encrypted chats.",
+          settings_privacy_unlocked_with: "Unlocked with passkey “{{name}}”",
+          settings_privacy_status_locked: "Encrypted storage locked",
+          settings_privacy_status_locked_desc:
+            "Unlock it with one of your passkeys to open your chats on this device.",
+          settings_privacy_status_setup_desc:
+            "Your account has no encrypted storage yet. Set it up with a passkey.",
+          settings_privacy_enable: "Turn on",
+          settings_privacy_disable: "Turn off",
+          settings_privacy_set_up: "Set up",
+          settings_privacy_unlock: "Unlock",
+          settings_privacy_choose_passkey: "Choose passkey",
+          settings_privacy_passkeys: "Passkeys",
+          settings_privacy_passkeys_desc: "Devices you can unlock with",
+          settings_privacy_active: "active",
+          settings_privacy_add_passkey: "Add passkey",
+          settings_privacy_link_site: "Connect with another website",
+          settings_privacy_no_passkey:
+            "No passkey is registered for this website yet. Create one to open your storage here.",
+          settings_privacy_no_passkey_short:
+            "No passkey is registered for this website yet.",
+          settings_privacy_options: "Options",
+          settings_privacy_lazy_history: "Load history on demand",
+          settings_privacy_lazy_history_desc:
+            "Chats are loaded from encrypted storage only when you open them. Saves space in the browser.",
+          settings_privacy_email_discovery: "Discoverable by email",
+          settings_privacy_email_discovery_desc:
+            "People with the same email domain can find your account by your verified email address.",
+          settings_privacy_advanced: "Advanced",
+          settings_privacy_master_key_desc:
+            "Emergency backup in case you lose all passkeys.",
+          settings_privacy_master_key_export: "Back up master key",
+          settings_privacy_master_key_import: "Restore master key",
+          settings_gpt_edit: "Edit",
+          settings_gpt_more: "More actions",
+          settings_gpt_back: "All GPTs",
+          settings_gpt_delete: "Delete …",
+          settings_gpt_delete_confirm:
+            "Really delete “{{name}}”? This cannot be undone.",
+          settings_gpt_empty: "No custom GPTs yet. Add one or import a file.",
+          settings_gpt_section_appearance: "Appearance",
+          settings_gpt_section_instructions: "Instructions",
+          settings_gpt_section_model: "Model",
+          settings_gpt_section_tools: "Tools & knowledge",
+          settings_gpt_section_share: "Sharing",
+          settings_gpt_default_share_desc:
+            "Preselected when you share a web page or document with the app.",
+          settings_gpt_meta_model: "Model: {{model}}",
+          settings_gpt_meta_default_model: "Default model",
+          settings_gpt_meta_no_tools: "no tools",
+          settings_gpt_meta_tools_one: "{{count}} own tool",
+          settings_gpt_meta_tools_other: "{{count}} own tools",
+          settings_gpt_meta_no_knowledge: "no document collections",
+          settings_gpt_meta_knowledge_one: "{{count}} document collection",
+          settings_gpt_meta_knowledge_other: "{{count}} document collections",
+          settings_gpt_meta_knowledge_only: "knowledge only",
+          settings_gpt_meta_bot_starts: "bot starts",
+          settings_summary_default_endpoint: "Default",
+          settings_summary_custom_endpoint: "Custom endpoint",
+          settings_summary_privacy_unavailable: "Not available",
+          settings_summary_privacy_off: "Off",
+          settings_summary_privacy_checking: "Checking …",
+          settings_summary_privacy_unlocked: "Unlocked",
+          settings_summary_privacy_locked: "Locked",
+          // Ältere Keys, die bisher nur auf Deutsch existierten; ohne sie zeigte
+          // der Einstellungsdialog auf Englisch den rohen Key (z. B. "api_key").
+          api_base_url: "API base URL",
+          api_key: "API key",
+          organization_id: "Organization ID",
+          language: "Language",
+          export: "Export",
+          import: "Import",
+          export_settings: "Export settings",
+          import_settings: "Import settings",
+          import_settings_error:
+            "An error occurred while importing the settings. Please check the file and try again.",
+          import_settings_error_desc:
+            "An error occurred while importing the settings.",
+          import_settings_success: "Settings imported",
+          import_settings_success_desc: "The settings were imported successfully.",
+          settings_gpt_mobile_hint: "Open a GPT to reorder, share, export or delete it.",
+          settings_gpt_new: "New GPT",
+          settings_gpt_import_file: "Import GPT from file",
+          settings_gpt_section_general: "General",
+          settings_gpt_favorite_desc: "Shown at the top of the app list",
+          settings_gpt_bot_starts_short: "Replies as soon as a new chat opens",
+          settings_gpt_instructions_footer:
+            "The system prompt sets role, tone and tasks and applies to every chat with this GPT.",
+          settings_gpt_model_footer:
+            "“Default” uses the setting from the chat. Applies only to chats with this GPT.",
+          settings_gpt_tools_footer:
+            "With its own collections, the GPT searches only the documents checked there, not the ones active in the chat.",
+          settings_gpt_default_share_short: "Preselected when sharing",
+          settings_gpt_share_footer:
+            "Applies when you share a web page or document from another app with this app.",
+          settings_gpt_export_file: "Export as file",
+          settings_gpt_move_up_long: "Move up",
+          settings_gpt_move_down_long: "Move down",
+          settings_gpt_share_link_footer:
+            "A shared link is valid for 1, 7 or 30 days. Whoever opens it sees a preview and can add the GPT.",
+          settings_gpt_delete_long: "Delete GPT …",
+          settings_reset_confirm:
+            "Really reset everything? All chats, settings, the API key and your custom GPTs will be deleted. This cannot be undone.",
           chat_attachments_help:
             "Open or download referenced files. With encrypted storage enabled, files download only when needed and stay encrypted on the server.",
           view_attachment: "View file",
@@ -520,8 +657,6 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
           vector_store_file_processing_failed: "Processing of {{name}} failed",
           vector_store_file_delete_error: "Could not delete file",
           vector_store_base_url: "Document collections API URL",
-          vector_store_base_url_help:
-            "Endpoint of the vector store service (litellm-pgvector) that stores your document collections and files.",
           vector_store_chunking_title: "Splitting of new files",
           vector_store_chunking_granularity: "Granularity",
           vector_store_chunking_granularity_help:
@@ -725,7 +860,7 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
             "Give each GPT a name, icon and system prompt. Optionally choose its own model, tools and document collections – it can even answer only from its documents. In a chat with the GPT, the model selector, tool menu and documents menu show and change the GPT's settings.",
           tour_custom_gpt_step3_title: "Organize and share",
           tour_custom_gpt_step3_body:
-            "Mark favorites to show them first under “New chat”, choose the default GPT for sharing, change the order, and share, export or duplicate a GPT.",
+            "Open a GPT to edit it and mark it as a favorite or as the default for sharing. There you can share, export, duplicate or reorder it – on desktop also via the ⋯ menu.",
           tour_custom_gpt_step4_title: "Add or import GPTs",
           tour_custom_gpt_step4_body:
             "Create a new GPT or import one from a file that someone exported for you.",
@@ -758,7 +893,7 @@ Access to the chat is only available to members of FH SWF. If you are a member, 
             "Learn how to sync chats and settings across devices using a passkey.",
           tour_encrypted_storage_step1_title: "Open settings",
           tour_encrypted_storage_step1_body:
-            "Encrypted cross-device storage is configured in the general settings.",
+            "Encrypted cross-device storage is set up in the settings under “Privacy & storage”.",
           tour_encrypted_storage_step2_title: "Encrypted storage setting",
           tour_encrypted_storage_step2_body:
             "This optional feature encrypts chats in the browser before syncing. A passkey with WebAuthn PRF support is required; this guide does not enable it.",
@@ -889,15 +1024,7 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           "New Conversation": "Neues Gespräch",
           "Start a new conversation to begin storing them locally.":
             "Beginnen Sie ein neues Gespräch. Die Nachrichten werden lokal gespeichert.",
-          theme_help:
-            "Wählen Sie ein Farbschema für die Benutzeroberfläche aus.",
-          language_help:
-            "Wählen Sie eine Sprache für die Benutzeroberfläche aus.",
-          send_help:
-            "Wählen Sie eine Taste für das Senden von Nachrichten aus.",
           fontsize: "Schriftgröße",
-          fontsize_help:
-            "Wählen Sie die Schriftgröße der Benutzeroberfläche aus.",
           openai_model_help:
             "Wählen Sie ein Modell für die KI-Unterstützung aus.",
           newer_model_available: "Ein neueres Modell ist verfügbar.",
@@ -911,11 +1038,7 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           reasoning_effort_xhigh: "Extra hoch",
           reasoning_effort_max: "Maximum",
 
-          custom_endpoint_desc:
-            "Wenn Sie unseren Proxy-Server nicht verwenden möchten, können Sie einen anderen Endpunkt konfigurieren, z.B. api.openai.com",
           custom_gpts: "Benutzerdefinierte GPTs",
-          custom_gpts_help:
-            "Erstelle persönliche Assistenten mit eigenen System-Prompts. Sie werden in diesem Browser gespeichert und können beim Teilen von Inhalten mit K!mpuls ausgewählt werden.",
           custom_gpt_name: "Name",
           custom_gpt_default_name: "Neues benutzerdefiniertes GPT",
           custom_gpt_share_purpose: "Zweck für geteilte Inhalte",
@@ -965,7 +1088,6 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           custom_gpt_knowledge_access_denied:
             "Kein Zugriff auf die Dokumentsammlungen. Prüfe deine Anmeldung bzw. das AI-Hub-Budget. Deine Auswahl bleibt gespeichert.",
           custom_gpt_add: "GPT hinzufügen",
-          custom_gpt_delete: "Löschen",
           custom_gpt_duplicate: "Duplizieren",
           custom_gpt_export: "Exportieren",
           custom_gpt_import: "GPT importieren",
@@ -1066,7 +1188,165 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "Der geteilte Inhalt enthält keine Webseite, keinen Text und kein unterstütztes Dokument.",
           about: "Infos",
           chat_settings: "Chat-Einstellungen",
-          chat_attachments: "Dateien in diesem Chat",
+          settings_title: "Einstellungen",
+          settings_autosave: "Änderungen werden automatisch gespeichert",
+          settings_back: "Zurück",
+          settings_nav_label: "Einstellungsbereiche",
+          settings_section_general: "Allgemein",
+          settings_section_general_desc:
+            "Darstellung und Bedienung der Oberfläche.",
+          settings_section_connection: "Verbindung",
+          settings_section_connection_desc:
+            "Nur nötig, wenn du einen eigenen API-Endpunkt statt des Hochschul-Zugangs nutzt.",
+          settings_section_privacy: "Datenschutz & Speicher",
+          settings_section_privacy_desc:
+            "Verschlüsselte Speicherung deiner Chats, entsperrt mit einem Passkey.",
+          settings_section_gpts: "Eigene GPTs",
+          settings_section_gpts_desc:
+            "Persönliche Assistenten mit eigenen Anweisungen, eigenem Modell und eigenem Wissen. Favoriten stehen oben in der App-Liste.",
+          settings_section_attachments: "Anhänge",
+          settings_section_attachments_desc:
+            "Dateien, die du im aktuell geöffneten Chat hochgeladen hast.",
+          settings_section_backup: "Sicherung",
+          settings_section_backup_desc:
+            "Einstellungen als Datei sichern oder auf ein anderes Gerät übertragen.",
+          settings_theme: "Erscheinungsbild",
+          settings_theme_desc: "Hell, dunkel oder wie im Betriebssystem eingestellt.",
+          settings_theme_light: "Hell",
+          settings_theme_dark: "Dunkel",
+          settings_theme_auto: "System",
+          settings_language_desc: "Sprache der Benutzeroberfläche.",
+          settings_send: "Nachricht senden mit",
+          settings_send_desc: "Mit welcher Tastenkombination eine Nachricht abgeschickt wird.",
+          settings_send_ctrl_enter: "Strg + Enter",
+          settings_gravatar: "Gravatar anzeigen",
+          settings_gravatar_desc:
+            "Lädt dein Profilbild über deine E-Mail-Adresse von gravatar.com. Dabei wird deine IP-Adresse an Gravatar übertragen.",
+          settings_api_base_url_help: "Adresse eines OpenAI-kompatiblen Dienstes.",
+          settings_api_key_help:
+            "Wird in diesem Browser gespeichert und nur verschlüsselt synchronisiert.",
+          settings_advanced_show: "Erweiterte Optionen anzeigen",
+          settings_advanced_hide: "Erweiterte Optionen ausblenden",
+          settings_organization_id_help:
+            "Nur nötig, wenn dein Anbieter eine Organisation verlangt.",
+          settings_vector_store_base_url_help:
+            "Dienst, in dem deine Dokumentsammlungen und Dateien gespeichert werden.",
+          settings_export_desc: "Speichert alle Einstellungen als JSON-Datei.",
+          settings_export_button: "Datei herunterladen",
+          settings_import_desc: "Überschreibt die aktuellen Einstellungen.",
+          settings_import_button: "Datei auswählen",
+          settings_backup_mobile_footer:
+            "Als JSON-Datei, z. B. für ein zweites Gerät. Der Import überschreibt die aktuellen Werte.",
+          settings_reset_title: "Alles zurücksetzen",
+          settings_reset_desc:
+            "Löscht alle Chats, Einstellungen, den API-Key und eigene GPTs. Du wirst vorher gefragt.",
+          settings_reset_button: "Zurücksetzen …",
+          settings_reset_all: "Alles zurücksetzen …",
+          settings_attachments_empty: "In diesem Chat gibt es keine Dateien.",
+          settings_attachment_image: "Bild",
+          settings_attachment_view: "Ansehen",
+          settings_attachment_download: "Herunterladen",
+          settings_attachment_delete: "Löschen",
+          settings_privacy_status_unavailable: "Nicht verfügbar",
+          settings_privacy_status_unavailable_desc:
+            "Der verschlüsselte Speicher steht nur mit einem Hochschulkonto zur Verfügung.",
+          settings_privacy_status_off: "Verschlüsselter Speicher ist aus",
+          settings_privacy_status_off_desc:
+            "Schalte ihn ein, um Chats und Einstellungen verschlüsselt zwischen deinen Geräten zu synchronisieren. Dafür brauchst du einen Passkey.",
+          settings_privacy_status_checking: "Wird geprüft …",
+          settings_privacy_status_checking_desc:
+            "Der Schlüssel auf diesem Gerät wird gesucht.",
+          settings_privacy_status_unlocked: "Verschlüsselter Speicher aktiv und entsperrt",
+          settings_privacy_status_unlocked_desc:
+            "Dieses Gerät kann deine verschlüsselten Chats öffnen.",
+          settings_privacy_unlocked_with: "Entsperrt mit Passkey „{{name}}“",
+          settings_privacy_status_locked: "Verschlüsselter Speicher gesperrt",
+          settings_privacy_status_locked_desc:
+            "Entsperre ihn mit einem deiner Passkeys, um deine Chats auf diesem Gerät zu öffnen.",
+          settings_privacy_status_setup_desc:
+            "Für dein Konto gibt es noch keinen verschlüsselten Speicher. Richte ihn mit einem Passkey ein.",
+          settings_privacy_enable: "Einschalten",
+          settings_privacy_disable: "Ausschalten",
+          settings_privacy_set_up: "Einrichten",
+          settings_privacy_unlock: "Entsperren",
+          settings_privacy_choose_passkey: "Passkey wählen",
+          settings_privacy_passkeys: "Passkeys",
+          settings_privacy_passkeys_desc: "Geräte, mit denen du entsperren kannst",
+          settings_privacy_active: "aktiv",
+          settings_privacy_add_passkey: "Passkey hinzufügen",
+          settings_privacy_link_site: "Mit anderer Website verbinden",
+          settings_privacy_no_passkey:
+            "Für diese Website ist noch kein Passkey registriert. Erstelle einen, um deinen Speicher hier zu öffnen.",
+          settings_privacy_no_passkey_short:
+            "Für diese Website ist noch kein Passkey registriert.",
+          settings_privacy_options: "Optionen",
+          settings_privacy_lazy_history: "Verlauf bei Bedarf laden",
+          settings_privacy_lazy_history_desc:
+            "Chats werden erst beim Öffnen aus dem verschlüsselten Speicher geladen. Spart Platz im Browser.",
+          settings_privacy_email_discovery: "Per E-Mail auffindbar",
+          settings_privacy_email_discovery_desc:
+            "Personen mit derselben E-Mail-Domain können dein Konto über deine verifizierte E-Mail-Adresse finden.",
+          settings_privacy_advanced: "Erweitert",
+          settings_privacy_master_key_desc:
+            "Notfall-Backup, falls alle Passkeys verloren gehen.",
+          settings_privacy_master_key_export: "Master-Key sichern",
+          settings_privacy_master_key_import: "Master-Key wiederherstellen",
+          settings_gpt_edit: "Bearbeiten",
+          settings_gpt_more: "Weitere Aktionen",
+          settings_gpt_back: "Alle GPTs",
+          settings_gpt_delete: "Löschen …",
+          settings_gpt_delete_confirm:
+            "„{{name}}“ wirklich löschen? Das lässt sich nicht rückgängig machen.",
+          settings_gpt_empty:
+            "Noch keine eigenen GPTs. Lege eins an oder importiere eine Datei.",
+          settings_gpt_section_appearance: "Darstellung",
+          settings_gpt_section_instructions: "Anweisungen",
+          settings_gpt_section_model: "Modell",
+          settings_gpt_section_tools: "Tools & Wissen",
+          settings_gpt_section_share: "Teilen",
+          settings_gpt_default_share_desc:
+            "Wird vorausgewählt, wenn du eine Webseite oder ein Dokument mit der App teilst.",
+          settings_gpt_meta_model: "Modell: {{model}}",
+          settings_gpt_meta_default_model: "Standardmodell",
+          settings_gpt_meta_no_tools: "keine Tools",
+          settings_gpt_meta_tools_one: "{{count}} eigenes Tool",
+          settings_gpt_meta_tools_other: "{{count}} eigene Tools",
+          settings_gpt_meta_no_knowledge: "keine Dokumentsammlungen",
+          settings_gpt_meta_knowledge_one: "{{count}} Dokumentsammlung",
+          settings_gpt_meta_knowledge_other: "{{count}} Dokumentsammlungen",
+          settings_gpt_meta_knowledge_only: "nur aus dem Wissen",
+          settings_gpt_meta_bot_starts: "Bot beginnt",
+          settings_summary_default_endpoint: "Standard",
+          settings_summary_custom_endpoint: "Eigener Endpunkt",
+          settings_summary_privacy_unavailable: "Nicht verfügbar",
+          settings_summary_privacy_off: "Aus",
+          settings_summary_privacy_checking: "Wird geprüft …",
+          settings_summary_privacy_unlocked: "Entsperrt",
+          settings_summary_privacy_locked: "Gesperrt",
+          settings_gpt_mobile_hint:
+            "Zum Sortieren, Teilen, Exportieren oder Löschen ein GPT öffnen.",
+          settings_gpt_new: "Neues GPT anlegen",
+          settings_gpt_import_file: "GPT aus Datei importieren",
+          settings_gpt_section_general: "Allgemein",
+          settings_gpt_favorite_desc: "Steht oben in der App-Liste",
+          settings_gpt_bot_starts_short: "Antwortet direkt beim Öffnen eines neuen Chats",
+          settings_gpt_instructions_footer:
+            "Der System-Prompt legt Rolle, Tonfall und Aufgaben fest und gilt in jedem Chat mit diesem GPT.",
+          settings_gpt_model_footer:
+            "„Standard“ übernimmt die Einstellung aus dem Chat. Gilt nur in Chats mit diesem GPT.",
+          settings_gpt_tools_footer:
+            "Mit eigenen Sammlungen durchsucht das GPT nur die dort angehakten Dokumente, nicht die im Chat aktivierten.",
+          settings_gpt_default_share_short: "Wird beim Teilen vorausgewählt",
+          settings_gpt_share_footer:
+            "Gilt, wenn du eine Webseite oder ein Dokument aus einer anderen App mit dieser App teilst.",
+          settings_gpt_export_file: "Als Datei exportieren",
+          settings_gpt_move_up_long: "Nach oben verschieben",
+          settings_gpt_move_down_long: "Nach unten verschieben",
+          settings_gpt_share_link_footer:
+            "Ein geteilter Link ist 1, 7 oder 30 Tage gültig. Wer ihn öffnet, sieht eine Vorschau und kann das GPT übernehmen.",
+          settings_gpt_delete_long: "GPT löschen …",
+          settings_reset_confirm:
+            "Wirklich alles zurücksetzen? Alle Chats, Einstellungen, der API-Key und eigene GPTs werden gelöscht. Das lässt sich nicht rückgängig machen.",
           chat_attachments_help:
             "Dateien öffnen oder herunterladen. Bei aktivierter verschlüsselter Speicherung werden sie erst bei Bedarf geladen und bleiben auf dem Server verschlüsselt.",
           view_attachment: "Datei anzeigen",
@@ -1074,7 +1354,7 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           delete_attachment: "Datei und ihre Chatverweise löschen",
           attachment_unavailable: "Datei konnte nicht geladen werden",
           attachment_no_preview:
-            "Dieser Dateityp kann hier nicht angezeigt werden. Laden Sie die Datei herunter, um sie zu öffnen.",
+            "Dieser Dateityp kann hier nicht angezeigt werden. Lade die Datei herunter, um sie zu öffnen.",
           clear_thread: "Chat löschen",
           reload_thread: "Unterhaltung neu laden",
           new_chat: "Neuer Chat",
@@ -1112,81 +1392,67 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           help_gravatar:
             "Falls Sie bei Gravatar registriert sind, aktivieren Sie diese Option, um Ihr Profilbild anzuzeigen. Gravatar ist ein Dienst, der Ihr Profilbild anhand Ihrer E-Mail-Adresse erkennt. <strong>Achtung</strong>: Ihre IP-Adresse wird an Gravatar übertragen.",
           gravatar: "Gravatar",
-          zk_storage_label: "Verschlüsselter geräteübergreifender Speicher",
-          zk_storage_help:
-            "Ihr Chat-Verlauf und Ihre Einstellungen einschließlich API-Zugangsdaten werden in diesem Browser verschlüsselt, bevor sie synchronisiert werden. Referenzierte Dateien werden erst beim Anzeigen oder für eine Anfrage geladen. Erforderlich ist ein Passkey mit WebAuthn-PRF-Unterstützung.",
           zk_storage_enabled: "Verschlüsselte Chatspeicherung aktiviert",
           zk_storage_enabled_help:
-            "Ihre Chats, Einstellungen und referenzierten Dateien werden jetzt verschlüsselt synchronisiert. Der Server kann ihre Inhalte nicht lesen.",
+            "Deine Chats, Einstellungen und referenzierten Dateien werden jetzt verschlüsselt synchronisiert. Der Server kann ihre Inhalte nicht lesen.",
           zk_storage_disabled: "Verschlüsselte Chatspeicherung auf dieser Website ausgeschaltet",
           zk_storage_disabled_help:
             "Der lokale Schlüssel-Cache dieser Website wurde gelöscht. Der gemeinsame Speicher und die Passkeys bleiben verfügbar, auch auf anderen Websites.",
           zk_storage_disable_confirm:
             "Verschlüsselte Chatspeicherung auf dieser Website ausschalten? Der lokale Schlüssel-Cache und die Einstellung dieser Website werden gelöscht. Der gemeinsame Speicher und die Passkeys bleiben verfügbar.",
-          zk_storage_checking: "Wiederherstellungsschlüssel auf diesem Gerät wird geprüft …",
-          zk_storage_unlocked: "Dieses Gerät kann Ihre verschlüsselten Chats und Einstellungen öffnen.",
-          zk_storage_choose_other_passkey_help:
-            "Sie sind weiterhin bei demselben Konto angemeldet. Wählen Sie unten einen Passkey, um Ihre synchronisierten Chats und Einstellungen zu entsperren.",
-          zk_storage_locked_help:
-            "Wählen Sie einen registrierten Passkey oder ein Gerät, um die Chats und Einstellungen Ihres Kontos zu entsperren.",
           zk_storage_locked:
             "Entsperren Sie Ihre verschlüsselten Chats und Einstellungen auf diesem Gerät mit Ihrem Passkey.",
           zk_storage_sync_prompt_title: "Verschlüsselte Chats und Einstellungen sind verfügbar",
           zk_storage_sync_prompt_description:
-            "Sie haben den verschlüsselten Speicher bereits aktiviert. Wählen Sie einen Ihrer registrierten Passkeys oder Geräte, um Ihre Chats und Einstellungen auf diesem Gerät zu synchronisieren.",
+            "Du hast den verschlüsselten Speicher bereits aktiviert. Wähle einen deiner registrierten Passkeys oder Geräte, um deine Chats und Einstellungen auf diesem Gerät zu synchronisieren.",
           zk_storage_sync_prompt_action: "Entsperren und synchronisieren",
           zk_storage_sync_prompt_later: "Später",
-          zk_storage_choose_passkey: "Wählen Sie einen Passkey oder ein Gerät zum Entsperren Ihrer Chats und Einstellungen:",
+          zk_storage_choose_passkey: "Wähle einen Passkey oder ein Gerät zum Entsperren deiner Chats und Einstellungen:",
           zk_storage_unlock_with: "Mit {{name}} entsperren",
           zk_storage_discoverable_passkey: "Einen verfügbaren Passkey auf diesem Gerät verwenden",
-          zk_master_key_backup_title: "Sicherung des Hauptschlüssels",
-          zk_master_key_backup_help:
-            "Erstellen Sie eine verschlüsselte Sicherung des privaten Schlüssels, der Ihre synchronisierten Chats und Einstellungen öffnet. Für den Export ist eine erneute Bestätigung mit einem Passkey erforderlich.",
           zk_master_key_backup_export: "Sicherung exportieren",
           zk_master_key_backup_import: "Sicherung wiederherstellen",
           zk_master_key_backup_export_title: "Verschlüsselten Hauptschlüssel exportieren",
           zk_master_key_backup_import_title: "Hauptschlüssel wiederherstellen",
           zk_master_key_backup_export_help:
-            "Die heruntergeladene Datei enthält nur einen verschlüsselten Schlüssel. Wer sowohl die Datei als auch das Kennwort besitzt, kann Ihre verschlüsselten Chats und Einstellungen öffnen. Bewahren Sie beides getrennt und sicher auf.",
+            "Die heruntergeladene Datei enthält nur einen verschlüsselten Schlüssel. Wer sowohl die Datei als auch das Kennwort besitzt, kann deine verschlüsselten Chats und Einstellungen öffnen. Bewahre beides getrennt und sicher auf.",
           zk_master_key_backup_import_help:
-            "Stellen Sie die Sicherung für dieses angemeldete Konto wieder her. Der Schlüssel wird mit dem öffentlichen Speicherschlüssel des Kontos abgeglichen und im geschützten Schlüssel-Cache dieses Browsers gespeichert.",
+            "Stelle die Sicherung für dieses angemeldete Konto wieder her. Der Schlüssel wird mit dem öffentlichen Speicherschlüssel des Kontos abgeglichen und im geschützten Schlüssel-Cache dieses Browsers gespeichert.",
           zk_master_key_backup_passkey: "Mit einem Passkey bestätigen",
           zk_master_key_backup_password: "Kennwort der Sicherung",
           zk_master_key_backup_password_confirm: "Kennwort bestätigen",
           zk_master_key_backup_password_help:
-            "Verwenden Sie mindestens 16 Zeichen. Dieses Kennwort verschlüsselt die Sicherung und kann bei Verlust nicht wiederhergestellt werden.",
+            "Verwende mindestens 16 Zeichen. Dieses Kennwort verschlüsselt die Sicherung und kann bei Verlust nicht wiederhergestellt werden.",
           zk_master_key_backup_file: "Verschlüsselte Sicherungsdatei",
           zk_master_key_backup_exported: "Verschlüsselte Hauptschlüssel-Sicherung heruntergeladen",
           zk_master_key_backup_restored: "Hauptschlüssel wiederhergestellt",
           zk_master_key_backup_restored_help:
-            "Dieser Browser kann Ihre verschlüsselten Chats und Einstellungen jetzt öffnen.",
+            "Dieser Browser kann deine verschlüsselten Chats und Einstellungen jetzt öffnen.",
           zk_master_key_backup_restore_error:
             "Die Hauptschlüssel-Sicherung konnte nicht wiederhergestellt werden",
           zk_storage_rename_passkey: "Umbenennen",
           zk_storage_save_name: "Namen speichern",
           zk_storage_delete_passkey: "Löschen",
           zk_storage_delete_passkey_confirm:
-            "„{{name}}“ aus Ihrem Konto für verschlüsselte Chats entfernen? Dieser Passkey kann die Chats dann hier nicht mehr entsperren. Auf Ihrem Gerät oder im Passwort-Manager kann er weiterhin gespeichert sein und muss dort separat gelöscht werden. Mindestens ein funktionierender Passkey muss verbleiben.",
+            "„{{name}}“ aus deinem Konto für verschlüsselte Chats entfernen? Dieser Passkey kann die Chats dann hier nicht mehr entsperren. Auf deinem Gerät oder im Passwort-Manager kann er weiterhin gespeichert sein und muss dort separat gelöscht werden. Mindestens ein funktionierender Passkey muss verbleiben.",
           zk_storage_passkey_renamed: "Passkey umbenannt",
           zk_storage_passkey_deleted: "Passkey entfernt",
           zk_storage_passkey_deleted_help:
-            "Der Passkey wurde aus diesem Konto entfernt. Wenn Sie ihn auch von Ihrem Gerät oder aus dem Passwort-Manager löschen möchten, entfernen Sie ihn dort separat.",
+            "Der Passkey wurde aus diesem Konto entfernt. Wenn du ihn auch von deinem Gerät oder aus dem Passwort-Manager löschen möchtest, entferne ihn dort separat.",
           zk_storage_last_credential_help:
             "Dies ist der letzte Passkey für den gemeinsamen Speicher und kann hier nicht entfernt werden.",
-          zk_storage_your_passkeys: "Ihre Passkeys",
           zk_storage_active_passkey:
             "Auf diesem Gerät aktuell mit diesem Passkey entsperrt",
           zk_storage_default_passkey_name: "Passkey",
           zk_storage_passkey_created: "Hinzugefügt am {{date}}",
-          zk_storage_add_passkey: "Passkey oder Gerät hinzufügen",
           zk_storage_add_passkey_title: "Passkey oder Gerät hinzufügen",
           zk_storage_register_passkey_title: "Passkey oder Gerät benennen",
           zk_storage_passkey_name_label: "Name",
           zk_storage_passkey_name_placeholder: "Zum Beispiel Laptop oder Telefon",
           zk_storage_passkey_name_help:
-            "Wählen Sie einen Namen, den Sie beim Entsperren Ihrer Chats auf einem anderen Gerät wiedererkennen.",
+            "Wähle einen Namen, den du beim Entsperren deiner Chats auf einem anderen Gerät wiedererkennst.",
           zk_storage_add_passkey_confirmation_help:
-            "Damit wählen Sie den registrierten Passkey anhand seines Namens aus, nicht den Passwort-Manager. Wählen Sie im Windows-Sicherheitsdialog „iPhone, iPad oder Android-Gerät“, um den Passkey auf Ihrem Telefon zu verwenden. Danach können Sie einen neuen Passkey für denselben Chatspeicher anlegen.",
+            "Damit wählst du den registrierten Passkey anhand seines Namens aus, nicht den Passwort-Manager. Wähle im Windows-Sicherheitsdialog „iPhone, iPad oder Android-Gerät“, um den Passkey auf deinem Telefon zu verwenden. Danach kannst du einen neuen Passkey für denselben Chatspeicher anlegen.",
           zk_storage_confirm_with_passkey_label:
             "Mit diesem bestehenden Passkey bestätigen",
           zk_storage_register_passkey: "Weiter",
@@ -1194,35 +1460,34 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           zk_storage_cancel: "Abbrechen",
           zk_storage_passkey_added: "Passkey registriert",
           zk_storage_passkey_added_help:
-            "Mit diesem Passkey können Sie jetzt Ihre verschlüsselten Chats entsperren.",
+            "Mit diesem Passkey kannst du jetzt deine verschlüsselten Chats entsperren.",
           zk_storage_no_passkey_for_site:
-            "Der gemeinsame Chatspeicher ist vorhanden, aber für diese Website ist noch kein Passkey registriert. Öffnen Sie die Einstellungen der verschlüsselten Chatspeicherung und wählen Sie „Passkey für diese Website erstellen“, um sie zu verbinden.",
+            "Der gemeinsame Chatspeicher ist vorhanden, aber für diese Website ist noch kein Passkey registriert. Öffne in den Einstellungen „Datenschutz & Speicher“, um diese Website zu verbinden.",
           zk_storage_link_vault: "Passkey für diese Website erstellen",
-          zk_storage_link_another_site: "Diesen Speicher mit einer anderen Website verbinden",
           zk_storage_link_target_title: "Passkey für diese Website erstellen",
           zk_storage_link_target_help:
-            "Kopieren Sie diese einmalige Anfrage zu einer Website, auf der bereits ein Passkey für den Chatspeicher existiert. Öffnen Sie dort die Einstellungen der verschlüsselten Chats, wählen Sie „Diesen Speicher mit einer anderen Website verbinden“, fügen Sie die Anfrage ein und kopieren Sie die Antwort hierher zurück. Das Backend erhält weder die Codes noch den privaten Schlüssel. Lassen Sie diesen Dialog geöffnet, bis die Verbindung abgeschlossen ist.",
+            "Kopiere diese einmalige Anfrage zu einer Website, auf der bereits ein Passkey für den Chatspeicher existiert. Öffne dort in den Einstellungen „Datenschutz & Speicher“, wähle bei den Passkeys „Mit anderer Website verbinden“, füge die Anfrage ein und kopiere die Antwort hierher zurück. Das Backend erhält weder die Codes noch den privaten Schlüssel. Lass diesen Dialog geöffnet, bis die Verbindung abgeschlossen ist.",
           zk_storage_link_source_title: "Andere Website mit diesem Speicher verbinden",
           zk_storage_link_source_help:
-            "Fügen Sie eine einmalige Anfrage von einer anderen erlaubten Website ein. Prüfen Sie die Zieladresse. Bestätigen Sie anschließend mit einem Passkey und kopieren Sie die Antwort zurück zu dieser Website.",
+            "Füge eine einmalige Anfrage von einer anderen erlaubten Website ein. Prüfe die Zieladresse. Bestätige anschließend mit einem Passkey und kopiere die Antwort zurück zu dieser Website.",
           zk_storage_link_request_code: "Einmaliger Anfragecode",
           zk_storage_link_response_code: "Einmaliger Antwortcode",
           zk_storage_link_target_origin: "Zielwebsite: {{origin}}",
           zk_storage_link_confirm:
-            "Eine verschlüsselte Verbindung für {{origin}} erstellen? Fahren Sie nur fort, wenn Sie die Anfrage auf dieser Website erstellt haben.",
+            "Eine verschlüsselte Verbindung für {{origin}} erstellen? Fahre nur fort, wenn du die Anfrage auf dieser Website erstellt hast.",
           zk_storage_link_prepare_response: "Bestätigen und Antwort erstellen",
           zk_storage_link_response_ready: "Verschlüsselte Antwort erstellt",
           zk_storage_link_copy_code: "Code kopieren",
           zk_storage_link_code_copied: "Code kopiert",
           zk_storage_passkey_on_this_site: "Auf dieser Website gespeicherter Passkey",
           zk_storage_prf_unsupported:
-            "Dieser Passkey hat nicht das PRF-Ergebnis geliefert, das zum Entschlüsseln Ihrer Chats und Einstellungen benötigt wird. Verwenden Sie ein Gerät und einen Passkey-Anbieter, die PRF für diesen Passkey unterstützen. Eine normale Passkey-Anmeldung kann die verschlüsselten Daten nicht entsperren.",
+            "Dieser Passkey hat nicht das PRF-Ergebnis geliefert, das zum Entschlüsseln deiner Chats und Einstellungen benötigt wird. Verwende ein Gerät und einen Passkey-Anbieter, die PRF für diesen Passkey unterstützen. Eine normale Passkey-Anmeldung kann die verschlüsselten Daten nicht entsperren.",
           zk_storage_passkey_mismatch:
-            "Der ausgewählte Passkey ist nicht der für die verschlüsselte Chatspeicherung registrierte. Verwenden Sie den Passkey, den Sie bei der Aktivierung dieser Funktion erstellt haben.",
+            "Der ausgewählte Passkey ist nicht der für die verschlüsselte Chatspeicherung registrierte. Verwende den Passkey, den du bei der Aktivierung dieser Funktion erstellt hast.",
           zk_storage_passkey_unavailable:
-            "Der ausgewählte Passkey war auf diesem Gerät nicht verfügbar oder die Abfrage wurde abgebrochen. Wählen Sie einen hier verfügbaren, bereits registrierten Passkey.",
+            "Der ausgewählte Passkey war auf diesem Gerät nicht verfügbar oder die Abfrage wurde abgebrochen. Wähle einen hier verfügbaren, bereits registrierten Passkey.",
           zk_storage_rp_id_mismatch:
-            "Der Chatdienst und diese Seite verwenden unterschiedliche Hostnamen für den Passkey. Konfigurieren Sie für die lokale Entwicklung das Backend mit WEBAUTHN_RP_ID=localhost. Vite leitet Anfragen standardmäßig an die gehostete API weiter.",
+            "Der Chatdienst und diese Seite verwenden unterschiedliche Hostnamen für den Passkey. Konfiguriere für die lokale Entwicklung das Backend mit WEBAUTHN_RP_ID=localhost. Vite leitet Anfragen standardmäßig an die gehostete API weiter.",
           zk_storage_sync_error: "Synchronisierung der verschlüsselten Chats fehlgeschlagen",
           zk_chat_decryption_failed_title: "Verschlüsselter Chat konnte nicht geöffnet werden",
           zk_chat_decryption_failed:
@@ -1241,15 +1506,8 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           zk_storage_unlock: "Dieses Gerät entsperren",
           zk_storage_unlocking: "Wird entsperrt …",
           zk_storage_error: "Die verschlüsselte Chatspeicherung konnte nicht geändert werden",
-          zk_lazy_history_label: "Chat-Verlauf bei Bedarf laden",
-          zk_lazy_history_help:
-            "In diesem Browser wird nur die Chat-Liste gespeichert. Ein Verlauf wird aus dem verschlüsselten Speicher geladen, sobald Sie ihn öffnen oder darin suchen. So wird das Speicherlimit des Browsers nicht überschritten.",
           zk_storage_search_loading:
             "Der vollständige Verlauf wird aus dem verschlüsselten Speicher geladen …",
-          zk_storage_email_discovery_label:
-            "Mein Konto über meine verifizierte E-Mail-Adresse auffindbar machen",
-          zk_storage_email_discovery_help:
-            "Ihre verifizierte E-Mail-Adresse wird angemeldeten Nutzenden derselben E-Mail-Domain angezeigt. Auffindbar sind nur Konten, die diese Option aktivieren.",
           zk_storage_email_discovery_enabled: "E-Mail-Suche aktiviert",
           zk_storage_email_discovery_disabled: "E-Mail-Suche deaktiviert",
           share_chat: "Chat teilen",
@@ -1326,11 +1584,7 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           max_tokens: "Maximale Tokens",
           max_tokens_help: "Wählen Sie die maximale Anzahl von Tokens aus.",
           top_p: "Top_p",
-          top_p_help:
-            "Top_p ist ein Parameter, der die Zufälligkeit in der Ausgabe des Modells steuert, indem der Token-Pool begrenzt wird und festgelegt wird, dass nur diejenigen Token mit einer kumulativen Wahrscheinlichkeit, die sich auf den top_p-Wert addiert, für die Auswahl in Betracht gezogen werden können.",
           temperature: "Temperatur",
-          temperature_help:
-            "Die Temperatur ist ein Parameter, der die Zufälligkeit in der Ausgabe des Modells steuert, indem die Logits skaliert werden, bevor die Softmax-Funktion angewendet wird. Eine höhere Temperatur führt zu zufälligeren Ausgaben.",
           api_base_url: "API-Basis-URL",
           api_base_url_help:
             "Hier können Sie eine eigene API-Basis-URL eingeben.",
@@ -1389,8 +1643,6 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           vector_store_file_processing_failed: "Verarbeitung von {{name}} fehlgeschlagen",
           vector_store_file_delete_error: "Datei konnte nicht gelöscht werden",
           vector_store_base_url: "API-URL für Dokumentensammlungen",
-          vector_store_base_url_help:
-            "Endpunkt des Vector-Store-Dienstes (litellm-pgvector), in dem Ihre Dokumentensammlungen und Dateien gespeichert werden.",
           vector_store_chunking_title: "Aufteilung neuer Dateien",
           vector_store_chunking_granularity: "Granularität",
           vector_store_chunking_granularity_help:
@@ -1628,7 +1880,7 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "Gib jedem GPT einen Namen, ein Icon und einen System-Prompt. Optional legst du ein eigenes Modell, eigene Tools und Dokumentsammlungen fest – auf Wunsch antwortet es nur aus seinen Dokumenten. Im Chat mit dem GPT zeigen und ändern Modellauswahl, Tools- und Dokumente-Menü die Einstellungen des GPTs.",
           tour_custom_gpt_step3_title: "Ordnen und teilen",
           tour_custom_gpt_step3_body:
-            "Markiere Favoriten, damit sie unter „Neuer Chat“ oben stehen, lege das Standard-GPT zum Teilen fest, ändere die Reihenfolge und teile, exportiere oder dupliziere ein GPT.",
+            "Öffne ein GPT, um es zu bearbeiten und als Favorit oder Standard zum Teilen zu markieren. Dort teilst, exportierst, duplizierst oder verschiebst du es – am Desktop auch direkt über das Menü ⋯.",
           tour_custom_gpt_step4_title: "GPTs hinzufügen oder importieren",
           tour_custom_gpt_step4_body:
             "Lege ein neues GPT an oder importiere eins aus einer Datei, die jemand für dich exportiert hat.",
@@ -1661,7 +1913,7 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
             "So synchronisierst du Chats und Einstellungen per Passkey zwischen Geräten.",
           tour_encrypted_storage_step1_title: "Einstellungen öffnen",
           tour_encrypted_storage_step1_body:
-            "Die verschlüsselte Speicherung auf mehreren Geräten wird in den allgemeinen Einstellungen eingerichtet.",
+            "Die verschlüsselte Speicherung auf mehreren Geräten richtest du in den Einstellungen unter „Datenschutz & Speicher“ ein.",
           tour_encrypted_storage_step2_title: "Einstellung für verschlüsselte Speicherung",
           tour_encrypted_storage_step2_body:
             "Diese optionale Funktion verschlüsselt Chats im Browser, bevor sie synchronisiert werden. Erforderlich ist ein Passkey mit WebAuthn-PRF-Unterstützung. Diese Anleitung aktiviert die Funktion nicht.",
@@ -1709,7 +1961,7 @@ Wenn du ein Mitglied bist, melde dich bitte mit Deiner **Hochschulkennung** an.
           import_settings_help:
             "Hier können Sie Ihre Konfiguration importieren. Bitte beachten Sie, dass alle bestehenden Einstellungen überschrieben werden.",
           import_settings_error:
-            "Beim Importieren der Einstellungen ist ein Fehler aufgetreten. Bitte überprüfen Sie die Datei und versuchen Sie es erneut.",
+            "Beim Importieren der Einstellungen ist ein Fehler aufgetreten. Bitte überprüfe die Datei und versuche es erneut.",
           import_settings_error_desc:
             "Beim Importieren der Einstellungen ist ein Fehler aufgetreten.",
           import_settings_success: "Einstellungen importiert",

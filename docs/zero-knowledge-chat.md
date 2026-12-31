@@ -521,7 +521,9 @@ Body `{ token, attachmentId }` -> binäre Anhang-Chiffratdaten
      `clearPrivateKey`).
 4. **Vault-Client** `src/chat/service/chatVault.ts`
    - typisierter API-Client für `/api/zk/...` mit CSRF/Credentials.
-5. **Opt-in-Schalter** in `src/chat/ChatOptions.tsx` (Benutzer-Menü)
+5. **Opt-in-Schalter** in den Einstellungen, Bereich „Datenschutz & Speicher“
+   (`src/chat/settings/sections/PrivacySection.tsx`, Logik im Hook
+   `src/chat/settings/privacy/useZkVault.ts`)
    - neue Option `general.zkStorage` (Default `false`) in
      `context/types.ts` + `initState.ts`.
    - Toggle „Verschlüsselte geräteübergreifende Speicherung“: beim Einschalten

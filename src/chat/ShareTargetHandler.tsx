@@ -381,7 +381,9 @@ export function ShareTargetHandler() {
       canStart={canStart}
       submitting={submitting}
       onSelectGpt={setSelectedGptId}
-      onCreateGpt={() => setIs({ config: true })}
+      onCreateGpt={() => {
+        setIs({ config: true, settingsSection: "gpts" });
+      }}
       onDismiss={dismiss}
       onStart={startFromShare}
     />

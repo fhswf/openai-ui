@@ -263,6 +263,7 @@ test.describe("Config Menu", () => {
     const configBtn = page.getByTestId("OpenConfigBtn");
     await expect(configBtn).toBeVisible({ timeout: 10000 });
     await configBtn.click();
+    await page.getByTestId("settings-nav-connection").click();
   });
 
   test("Set api base url input", async ({ page }) => {
@@ -282,6 +283,12 @@ test.describe("Config Menu", () => {
   });
 
   test("Set organisation id input", async ({ page }) => {
+    // Already open when an organisation id or custom vector store URL is saved;
+    // a blind click would collapse it again.
+    const advanced = page.getByTestId("settings-connection-advanced");
+    if ((await advanced.getAttribute("aria-expanded")) !== "true") {
+      await advanced.click();
+    }
     const input = page.getByTestId("APIOrganisationIDInput");
     await input.clear();
     await expect(input).toHaveValue("");

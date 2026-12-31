@@ -1,14 +1,24 @@
 import React, { useEffect, useMemo, useState } from "react";
 import {
+  Box,
   Button,
   Dialog,
+  Flex,
   HStack,
   IconButton,
   Portal,
   Stack,
+  StackSeparator,
   Text,
 } from "@chakra-ui/react";
-import { MdDeleteOutline, MdDownload, MdVisibility } from "react-icons/md";
+import {
+  LuDownload,
+  LuEye,
+  LuFileText,
+  LuImage,
+  LuPaperclip,
+  LuTrash2,
+} from "react-icons/lu";
 import { useTranslation } from "react-i18next";
 import { toaster } from "../components/ui/toaster";
 import { useGlobal } from "./context";
@@ -21,6 +31,7 @@ import {
   getOpfsFile,
 } from "./utils/attachments";
 import { getChatAttachmentReferences } from "./utils/chatAttachments";
+import { useSettingsNavigation } from "./settings/SettingsNavigationContext";
 
 function formatSize(size?: number): string {
   if (size == null) return "";
@@ -29,9 +40,16 @@ function formatSize(size?: number): string {
   return `${(size / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+/** "bericht.final.pdf" -> "PDF"; ohne Endung leer. */
+function fileExtension(filename: string): string {
+  const dot = filename.lastIndexOf(".");
+  return dot > 0 ? filename.slice(dot + 1).toUpperCase() : "";
+}
+
 export function ChatAttachmentManager() {
   const { chat, currentChat, options, setState } = useGlobal();
   const { t } = useTranslation();
+  const mobile = useSettingsNavigation().layout === "mobile";
   const selectedChat = chat?.[currentChat];
   const chatId = selectedChat ? String(selectedChat.id) : "";
   const references = useMemo(
@@ -187,69 +205,142 @@ export function ChatAttachmentManager() {
     }
   };
 
-  if (references.length === 0) return null;
+  if (references.length === 0) {
+    return (
+      <Flex
+        direction="column"
+        align="center"
+        gap="2"
+        py="10"
+        px="4"
+        textAlign="center"
+        color="fg.muted"
+        borderWidth={mobile ? 0 : "1px"}
+        borderStyle="dashed"
+        borderRadius="xl"
+        bg={mobile ? "bg.panel" : undefined}
+      >
+        <LuPaperclip aria-hidden size="24" />
+        <Text>{t("settings_attachments_empty")}</Text>
+      </Flex>
+    );
+  }
 
   const previewType = preview?.type || getInputFileMimeType(preview?.name || "");
+  const canDelete = !options.general.zkStorage || canDeleteVaultAttachment(chatId);
 
   return (
     <>
-      <Stack gap="2" align="stretch">
-        <Text fontWeight="semibold">{t("chat_attachments")}</Text>
-        <Text fontSize="sm" color="fg.muted">
-          {t("chat_attachments_help")}
-        </Text>
+      <Stack
+        gap="0"
+        separator={<StackSeparator borderColor="border.muted" />}
+        borderRadius="xl"
+        overflow="hidden"
+        {...(mobile ? { bg: "bg.panel" } : { borderWidth: "1px" })}
+      >
         {references.map((reference, index) => {
           const key = `${reference.attachmentId ?? reference.opfsName}-${index}`;
-          const canDelete =
-            !options.general.zkStorage || canDeleteVaultAttachment(chatId);
+          const mimeType = getInputFileMimeType(reference.filename);
+          const isImage = mimeType.startsWith("image/");
+          const FileIcon = isImage ? LuImage : LuFileText;
+          const meta = [
+            isImage ? t("settings_attachment_image") : fileExtension(reference.filename),
+            formatSize(reference.size),
+          ]
+            .filter(Boolean)
+            .join(" · ");
+          const busy = busyKey !== null;
+
           return (
-            <HStack key={key} justify="space-between" wrap="wrap">
-              <Text minW="0" overflowWrap="anywhere">
-                {reference.filename}
-                {reference.size != null ? ` · ${formatSize(reference.size)}` : ""}
-              </Text>
-              <HStack>
-                <IconButton
-                  aria-label={t("view_attachment")}
-                  title={t("view_attachment")}
-                  size="sm"
-                  variant="outline"
-                  loading={busyKey === `view-${key}`}
-                  disabled={busyKey !== null}
-                  onClick={() => void view(reference, `view-${key}`)}
-                >
-                  <MdVisibility />
-                </IconButton>
-                <IconButton
-                  aria-label={t("download_attachment")}
-                  title={t("download_attachment")}
-                  size="sm"
-                  variant="outline"
-                  loading={busyKey === `download-${key}`}
-                  disabled={busyKey !== null}
-                  onClick={() => void download(reference, `download-${key}`)}
-                >
-                  <MdDownload />
-                </IconButton>
-                {canDelete && (
-                  <IconButton
-                    aria-label={t("delete_attachment")}
-                    title={t("delete_attachment")}
-                    size="sm"
-                    variant="outline"
-                    colorPalette="red"
-                    loading={busyKey === `delete-${key}`}
-                    disabled={busyKey !== null}
-                    onClick={() => void remove(reference, `delete-${key}`)}
-                  >
-                    <MdDeleteOutline />
-                  </IconButton>
+            <HStack key={key} gap="3" minH="60px" px="4" py="2">
+              <Box color="fg.muted" flexShrink={0}>
+                <FileIcon aria-hidden size="18" />
+              </Box>
+              <Box flex="1" minW="0">
+                <Text fontWeight="medium" truncate title={reference.filename}>
+                  {reference.filename}
+                </Text>
+                {meta && (
+                  <Text fontSize="xs" color="fg.muted">
+                    {meta}
+                  </Text>
                 )}
-              </HStack>
+              </Box>
+              {mobile ? (
+                // Mobil: Icon-Buttons, damit drei Aktionen in eine Zeile passen.
+                <HStack gap="0">
+                  <IconButton
+                    aria-label={t("view_attachment")}
+                    variant="ghost"
+                    loading={busyKey === `view-${key}`}
+                    disabled={busy}
+                    onClick={() => void view(reference, `view-${key}`)}
+                  >
+                    <LuEye />
+                  </IconButton>
+                  <IconButton
+                    aria-label={t("download_attachment")}
+                    variant="ghost"
+                    loading={busyKey === `download-${key}`}
+                    disabled={busy}
+                    onClick={() => void download(reference, `download-${key}`)}
+                  >
+                    <LuDownload />
+                  </IconButton>
+                  {canDelete && (
+                    <IconButton
+                      aria-label={t("delete_attachment")}
+                      variant="ghost"
+                      color="fg.error"
+                      loading={busyKey === `delete-${key}`}
+                      disabled={busy}
+                      onClick={() => void remove(reference, `delete-${key}`)}
+                    >
+                      <LuTrash2 />
+                    </IconButton>
+                  )}
+                </HStack>
+              ) : (
+                <HStack gap="1">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    loading={busyKey === `view-${key}`}
+                    disabled={busy}
+                    onClick={() => void view(reference, `view-${key}`)}
+                  >
+                    {t("settings_attachment_view")}
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    loading={busyKey === `download-${key}`}
+                    disabled={busy}
+                    onClick={() => void download(reference, `download-${key}`)}
+                  >
+                    {t("settings_attachment_download")}
+                  </Button>
+                  {canDelete && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      color="fg.error"
+                      loading={busyKey === `delete-${key}`}
+                      disabled={busy}
+                      onClick={() => void remove(reference, `delete-${key}`)}
+                    >
+                      {t("settings_attachment_delete")}
+                    </Button>
+                  )}
+                </HStack>
+              )}
             </HStack>
           );
         })}
       </Stack>
+      <Text fontSize="sm" color="fg.muted" mt="2" mx={mobile ? "1" : "0"}>
+        {t("chat_attachments_help")}
+      </Text>
 
       <Dialog.Root
         open={dialogOpen}
