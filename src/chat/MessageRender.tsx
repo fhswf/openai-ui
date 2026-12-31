@@ -197,12 +197,19 @@ function isMarkdownSource(filename = "") {
   return /\.(md|markdown|mdown|mkd|mdx)$/i.test(filename);
 }
 
-function CopyIcon({ textRef }) {
+function snippetText(children) {
+  const parts = Array.isArray(children) ? children : [children];
+  return parts
+    .map((part) => (typeof part === "string" ? part : ""))
+    .join("")
+    .replace(/\n$/, "");
+}
+
+function CopyIcon({ text }) {
   const [Icon, setIcon] = useState(() => LuClipboardCopy);
 
   const handleCopy = async () => {
     try {
-      const text = textRef.current.innerText;
       await navigator.clipboard.writeText(text);
       setIcon(() => LuClipboardCheck);
       setTimeout(() => setIcon(() => LuClipboardCopy), 1500);
@@ -219,17 +226,15 @@ function CopyIcon({ textRef }) {
 }
 
 function MarkdownCode({ node: _node, className, children, style, ...rest }) {
-  const textRef = useRef(null);
   const match = /language-(\w+)/.exec(className || "");
   if (!match) return <code {...rest}>{children}</code>;
 
   return (
     <>
       <div className="code-header">
-        <CopyIcon textRef={textRef} />
+        <CopyIcon text={snippetText(children)} />
       </div>
       <SyntaxHighlighter
-        ref={textRef}
         {...rest}
         children={children}
         style={style}
