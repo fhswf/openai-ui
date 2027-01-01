@@ -1473,25 +1473,25 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@opentelemetry/context-zone-peer-dep@npm:3.1.1":
-  version: 3.1.1
-  resolution: "@opentelemetry/context-zone-peer-dep@npm:3.1.1"
+"@opentelemetry/context-zone-peer-dep@npm:3.2.0":
+  version: 3.2.0
+  resolution: "@opentelemetry/context-zone-peer-dep@npm:3.2.0"
   peerDependencies:
     "@opentelemetry/api": ">=1.0.0 <1.11.0"
     zone.js: ^0.10.2 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^0.14.0 || ^0.15.0 || ^0.16.0
-  checksum: 10c0/ae2450b5c925a5cc51d9abbe45fb02015a8826d5b6a9f78a60c6ef18b7c1f8d5e02dc1c5fdc61d0d345bd268607910bd02e63b4814c3e5d022f94aa8010c2454
+  checksum: 10c0/9966649f408dd4fb2e0ba6f7634dc31866736d6ba443555e6f5290c2ceda195aff50d44d722a60eb79a642e95d597b6a1eade8f4497be74b255ab3c91c729d77
   languageName: node
   linkType: hard
 
-"@opentelemetry/context-zone@npm:^3.1.1":
-  version: 3.1.1
-  resolution: "@opentelemetry/context-zone@npm:3.1.1"
+"@opentelemetry/context-zone@npm:^3.2.0":
+  version: 3.2.0
+  resolution: "@opentelemetry/context-zone@npm:3.2.0"
   dependencies:
-    "@opentelemetry/context-zone-peer-dep": "npm:3.1.1"
+    "@opentelemetry/context-zone-peer-dep": "npm:3.2.0"
     zone.js: "npm:^0.11.0 || ^0.12.0 || ^0.13.0 || ^0.14.0 || ^0.15.0 || ^0.16.0"
   peerDependencies:
     "@opentelemetry/api": ">=1.0.0 <1.11.0"
-  checksum: 10c0/af07da16a7108dfb2202387aeb3543858900de6cf0a0bc7da62ab1908d1bc0ce803358aa2e73073d90cde507a3a0a15960f52f76a6e0e44b3660911c9d44aa3d
+  checksum: 10c0/075073ef090d0af431a57ca0496ee300ef17fded69c0c9005b7de1bad38982b3affb2bbebe14b59c7851aedcea6777acd3fa7c964264a7dacd1684290d076012
   languageName: node
   linkType: hard
 
@@ -9793,7 +9793,7 @@ __metadata:
     "@emotion/react": "npm:^11.14.0"
     "@eslint/eslintrc": "npm:^3.3.1"
     "@opentelemetry/api": "npm:^1.10.0"
-    "@opentelemetry/context-zone": "npm:^3.1.1"
+    "@opentelemetry/context-zone": "npm:^3.2.0"
     "@opentelemetry/exporter-logs-otlp-http": "npm:^0.302.0"
     "@opentelemetry/exporter-metrics-otlp-proto": "npm:^0.301.2"
     "@opentelemetry/exporter-trace-otlp-proto": "npm:^0.301.2"
