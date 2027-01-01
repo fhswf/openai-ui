@@ -54,6 +54,16 @@
 * **workflow:** update runner version to ubuntu-26.04 for consistency ([dd534ba](https://github.com/fhswf/openai-ui/commit/dd534baef964e65e37d26f221339bdc893df798c))
 * **workflow:** update runner version to ubuntu-latest for consistency ([d6e9db0](https://github.com/fhswf/openai-ui/commit/d6e9db0d3e750fad5084970e44076a8e20f12df5))
 
+## [0.64.2](https://github.com/fhswf/openai-ui/compare/openai-ui-v0.64.1...openai-ui-v0.64.2) (2027-01-01)
+
+
+### Miscellaneous Chores
+
+* **deps-dev:** bump globals from 17.14.0 to 17.15.1 ([#348](https://github.com/fhswf/openai-ui/issues/348)) ([4640f6d](https://github.com/fhswf/openai-ui/commit/4640f6dd68dfa6d32098ff3d396ed264d2f95caa))
+* **deps:** bump @opentelemetry/context-zone from 3.1.1 to 3.2.0 ([#351](https://github.com/fhswf/openai-ui/issues/351)) ([d31638d](https://github.com/fhswf/openai-ui/commit/d31638dfe681538da90ff10bcb4c07a684103675))
+* update kustomize images [skip ci] ([9e7a47d](https://github.com/fhswf/openai-ui/commit/9e7a47d2f936028fd8ad322fd230630489cfd6bd))
+* update kustomize images [skip ci] ([387fb34](https://github.com/fhswf/openai-ui/commit/387fb34e871d08bcdf9405d6c4ee11282dc1eea1))
+
 ## [0.64.1](https://github.com/fhswf/openai-ui/compare/openai-ui-v0.64.0...openai-ui-v0.64.1) (2026-12-31)
 
 
