@@ -30,6 +30,18 @@ const markdown = [
   "```",
 ].join("\n");
 
+const nestedMarkdown = [
+  "First snippet:",
+  "",
+  "```js",
+  "const first = 1;",
+  "```",
+  "",
+  "Nested snippet:",
+  "",
+  '<pre><code class="language-js"><span>const</span> nested = 1;</code></pre>',
+].join("\n");
+
 describe("MessageRender code snippet copy buttons", () => {
   let container: HTMLDivElement;
   let root: Root;
@@ -45,13 +57,6 @@ describe("MessageRender code snippet copy buttons", () => {
     container = document.createElement("div");
     document.body.appendChild(container);
     root = createRoot(container);
-    act(() => {
-      root.render(
-        <ChakraProvider value={defaultSystem}>
-          <MessageRender>{markdown}</MessageRender>
-        </ChakraProvider>,
-      );
-    });
   });
 
   afterEach(() => {
@@ -61,6 +66,16 @@ describe("MessageRender code snippet copy buttons", () => {
     container.remove();
     vi.unstubAllGlobals();
   });
+
+  function renderMarkdown(source: string) {
+    act(() => {
+      root.render(
+        <ChakraProvider value={defaultSystem}>
+          <MessageRender>{source}</MessageRender>
+        </ChakraProvider>,
+      );
+    });
+  }
 
   function copyButtons() {
     return Array.from(container.querySelectorAll<HTMLElement>(".copy"));
@@ -80,6 +95,7 @@ describe("MessageRender code snippet copy buttons", () => {
   }
 
   it("copies the snippet that owns the clicked button", async () => {
+    renderMarkdown(markdown);
     await clickCopyButton(0);
 
     expect(writeText).toHaveBeenCalledTimes(1);
@@ -87,9 +103,18 @@ describe("MessageRender code snippet copy buttons", () => {
   });
 
   it("copies the last snippet when its own button is clicked", async () => {
+    renderMarkdown(markdown);
     await clickCopyButton(1);
 
     expect(writeText).toHaveBeenCalledTimes(1);
     expect(writeText.mock.calls[0][0]).toBe("const second = 2;");
+  });
+
+  it("copies a snippet whose content is split into nested elements", async () => {
+    renderMarkdown(nestedMarkdown);
+    await clickCopyButton(1);
+
+    expect(writeText).toHaveBeenCalledTimes(1);
+    expect(writeText.mock.calls[0][0]).toBe("const nested = 1;");
   });
 });

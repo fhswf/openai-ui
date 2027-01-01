@@ -197,12 +197,17 @@ function isMarkdownSource(filename = "") {
   return /\.(md|markdown|mdown|mkd|mdx)$/i.test(filename);
 }
 
-function snippetText(children) {
-  const parts = Array.isArray(children) ? children : [children];
-  return parts
-    .map((part) => (typeof part === "string" ? part : ""))
-    .join("")
-    .replace(/\n$/, "");
+function textOf(node: React.ReactNode): string {
+  if (node === null || node === undefined || typeof node === "boolean") return "";
+  if (Array.isArray(node)) return node.map(textOf).join("");
+  if (React.isValidElement(node)) {
+    return textOf((node.props as { children?: React.ReactNode }).children);
+  }
+  return String(node);
+}
+
+function snippetText(children: React.ReactNode): string {
+  return textOf(children).replace(/\n$/, "");
 }
 
 function CopyIcon({ text }) {
@@ -229,14 +234,16 @@ function MarkdownCode({ node: _node, className, children, style, ...rest }) {
   const match = /language-(\w+)/.exec(className || "");
   if (!match) return <code {...rest}>{children}</code>;
 
+  const text = snippetText(children);
+
   return (
     <>
       <div className="code-header">
-        <CopyIcon text={snippetText(children)} />
+        <CopyIcon text={text} />
       </div>
       <SyntaxHighlighter
         {...rest}
-        children={children}
+        children={text}
         style={style}
         language={match[1]}
         PreTag="div"
