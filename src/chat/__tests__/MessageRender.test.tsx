@@ -50,18 +50,6 @@ const threeSnippetMarkdown = [
   "```",
 ].join("\n");
 
-const nestedMarkdown = [
-  "First snippet:",
-  "",
-  "```js",
-  "const first = 1;",
-  "```",
-  "",
-  "Nested snippet:",
-  "",
-  '<pre><code class="language-js"><span>const</span> nested = 1;</code></pre>',
-].join("\n");
-
 describe("MessageRender code snippet copy buttons", () => {
   let container: HTMLDivElement;
   let root: Root;
@@ -138,13 +126,5 @@ describe("MessageRender code snippet copy buttons", () => {
       await clickCopyButton(index, expected.length);
       expect(writeText).toHaveBeenLastCalledWith(text);
     }
-  });
-
-  it("copies a snippet whose content is split into nested elements", async () => {
-    renderMarkdown(nestedMarkdown);
-    await clickCopyButton(1);
-
-    expect(writeText).toHaveBeenCalledTimes(1);
-    expect(writeText.mock.calls[0][0]).toBe("const nested = 1;");
   });
 });

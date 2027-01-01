@@ -35,6 +35,7 @@ import {
   fileSearchCitationHref,
   findFileSearchCitation,
 } from "./utils/fileSearch";
+import { snippetText } from "./utils/text";
 
 function CitationAnchor({
   href,
@@ -195,19 +196,6 @@ function createCitationMarkerPlugin(toolsUsed) {
 
 function isMarkdownSource(filename = "") {
   return /\.(md|markdown|mdown|mkd|mdx)$/i.test(filename);
-}
-
-function textOf(node: React.ReactNode): string {
-  if (node === null || node === undefined || typeof node === "boolean") return "";
-  if (Array.isArray(node)) return node.map(textOf).join("");
-  if (React.isValidElement(node)) {
-    return textOf((node.props as { children?: React.ReactNode }).children);
-  }
-  return String(node);
-}
-
-function snippetText(children: React.ReactNode): string {
-  return textOf(children).replace(/\n$/, "");
 }
 
 function CopyIcon({ text }) {
