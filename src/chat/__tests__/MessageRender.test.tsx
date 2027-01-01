@@ -30,6 +30,26 @@ const markdown = [
   "```",
 ].join("\n");
 
+const threeSnippetMarkdown = [
+  "First snippet:",
+  "",
+  "```js",
+  "const first = 1;",
+  "```",
+  "",
+  "- A list item with its own snippet:",
+  "",
+  "  ```py",
+  "  second = 2",
+  "  ```",
+  "",
+  "Third snippet:",
+  "",
+  "```js",
+  "const third = 3;",
+  "```",
+].join("\n");
+
 describe("MessageRender code snippet copy buttons", () => {
   let container: HTMLDivElement;
   let root: Root;
@@ -45,13 +65,6 @@ describe("MessageRender code snippet copy buttons", () => {
     container = document.createElement("div");
     document.body.appendChild(container);
     root = createRoot(container);
-    act(() => {
-      root.render(
-        <ChakraProvider value={defaultSystem}>
-          <MessageRender>{markdown}</MessageRender>
-        </ChakraProvider>,
-      );
-    });
   });
 
   afterEach(() => {
@@ -62,13 +75,23 @@ describe("MessageRender code snippet copy buttons", () => {
     vi.unstubAllGlobals();
   });
 
+  function renderMarkdown(source: string) {
+    act(() => {
+      root.render(
+        <ChakraProvider value={defaultSystem}>
+          <MessageRender>{source}</MessageRender>
+        </ChakraProvider>,
+      );
+    });
+  }
+
   function copyButtons() {
     return Array.from(container.querySelectorAll<HTMLElement>(".copy"));
   }
 
-  async function clickCopyButton(index: number) {
+  async function clickCopyButton(index: number, expectedCount = 2) {
     const buttons = copyButtons();
-    expect(buttons).toHaveLength(2);
+    expect(buttons).toHaveLength(expectedCount);
     const button = buttons.at(index);
     if (!button) {
       throw new Error(`Copy button ${index} not found`);
@@ -80,6 +103,7 @@ describe("MessageRender code snippet copy buttons", () => {
   }
 
   it("copies the snippet that owns the clicked button", async () => {
+    renderMarkdown(markdown);
     await clickCopyButton(0);
 
     expect(writeText).toHaveBeenCalledTimes(1);
@@ -87,9 +111,20 @@ describe("MessageRender code snippet copy buttons", () => {
   });
 
   it("copies the last snippet when its own button is clicked", async () => {
+    renderMarkdown(markdown);
     await clickCopyButton(1);
 
     expect(writeText).toHaveBeenCalledTimes(1);
     expect(writeText.mock.calls[0][0]).toBe("const second = 2;");
+  });
+
+  it("binds every button to its own snippet in a message with several snippets", async () => {
+    renderMarkdown(threeSnippetMarkdown);
+
+    const expected = ["const first = 1;", "second = 2", "const third = 3;"];
+    for (const [index, text] of expected.entries()) {
+      await clickCopyButton(index, expected.length);
+      expect(writeText).toHaveBeenLastCalledWith(text);
+    }
   });
 });

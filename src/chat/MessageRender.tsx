@@ -35,6 +35,7 @@ import {
   fileSearchCitationHref,
   findFileSearchCitation,
 } from "./utils/fileSearch";
+import { snippetText } from "./utils/text";
 
 function CitationAnchor({
   href,
@@ -197,14 +198,6 @@ function isMarkdownSource(filename = "") {
   return /\.(md|markdown|mdown|mkd|mdx)$/i.test(filename);
 }
 
-function snippetText(children) {
-  const parts = Array.isArray(children) ? children : [children];
-  return parts
-    .map((part) => (typeof part === "string" ? part : ""))
-    .join("")
-    .replace(/\n$/, "");
-}
-
 function CopyIcon({ text }) {
   const [Icon, setIcon] = useState(() => LuClipboardCopy);
 
@@ -229,14 +222,16 @@ function MarkdownCode({ node: _node, className, children, style, ...rest }) {
   const match = /language-(\w+)/.exec(className || "");
   if (!match) return <code {...rest}>{children}</code>;
 
+  const text = snippetText(children);
+
   return (
     <>
       <div className="code-header">
-        <CopyIcon text={snippetText(children)} />
+        <CopyIcon text={text} />
       </div>
       <SyntaxHighlighter
         {...rest}
-        children={children}
+        children={text}
         style={style}
         language={match[1]}
         PreTag="div"
