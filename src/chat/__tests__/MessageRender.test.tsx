@@ -35,6 +35,19 @@ describe("MessageRender code snippet copy buttons", () => {
   let root: Root;
   let writeText: ReturnType<typeof vi.fn>;
 
+  function render(source: string) {
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    root = createRoot(container);
+    act(() => {
+      root.render(
+        <ChakraProvider value={defaultSystem}>
+          <MessageRender>{source}</MessageRender>
+        </ChakraProvider>,
+      );
+    });
+  }
+
   beforeEach(() => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     writeText = vi.fn().mockResolvedValue(undefined);
@@ -42,16 +55,7 @@ describe("MessageRender code snippet copy buttons", () => {
       configurable: true,
       value: { writeText },
     });
-    container = document.createElement("div");
-    document.body.appendChild(container);
-    root = createRoot(container);
-    act(() => {
-      root.render(
-        <ChakraProvider value={defaultSystem}>
-          <MessageRender>{markdown}</MessageRender>
-        </ChakraProvider>,
-      );
-    });
+    render(markdown);
   });
 
   afterEach(() => {
@@ -67,9 +71,7 @@ describe("MessageRender code snippet copy buttons", () => {
   }
 
   async function clickCopyButton(index: number) {
-    const buttons = copyButtons();
-    expect(buttons).toHaveLength(2);
-    const button = buttons.at(index);
+    const button = copyButtons().at(index);
     if (!button) {
       throw new Error(`Copy button ${index} not found`);
     }
@@ -78,6 +80,10 @@ describe("MessageRender code snippet copy buttons", () => {
       await Promise.resolve();
     });
   }
+
+  it("renders one copy button per fenced code block", () => {
+    expect(copyButtons()).toHaveLength(2);
+  });
 
   it("copies the snippet that owns the clicked button", async () => {
     await clickCopyButton(0);
@@ -91,5 +97,39 @@ describe("MessageRender code snippet copy buttons", () => {
 
     expect(writeText).toHaveBeenCalledTimes(1);
     expect(writeText.mock.calls[0][0]).toBe("const second = 2;");
+  });
+
+  it("copies each snippet from a message with three code blocks", async () => {
+    act(() => {
+      root.unmount();
+    });
+    container.remove();
+
+    render(
+      [
+        "```js",
+        "const a = 1;",
+        "```",
+        "",
+        "```js",
+        "const b = 2;",
+        "```",
+        "",
+        "```js",
+        "const c = 3;",
+        "```",
+      ].join("\n"),
+    );
+
+    expect(copyButtons()).toHaveLength(3);
+
+    await clickCopyButton(0);
+    expect(writeText).toHaveBeenLastCalledWith("const a = 1;");
+
+    await clickCopyButton(1);
+    expect(writeText).toHaveBeenLastCalledWith("const b = 2;");
+
+    await clickCopyButton(2);
+    expect(writeText).toHaveBeenLastCalledWith("const c = 3;");
   });
 });
